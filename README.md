@@ -4,11 +4,9 @@
 
 ## 遊玩方式
 
-- 線上遊玩：啟用 GitHub Pages 後開啟 `https://yakevin1011-code.github.io/Tony---bo/`
-- 本機遊玩：直接用瀏覽器開啟 `index.html`（不需要伺服器或安裝任何東西）
+- 線上遊玩：開啟 `https://yakevin1011-code.github.io/Tony---bo/`
 
 ## 說明
 
-- 整個遊戲都在 `index.html` 一個檔案內（程式、圖片、音效皆內嵌，約 7.5MB）。
-- 存檔存在瀏覽器的 localStorage；遊戲內有「紀錄碼」可以匯出入進度。
+- 遊戲內有「紀錄碼」可以匯出入進度。
 - 建議在手機直向或桌機瀏覽器遊玩。
