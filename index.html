@@ -6219,6 +6219,10 @@ function update(dt) {
   if (G.state === 'fight' || G.state === 'intro') if (autoHeroOn || document.hidden) G.heroes.forEach((h, i) => { if (G.heroCd[i] <= 0 && shouldCast(h, i)) castHero(i); });
   if (autoUltOn || document.hidden) maybeUlt();
   // enemies
+  /* 近戰小怪縱隊站位：最近的一隻貼身攻擊，其餘依序在後排隊，不再疊成一團 */
+  { G.enemies.forEach(e => { e.qo = 0; }); if (G.state === 'fight') { const Q = { '-1': [], '1': [] };
+    G.enemies.forEach(e => { if (e.dead || e.boss || e.ranged || e.dummy || e.raid || e.tele || e.stun > 0 || e.type === 'bomber' || e.type === 'assassin' || e.type === 'lancer' || e.dashT > 0 || e.lw > 0) return; Q[PX >= e.x ? -1 : 1].push(e); });
+    [-1, 1].forEach(sd => { Q[sd].sort((a, b) => Math.abs(PX - a.x) - Math.abs(PX - b.x)); Q[sd].forEach((e, i) => { e.qo = i * 28; }); }); } }
   for (const e of G.enemies) {
     if (e.dead) continue;
     if (e.flash > 0) e.flash -= dt;
@@ -6252,7 +6256,7 @@ function update(dt) {
       e.chT = (e.chT == null ? rand(1.2, 2.6) : e.chT) - dt;
       if (e.chT <= 0 && dist > 140 && dist < 340) { e.lw = .6; e.chT = rand(4.5, 6.5); }
     }
-    let stopAt = e.ranged ? e.range : e.r + 16;
+    let stopAt = e.ranged ? e.range : e.r + 16 + (e.qo || 0);
     if (e.ranged && !p.ranged && G.state === 'fight') { if (dist <= stopAt + 6 && dist - e.r > p.range - 10) e.sT = (e.sT || 0) + dt; else e.sT = 0; if (e.sT > 1.6) stopAt = Math.max(e.r + 20, p.range * .75 + e.r); }
     const sp = e.spd * (e.slow > 0 ? 1 - e.slowAmt : 1);
     if (e.retreat > 0) { e.retreat -= dt; e.x -= dir * sp * .3 * dt; } /* 攻擊後小退一步，再次逼近 */
@@ -6261,11 +6265,11 @@ function update(dt) {
     if (e.nextK == null) { const L = PK[e.type]; e.nextK = L ? L[Math.floor(Math.random() * L.length)] : 0; }
     if (!e.pend) {
       if (e.ranged) { if (dist <= stopAt + 6 && e.atkT <= 0) { e.atkT = e.atkCd; e.atkDur = .45; e.atkAnim = .45; e.pend = true; e.pendAt = .2; } }
-      else if (dist <= e.r + (e.nextK === 2 ? 58 : 22) && e.atkT <= 0) { e.atkK = e.nextK; e.nextK = null; e.atkT = e.atkCd; e.atkDur = e.boss ? .7 : e.type === 'bomber' ? .55 : .38; e.atkAnim = e.atkDur; e.pend = true; e.pendAt = e.atkDur * .6; }
+      else if (dist <= e.r + (e.nextK === 2 ? 58 : 22) && e.atkT <= 0) { e.atkK = e.nextK; e.nextK = null; e.atkT = e.atkCd; e.atkDur = e.boss ? .7 : e.type === 'bomber' ? .55 : .5; e.atkAnim = e.atkDur; e.pend = true; e.pendAt = e.atkDur * .6; }
     }
     if (e.pend && e.atkAnim <= e.pendAt) {
       e.pend = false;
-      if (!e.ranged && !e.boss && e.type !== 'bomber' && e.type !== 'lancer' && Math.random() < .6) e.retreat = rand(.3, .55);
+      
       if (e.ranged) G.proj.push({ x: e.x, y: GY - 40, vx: dir * (e.type === 'archer' ? 340 : 230), dmg: e.dmg, life: 3, arrow: e.type === 'archer', c: e.type === 'healer' ? '#7aff9a' : null });
       else if (e.type === 'bomber') {
         shockAt(e.x, GY + 2, 150, '#ff8a3a', .45); G.fx.push({ k: 'burst', x: e.x, y: GY - 20, t: 0, life: .4, c: '#ffb04a' }); debrisAt(e.x, GY, 8, '#c0503a'); G.shake = Math.max(G.shake, .22);
@@ -6273,7 +6277,8 @@ function update(dt) {
         killEnemy(e); continue;
       }
       else if (Math.abs(PX - e.x) <= e.r + (e.atkK === 2 ? 72 : 36)) {
-        hurt(e.dmg, true, e);
+        hurt(e.dmg * (e.boss ? 1 : 1.25), true, e);
+        if (!e.boss) G.fx.push({ k: 'arc', x: e.x, y: GY - 44, side: dir, style: 0, t: 0, life: .2, wk: 'sword', c2: '#ff6a7a', sc: .4 });
         if (e.type === 'golem') { shockAt(PX - dir * 20, GY + 2, 110, '#c8b79a', .35); debrisAt(PX - dir * 20, GY, 4, '#c8b79a'); }
         G.fx.push({ k: 'spark', x: PX - dir * 14, y: GY - 70, t: 0, life: .26, c: '#ff6a7a', dir: -dir, n: 7, ang: Array.from({ length: 9 }, () => rand(-1.1, 1.1)), len: Array.from({ length: 9 }, () => rand(16, 36)) });
         if (e.boss) { G.shake = Math.max(G.shake, .38); G.fx.push({ k: 'ring', x: e.x + dir * e.r * .8, y: GY - 6, r0: 20, r1: 200, t: 0, life: .4, c: '#ff8a6a' }); }
@@ -8479,7 +8484,7 @@ function drawFx() {
       const tb = .28, t0 = Math.min(f.t, tb), bx = f.x + f.vx * t0, by = f.y + f.vy * t0 + 520 * t0 * t0, q = f.t < tb ? 0 : easeO(Math.min(1, (f.t - tb) / (f.life - tb))), sx = bx + (f.tx - bx) * q, sy = by + (f.ty - by) * q;
       ctx.save(); ctx.globalAlpha = 1; ctx.shadowColor = '#ffd24a'; ctx.shadowBlur = 8; ctx.fillStyle = '#ffd24a'; ctx.beginPath(); ctx.arc(sx, sy, 5 * (1 - .4 * q), 0, 6.2832); ctx.fill(); ctx.fillStyle = '#b8801a'; ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, 6.2832); ctx.fill(); ctx.restore(); if (q >= .98 && !f.done) { f.done = 1; G.trayBump = .25; }
     } else if (f.k === 'arc') {
-      const k = Math.min(1, f.t / f.life), a0 = STY[f.style || 0].a[0], a1 = STY[f.style || 0].a[1], r = (f.wk === 'two' ? 140 : f.wk === 'axe' ? 148 : f.wk === 'staff' ? 128 : 108) + 22 * k, wm = f.wk === 'two' ? 1.45 : 1;
+      const k = Math.min(1, f.t / f.life), a0 = STY[f.style || 0].a[0], a1 = STY[f.style || 0].a[1], r = ((f.wk === 'two' ? 140 : f.wk === 'axe' ? 148 : f.wk === 'staff' ? 128 : 108) + 22 * k) * (f.sc || 1), wm = (f.wk === 'two' ? 1.45 : 1) * (f.sc ? .55 : 1);
       const head = a0 + (a1 - a0) * Math.min(1, k * 1.7), tail = a0 + (a1 - a0) * Math.max(0, k * 1.7 - .6), n = 18;
       ctx.lineCap = 'round';
       for (let pass = -1; pass < 2; pass++) for (let i = 0; i < n; i++) {
