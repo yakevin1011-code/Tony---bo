@@ -180,6 +180,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .elrow{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:6px 0;border:1px solid #3a2a30;border-radius:10px;background:#16121c}.elrow.lock{opacity:.5}.elrow.done{border-color:#7a5a2a}.elrow b{font-size:14px}.elrow small{display:block;color:var(--mute);font-size:11px;margin-top:2px}.elrow .af{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;color:#1a1020;margin-left:6px}.elrow .grow{flex:1;min-width:0}
 .raidcard.lock{filter:grayscale(.85);opacity:.62}
 .helpul li{line-height:1.75;margin:0 0 12px}.hpf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hpc{display:inline-flex;gap:4px;align-items:center;font-size:12.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:rgba(255,255,255,.03)}.hpc.on{border-color:var(--gold-d,#a97a1f);color:var(--gold);background:rgba(234,170,60,.1)}.hpc small{opacity:.8;font-size:11px}
+.gdx i.mn{color:#ffe9a0!important;font-style:normal;font-weight:700}
+.gdoll{container-type:inline-size}@container (min-width:620px){.gdoll .gds{display:grid;grid-template-columns:64px 1fr;column-gap:14px;row-gap:1px;align-items:center;text-align:left;padding:10px 16px}.gdoll .gds .gdi{grid-row:1/span 5;width:64px;height:64px}.gdoll .gds .gdi img{width:58px;height:58px}.gdoll .gds small,.gdoll .gds b,.gdoll .gds em,.gdoll .gdx{grid-column:2;justify-self:start;text-align:left;align-items:flex-start}.gdoll .gds b{font-size:15px}.gdoll .gds small,.gdoll .gds em{font-size:12px}.gdoll .gdx i{font-size:13px;text-align:left}.gdoll .gdx u{font-size:12px}}
 .flock{opacity:.45!important;filter:grayscale(.9);position:relative}.flock::before{content:"🔒";position:absolute;right:6px;top:4px;font-size:12px;z-index:3;filter:none}.flock.rd::after,.flock.dot::after{display:none!important}
 .sgg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.sgc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(10,10,20,.55);text-align:center;font-size:12px;line-height:1.35}.sgc:last-child{grid-column:span 2}.sgc small{color:var(--muted)}.sgc b{color:var(--gold);font-weight:700}.sgc i{font-style:normal;color:#8fd8ff}.sgc.got{opacity:.5}.sgc.today{border-color:var(--gold);box-shadow:0 0 14px rgba(255,210,74,.45)}
 .sidebtn.dot::after{content:"";position:absolute;right:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#ff4a5e;box-shadow:0 0 6px #ff4a5e}
@@ -313,7 +315,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .avopt{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
 .avopt:hover{border-color:var(--mute)}.avopt.on{border-color:var(--gold);background:var(--panel-2)}
 .avopt svg,.avopt img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top}.avh{grid-column:1/-1;margin:10px 0 0;font-size:15px;color:var(--gold)}.avempty{grid-column:1/-1;margin:0;font-size:13px}.avopt b{font-size:14px}.avopt small{font-size:11.5px;color:var(--mute);line-height:1.3}
-.gdoll{display:grid;grid-template-columns:1fr minmax(110px,150px) 1fr;grid-template-rows:1fr 1fr;gap:8px 8px;align-items:center;margin:2px 0 6px}.gdsv{grid-column:2;grid-row:1/3;width:100%;height:auto;max-height:230px}.gds{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border:1px solid var(--rc,var(--line));border-radius:10px;background:var(--panel);color:var(--fg);font:inherit;cursor:pointer;min-width:0}.gds .gdi{width:54px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);box-shadow:0 0 12px -2px var(--rc,transparent);font-size:22px;color:var(--mute)}.gds .gdi img{width:50px;height:50px}.gds small{font-size:11px;color:var(--mute)}.gds b{font-size:12px;color:var(--rc,var(--mute));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gds em{font-style:normal;font-size:11px;color:var(--gold)}.gds.empty{border-style:dashed}.gqv{font-size:11px;white-space:nowrap}.gdx{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:3px;max-width:100%}.gdx i{font-style:normal;font-size:11px;color:var(--rc,var(--fg));line-height:1.35;text-align:center}.gdx u{text-decoration:none;font-size:10px;color:var(--mute)}.gess{color:#7ad0ff;font-weight:700}
+.gdoll{display:grid;grid-template-columns:1fr minmax(110px,150px) 1fr;grid-template-rows:1fr 1fr 1fr;gap:8px 8px;align-items:center;margin:2px 0 6px}.gdsv{grid-column:2;grid-row:1/4;width:100%;height:auto;max-height:230px}.gds{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px;border:1px solid var(--rc,var(--line));border-radius:10px;background:var(--panel);color:var(--fg);font:inherit;cursor:pointer;min-width:0}.gds .gdi{width:54px;height:54px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);box-shadow:0 0 12px -2px var(--rc,transparent);font-size:22px;color:var(--mute)}.gds .gdi img{width:50px;height:50px}.gds small{font-size:11px;color:var(--mute)}.gds b{font-size:12px;color:var(--rc,var(--mute));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gds em{font-style:normal;font-size:11px;color:var(--gold)}.gds.empty{border-style:dashed}.gqv{font-size:11px;white-space:nowrap}.gdx{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:3px;max-width:100%}.gdx i{font-style:normal;font-size:11px;color:var(--rc,var(--fg));line-height:1.35;text-align:center}.gdx u{text-decoration:none;font-size:10px;color:var(--mute)}.gess{color:#7ad0ff;font-weight:700}
 .gslots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .gslot{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--rc,var(--line));border-radius:8px;padding:8px 10px;min-width:0}
 .gslot.empty{opacity:.6;border-style:dashed;--rc:var(--line)}
@@ -1080,7 +1082,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovGear" hidden>
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">傳奇裝備</h2></div>
-    <p class="sub">掉落來源：首領約 8%、精英約 1%、一般小怪極低（第 10、20 波的破防菁英必掉）。史詩以上的裝備帶有詞條，每件有「品質」（80%～120%），重複獲得會升 1 級並重擲品質（取較高）；普通、稀有重複掉落會分解成 🔷 精華。精華可強化（Lv1–9）或重鑄詞條品質；Lv10 起用金幣強化，滿級 Lv30 後累積進階碎片，最多進階 ★3（每★ 效果 +10%）。同品牌裝備湊 2／3／4 件可啟用套裝加成。</p>
+    <p class="sub">掉落來源：首領約 8%、精英約 1%、一般小怪極低（第 10、20 波的破防菁英必掉）。史詩以上的裝備帶有詞條，每件有「品質」（80%～120%），重複獲得會升 1 級並重擲品質（取較高）；普通、稀有重複掉落會分解成 🔷 精華。精華可強化（Lv1–9）或重鑄詞條品質；Lv10 起用金幣強化，滿級 Lv30 後累積進階碎片，最多進階 ★3（每★ 效果 +10%）。同品牌裝備湊 2／3／4 件（最多 6 件）可啟用套裝加成。</p>
     <div class="btnrow" style="margin:0 0 12px"><button class="btn primary" id="gearBest">一鍵裝備最強</button><button class="btn" id="gearAll">一鍵強化／進階</button><span class="muted" id="gearBestMsg" style="align-self:center;font-size:13px"></span></div>
     <div id="gearCol" class="colBar"></div>
     <div class="gslots" id="gearSlots"></div>
@@ -1327,7 +1329,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
       <li><b>英靈</b>：到「招募 → 英靈招募」用「英靈招募券」招募，重複招募累積卡片提升星級（★1～5）。金幣升級最高 60 級；等級與星數達標可「覺醒」（共 5 階，Ⅳ 需 Lv30・★4，Ⅴ 需 Lv38・★5）；每升 1 級得 1 點「天賦」點，6 項天賦每項最高 6 階，投入 8 點後可花 3 點解鎖專屬核心天賦。天賦頁可選「依職業／輸出／生存／大招」方案一鍵分配（也能重置並重配），英靈頁另有「全員一鍵天賦」。</li>
       <li><b>神人</b>：「招募」用「神人招募券」抽神人（五大賽區混合池），每次派 1 位上陣，帶 1 招有冷卻的主動技能。重複的同名神人變成卡片，用來進階（最高 ★5）；等級上限基礎 20 級，每顆星 +2，最高 30 級。未招募的神人也會顯示在列表中，可直接前往招募。</li>
       <li><b>收藏</b>：英靈、神人、裝備各有收藏點數，招募得越多、等級越高，全隊永久傷害與生命加成越多（超過門檻後增幅遞減，三種收藏互相疊加）。</li>
-      <li><b>裝備</b>：戰鬥中擊殺敵人有機會掉落頭盔、護手、護符、武器，每欄裝備 1 件，同套裝件數越多套裝加成越大；史詩以上帶有詞條（史詩 1、傳說 2、神話 3）。重複掉落會提高裝備等級（最高 Lv30；Lv10 之後可花金幣強化）；滿級後再掉落會換金幣並累積碎片，用來「進階」（最高 3 階）。可使用「一鍵裝備最強」與「一鍵強化／進階」。</li>
+      <li><b>裝備</b>：戰鬥中擊殺敵人有機會掉落頭盔、盔甲、護手、護符、武器、靴子，每欄裝備 1 件，同套裝件數越多套裝加成越大；史詩以上帶有詞條（史詩 1、傳說 2、神話 3）。重複掉落會提高裝備等級（最高 Lv30；Lv10 之後可花金幣強化）；滿級後再掉落會換金幣並累積碎片，用來「進階」（最高 3 階）。可使用「一鍵裝備最強」與「一鍵強化／進階」。</li>
       <li><b>BOSS 副本</b>：通關主線 10 關後開放，主畫面的「BOSS 副本」卡片。限時車輪戰，輪流派出英靈挑戰巴爾卡、諭示者、四靈龍與太古龍王。其餘英靈會以 AI 同場輸出，神人也會施放技能，戰後依速度評分。可用「神技配置」預先配好副本專用神技（點數有限，需自行取捨）。</li>
       <li><b>冠軍挑戰</b>：通關主線 25 關後開放。與 拂曉軍團・白星軍團・赤焰王朝・銀鋒戰隊・絕對王座 等傳奇戰隊的 5 人對決（需依序擊敗），與副本共用同一組神技配置。</li>
       <li><b>教練團</b>：冠軍挑戰開放後，主畫面公主伴侶旁的「教練」可聘請教練；擊敗對應的冠軍戰隊才能聘請（拂曉軍團→沈策、白星軍團→崔鋒、赤焰王朝→韓烈、銀鋒戰隊→金鏡、絕對王座→魏衡）。出戰教練會在戰場喊「戰術暫停」並提供被動加成。</li>
@@ -1975,7 +1977,7 @@ $('stNext').onclick = () => { sel = Math.min(STAGES.length - 1, sel + 1); save.s
 
 
 /* ---------- 傳奇裝備 ---------- */
-const GCAT = { head: { n: '頭盔', e: '最大生命、減傷' }, mouse: { n: '護手', e: '攻速、暴擊' }, mic: { n: '護符', e: '神人冷卻、怒氣' }, mon: { n: '武器', e: '傷害、攻擊範圍' } };
+const GCAT = { head: { n: '頭盔', e: '最大生命、減傷' }, body: { n: '盔甲', e: '最大生命、減傷' }, mouse: { n: '護手', e: '攻速、暴擊' }, mic: { n: '護符', e: '神人冷卻、怒氣' }, mon: { n: '武器', e: '傷害、攻擊範圍' }, foot: { n: '靴子', e: '移動速度、閃避' } };
 const GRAR = [{ n: '普通', c: '#b9bfd6' }, { n: '稀有', c: '#5cb8ff' }, { n: '史詩', c: '#c07aff' }, { n: '傳說', c: '#ffb03c' }, { n: '神話', c: '#ff3b3b' }];
 const GEARS = [
   { id: 'h0', cat: 'head', r: 0, brand: '炎獄', name: '皮革護額' }, { id: 'h1', cat: 'head', r: 1, brand: '蛇鱗', name: '獸牙戰盔' },
@@ -1993,7 +1995,11 @@ const GEARS = [
   { id: 'n4', cat: 'mon', r: 0, brand: '炎獄', name: '艦隊短劍' }, { id: 'n5', cat: 'mon', r: 1, brand: '蛇鱗', name: '猛禽刃' },
   { id: 'n6', cat: 'mon', r: 2, brand: '裂界', name: '裂界重劍' },
   { id: 'h5', cat: 'head', r: 4, brand: '終焉', name: '龍皇戰盔' }, { id: 'm7', cat: 'mouse', r: 4, brand: '終焉', name: '弒神拳套' },
-  { id: 'c8', cat: 'mic', r: 4, brand: '終焉', name: '永夜之心' }, { id: 'n7', cat: 'mon', r: 4, brand: '終焉', name: '滅世神劍' }
+  { id: 'c8', cat: 'mic', r: 4, brand: '終焉', name: '永夜之心' }, { id: 'n7', cat: 'mon', r: 4, brand: '終焉', name: '滅世神劍' },
+  { id: 'b0', cat: 'body', r: 0, brand: '炎獄', name: '粗布護胸' }, { id: 'b1', cat: 'body', r: 1, brand: '玄武', name: '玄武皮甲' }, { id: 'b2', cat: 'body', r: 1, brand: '蛇鱗', name: '蛇鱗胸甲' },
+  { id: 'b3', cat: 'body', r: 2, brand: '裂界', name: '裂界戰甲' }, { id: 'b4', cat: 'body', r: 3, brand: '極曜', name: '極曜聖鎧' }, { id: 'b5', cat: 'body', r: 4, brand: '終焉', name: '終焉龍鱗甲' },
+  { id: 'f0', cat: 'foot', r: 0, brand: '炎獄', name: '麻布草鞋' }, { id: 'f1', cat: 'foot', r: 1, brand: '玄武', name: '獵風長靴' }, { id: 'f2', cat: 'foot', r: 1, brand: '蛇鱗', name: '蛇鱗軟靴' },
+  { id: 'f3', cat: 'foot', r: 2, brand: '裂界', name: '疾影戰靴' }, { id: 'f4', cat: 'foot', r: 3, brand: '極曜', name: '雲步行靴' }, { id: 'f5', cat: 'foot', r: 4, brand: '終焉', name: '踏界之靴' }
 ];
 /* 高階裝備詞條：史詩 1 條、傳說 2 條、神話 3 條（依裝備固定，數值隨稀有度提高） */
 const AXP = [{ k: 'cm', n: '暴擊傷害', u: .15 }, { k: 'dmg', n: '傷害', u: .06 }, { k: 'crit', n: '暴擊率', u: .05 }, { k: 'spd', n: '攻擊速度', u: .06 }, { k: 'hp', n: '最大生命', u: .08 }, { k: 'red', n: '減傷', u: .03 }, { k: 'cd', n: '神人冷卻', u: .05 }, { k: 'rage', n: '怒氣獲得', u: .12 }, { k: 'rng', n: '攻擊範圍', u: .14 }];
@@ -2015,7 +2021,7 @@ const gcCP = () => GEARS.reduce((a, g) => a + gearCP(g), 0), gcEff = () => Math.
 const gearV = g => { const L = Math.max(1, gearLv(g.id)); return GBASE[g.r] * (1 + .25 * (Math.min(L, 5) - 1) + .2 * Math.max(0, Math.min(L, 10) - 5) + .08 * Math.max(0, L - 10)) * (1 + .1 * gearTier(g.id)); };
 function gearEff(g) {
   const v = gearV(g), f = x => (Math.round(x * 10) / 10);
-  return { head: `最大生命 +${f(v)}%、減傷 +${f(v / 3)}%`, mouse: `攻擊速度 +${f(v)}%、暴擊率 +${f(v / 2)}%`, mic: `神人冷卻 -${f(v * 1.2)}%、怒氣獲得 +${f(v * 2)}%`, mon: `傷害 +${f(v)}%、攻擊範圍 +${Math.round(v * 1.5)}` }[g.cat];
+  return { head: `最大生命 +${f(v)}%、減傷 +${f(v / 3)}%`, mouse: `攻擊速度 +${f(v)}%、暴擊率 +${f(v / 2)}%`, mic: `神人冷卻 -${f(v * 1.2)}%、怒氣獲得 +${f(v * 2)}%`, mon: `傷害 +${f(v)}%、攻擊範圍 +${Math.round(v * 1.5)}`, body: `最大生命 +${f(v * .5)}%、減傷 +${f(v / 3)}%`, foot: `移動速度 +${f(v * 1.2)}%、閃避率 +${f(v / 3)}%` }[g.cat];
 }
 const SET_TXT = ['', '', '裝備效果（含詞條）×1.15', '再加：暴擊傷害 +25%、減傷 +5%', '再加：傷害 +12%、神人冷卻 -8%'];
 function gearSet(eq) {
@@ -2025,20 +2031,21 @@ function gearSet(eq) {
 }
 function gearB(eq) {
   eq = eq || save.gearEq || {};
-  const b = { hp: 0, red: 0, spd: 0, crit: 0, cd: 0, rage: 0, dmg: 0, rng: 0, cm: 0 };
+  const b = { hp: 0, red: 0, spd: 0, crit: 0, cd: 0, rage: 0, dmg: 0, rng: 0, cm: 0, mv: 0, dg: 0 };
   Object.values(eq).forEach(id => {
     const g = GEAR_BY[id]; if (!g || !gearLv(id)) return; const v = gearV(g) / 100;
     if (g.cat === 'head') { b.hp += v; b.red += v / 3; } else if (g.cat === 'mouse') { b.spd += v; b.crit += v / 2; }
-    else if (g.cat === 'mic') { b.cd += v * 1.2; b.rage += v * 2; } else { b.dmg += v; b.rng += v * 150; }
+    else if (g.cat === 'mic') { b.cd += v * 1.2; b.rage += v * 2; } else if (g.cat === 'body') { b.hp += v * .5; b.red += v / 3; } else if (g.cat === 'foot') { b.mv += v * 1.2; b.dg += v / 3; } else { b.dmg += v; b.rng += v * 150; }
     (g.ax || []).forEach(a => { b[a.k] += (a.k === 'rng' ? a.v * 150 : a.v) * gearQ(g.id); });
   });
   const st = gearSet(eq);
   if (st.n >= 2) Object.keys(b).forEach(k => { b[k] *= 1.15; });
   if (st.n >= 3) { b.red += .05; b.cm += .25; }
   if (st.n >= 4) { b.dmg += .12; b.cd += .08; }
+  b.red = Math.min(.5, b.red); b.dg = Math.min(.3, b.dg);
   return b;
 }
-const gearScore = b => b.hp + b.red * 2 + b.spd + b.crit * 1.5 + b.cd + b.rage * .3 + b.dmg * 1.2 + b.rng / 200 + b.cm * .4;
+const gearScore = b => b.hp + b.red * 2 + b.spd + b.crit * 1.5 + b.cd + b.rage * .3 + b.dmg * 1.2 + b.rng / 200 + b.cm * .4 + b.mv * .3 + b.dg * 2;
 const GICON = {};
 function gearIcon(g) {
   if (GICON[g.id]) return GICON[g.id];
@@ -2057,6 +2064,13 @@ function gearIcon(g) {
     x.beginPath(); x.arc(48, 34, 16, Math.PI * 1.1, Math.PI * 1.9, true); x.stroke(); x.beginPath(); x.moveTo(34, 36); x.lineTo(48, 50); x.lineTo(62, 36); x.stroke();
     x.fillStyle = col; x.beginPath(); x.moveTo(48, 46); x.lineTo(64, 64); x.lineTo(48, 84); x.lineTo(32, 64); x.closePath(); x.fill(); x.stroke();
     x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(40, 62); x.lineTo(48, 52); x.stroke(); x.strokeStyle = '#efe8d6'; x.lineWidth = 4;
+  } else if (g.cat === 'body') { /* 盔甲 */
+    x.beginPath(); x.moveTo(26, 22); x.lineTo(40, 16); x.quadraticCurveTo(50, 28, 60, 16); x.lineTo(74, 22); x.lineTo(80, 40); x.lineTo(68, 46); x.lineTo(68, 82); x.lineTo(32, 82); x.lineTo(32, 46); x.lineTo(20, 40); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = col; x.fillRect(32, 58, 36, 7); x.strokeRect(32, 58, 36, 7); x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(50, 30); x.lineTo(50, 54); x.stroke(); x.strokeStyle = '#efe8d6'; x.lineWidth = 4;
+  } else if (g.cat === 'foot') { /* 靴子 */
+    x.beginPath(); x.moveTo(34, 20); x.lineTo(58, 20); x.lineTo(58, 56); x.lineTo(78, 66); x.quadraticCurveTo(82, 78, 70, 80); x.lineTo(30, 80); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = col; x.fillRect(32, 18, 28, 9); x.strokeRect(32, 18, 28, 9); x.fillStyle = '#efe8d6'; x.fillRect(30, 76, 46, 6); x.strokeRect(30, 76, 46, 6);
+    x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(38, 34); x.lineTo(52, 34); x.moveTo(38, 44); x.lineTo(52, 44); x.stroke(); x.strokeStyle = '#efe8d6'; x.lineWidth = 4;
   } else { /* 武器：劍 */
     x.beginPath(); x.moveTo(72, 16); x.lineTo(76, 22); x.lineTo(40, 62); x.lineTo(32, 60); x.closePath(); x.fillStyle = '#d8def0'; x.fill(); x.stroke();
     x.fillStyle = col; x.beginPath(); x.moveTo(24, 52); x.lineTo(46, 74); x.lineTo(42, 78); x.lineTo(20, 56); x.closePath(); x.fill(); x.stroke();
@@ -2111,16 +2125,18 @@ function renderGear() {
       <g fill="none" stroke="#aab2d0" stroke-width="5" stroke-linecap="round"><circle cx="100" cy="58" r="20"/><path d="M100 78V152M100 100L68 130M100 100L134 126M100 152L76 214M100 152L124 214"/></g>
       <path d="M77 56a23 23 0 0 1 46 0z" fill="${fl(col('head'))}" fill-opacity=".55" stroke="${sk(col('head'))}" stroke-width="3" ${dsh(col('head'))} style="${gl(col('head'))}"/>
       <circle cx="68" cy="131" r="8" fill="${fl(col('mouse'))}" fill-opacity=".55" stroke="${sk(col('mouse'))}" stroke-width="3" ${dsh(col('mouse'))} style="${gl(col('mouse'))}"/><circle cx="134" cy="127" r="8" fill="${fl(col('mouse'))}" fill-opacity=".55" stroke="${sk(col('mouse'))}" stroke-width="3" ${dsh(col('mouse'))} style="${gl(col('mouse'))}"/>
+      <path d="M80 88h40l8 14-6 50H78l-6-50z" fill="${fl(col('body'))}" fill-opacity=".4" stroke="${sk(col('body'))}" stroke-width="3" stroke-linejoin="round" ${dsh(col('body'))} style="${gl(col('body'))}"/>
       <path d="M100 108l9 12-9 14-9-14z" fill="${fl(col('mic'))}" fill-opacity=".6" stroke="${sk(col('mic'))}" stroke-width="3" ${dsh(col('mic'))} style="${gl(col('mic'))}"/>
+      <g ${dsh(col('foot'))} fill="${fl(col('foot'))}" fill-opacity=".6" stroke="${sk(col('foot'))}" stroke-width="3" stroke-linejoin="round" style="${gl(col('foot'))}"><path d="M66 212h20v10l6 6H64z"/><path d="M114 212h20v10l-6 6h-28z"/></g>
       <g stroke="${sk(col('mon'))}" stroke-width="5" stroke-linecap="round" ${dsh(col('mon'))} style="${gl(col('mon'))}"><path d="M134 127L172 52"/><path d="M158 94l-14-7"/></g></svg>`;
-    const slot = (cat, c, r) => { const g = EQ[cat]; return `<button class="gds ${g ? '' : 'empty'}" data-gs="${cat}" style="grid-column:${c};grid-row:${r};${g ? `--rc:${GRAR[g.r].c}` : ''}"><span class="gdi">${g ? `<img src="${gearUrl(g)}" alt="">` : '＋'}</span><small>${GCAT[cat].n}</small><b>${g ? g.name : '未裝備'}</b><em>${g ? `Lv${gearLv(g.id)}${gearTier(g.id) ? '★'.repeat(gearTier(g.id)) : ''}` : GCAT[cat].e.split('、')[0]}</em>${g ? `<span class="gdx">${(g.ax && g.ax.length) ? gearAxTxt(g).map(t => `<i>${t}</i>`).join('') + `<u style="color:${gearQ(g.id) >= 1.05 ? '#7aff9a' : gearQ(g.id) < .95 ? '#ff8a8a' : 'var(--mute)'}">品質 ${Math.round(gearQ(g.id) * 100)}%</u>` : '<u>無詞條</u>'}</span>` : ''}</button>`; };
-    $('gearSlots').innerHTML = `<div class="gdoll">${slot('head', 1, 1)}${slot('mouse', 1, 2)}${svg}${slot('mic', 3, 1)}${slot('mon', 3, 2)}</div>`; }
+    const slot = (cat, c, r) => { const g = EQ[cat]; return `<button class="gds ${g ? '' : 'empty'}" data-gs="${cat}" style="grid-column:${c};grid-row:${r};${g ? `--rc:${GRAR[g.r].c}` : ''}"><span class="gdi">${g ? `<img src="${gearUrl(g)}" alt="">` : '＋'}</span><small>${GCAT[cat].n}</small><b>${g ? g.name : '未裝備'}</b><em>${g ? `Lv${gearLv(g.id)}${gearTier(g.id) ? '★'.repeat(gearTier(g.id)) : ''}` : GCAT[cat].e.split('、')[0]}</em>${g ? `<span class="gdx">${gearEff(g).split('、').map(t => `<i class="mn">${t}</i>`).join('')}${(g.ax && g.ax.length) ? gearAxTxt(g).map(t => `<i>${t}</i>`).join('') + `<u style="color:${gearQ(g.id) >= 1.05 ? '#7aff9a' : gearQ(g.id) < .95 ? '#ff8a8a' : 'var(--mute)'}">品質 ${Math.round(gearQ(g.id) * 100)}%</u>` : '<u>無詞條</u>'}</span>` : ''}</button>`; };
+    $('gearSlots').innerHTML = `<div class="gdoll">${slot('head', 1, 1)}${slot('body', 1, 2)}${slot('foot', 1, 3)}${svg}${slot('mouse', 3, 1)}${slot('mic', 3, 2)}${slot('mon', 3, 3)}</div>`; }
   const gs = gearSet(eq);
-  $('gearSet').innerHTML = Object.keys(gs.cnt).sort((a, c) => gs.cnt[c] - gs.cnt[a]).map(k => `<span class="chip set ${gs.cnt[k] >= 2 ? 'on' : ''}">${k}<i>${gs.cnt[k]}/4</i></span>`).join('') +
+  $('gearSet').innerHTML = Object.keys(gs.cnt).sort((a, c) => gs.cnt[c] - gs.cnt[a]).map(k => `<span class="chip set ${gs.cnt[k] >= 2 ? 'on' : ''}">${k}<i>${gs.cnt[k]}/6</i></span>`).join('') +
     `<small class="muted" style="flex-basis:100%;font-size:12px;line-height:1.5">同品牌套裝（取件數最多的品牌）：2 件 ${SET_TXT[2]}；3 件 ${SET_TXT[3]}；4 件 ${SET_TXT[4]}。${gs.n >= 2 ? `<b style="color:var(--gold)">目前啟用：${gs.brand} ${gs.n} 件</b>` : ''}</small>`;
   { const cp = gcCP(), have = GEARS.filter(g => gearLv(g.id)).length, full = GEARS.filter(g => gearLv(g.id) >= GMAX).length; $('gearCol').innerHTML = `<div class="cbt"><b>裝備收藏</b>已收集 ${have}/${GEARS.length}　滿級 ${full}　收藏點數 <b style="margin:0">${cp}</b> / ${GC_CAP}</div><div class="cbb"><i style="width:${Math.min(cp, GC_CAP) / GC_CAP * 100}%"></i></div><div class="cbt">全隊永久加成：<span style="color:var(--gold)">傷害 +${(gcEff() * .008).toFixed(1)}%</span>、<span style="color:var(--jade)">最大生命 +${(gcEff() * .012).toFixed(1)}%</span>（上限 傷害 +${(GC_EFFMAX * .008).toFixed(1)}%、生命 +${(GC_EFFMAX * .012).toFixed(1)}%；與神人、英靈收藏疊加）</div><small>每件裝備：（稀有度 +1）×（2 + 等級 + 進階×4）點。超過 ${GC_SOFT} 點後每點只算 ${GC_RATE * 100}% 效果，最高 ${GC_CAP} 點。</small>`; }
   const b = gearB();
-  $('gearSum').innerHTML = `<span class="gess">🔷 精華 ${save.gEss | 0}</span>　` + `目前加成：生命 +${Math.round(b.hp * 100)}%　減傷 +${(b.red * 100).toFixed(1)}%　攻速 +${(b.spd * 100).toFixed(1)}%　暴擊 +${(b.crit * 100).toFixed(1)}%　暴傷 +${Math.round(b.cm * 100)}%　冷卻 -${(b.cd * 100).toFixed(1)}%　傷害 +${(b.dmg * 100).toFixed(1)}%`;
+  $('gearSum').innerHTML = `<span class="gess">🔷 精華 ${save.gEss | 0}</span>　` + `目前加成：生命 +${Math.round(b.hp * 100)}%　減傷 +${(b.red * 100).toFixed(1)}%　攻速 +${(b.spd * 100).toFixed(1)}%　暴擊 +${(b.crit * 100).toFixed(1)}%　暴傷 +${Math.round(b.cm * 100)}%　冷卻 -${(b.cd * 100).toFixed(1)}%　傷害 +${(b.dmg * 100).toFixed(1)}%　移速 +${Math.round(b.mv * 100)}%　閃避 +${(b.dg * 100).toFixed(1)}%`;
   $('gearList').innerHTML = Object.keys(GCAT).map(cat => `<h3 class="gh">${GCAT[cat].n}<small>${GCAT[cat].e}</small></h3><div class="ggrid">` + GEARS.filter(g => g.cat === cat).map(g => {
     const n = gearLv(g.id), on = eq[cat] === g.id;
     return n ? `<div class="gcard ${on ? 'on' : ''}" style="--rc:${GRAR[g.r].c}"><img src="${gearUrl(g)}" alt=""><div class="gi"><span class="rar">${GRAR[g.r].n}</span><b>${g.brand}</b><span>${g.name}</span><em>${gearEff(g)}</em>${gearAxH(g)}<small>Lv${n}/${GMAX}${gearTier(g.id) ? `　${'★'.repeat(gearTier(g.id))}${'☆'.repeat(GTMAX - gearTier(g.id))}進階` : ''}${n < GMAX ? (g.r <= 1 ? '　重複獲得會分解成精華（Lv1–5 每級 +25%、Lv6–10 每級 +20%、Lv11+ 每級 +8%）' : '　再獲得 +1 級並重擲詞條品質（Lv1–5 每級 +25%、Lv6–10 每級 +20%、Lv11+ 每級 +8%）') : `　已滿級・再掉落換 ${GOVF[g.r]} 金幣${gearTier(g.id) < GTMAX ? `＋進階碎片（${gearSh(g.id)}/${GSH[gearTier(g.id)]}）` : ''}`}</small></div><div class="gbt"><button class="btn small ${on ? '' : 'primary'}" data-g="${g.id}" ${on ? 'disabled' : ''}>${on ? '裝備中' : '裝備'}</button>${n < 10 ? `<button class="btn small" data-gup="${g.id}" ${(save.gEss | 0) < gearEssCost(g) ? 'disabled' : ''}>強化 🔷${gearEssCost(g)}</button>` : n < GMAX ? `<button class="btn small" data-gup="${g.id}" ${save.gold < gearUpCost(g) ? 'disabled' : ''}>強化 ${gearUpCost(g).toLocaleString()}</button>` : ''}${g.r >= 2 ? `<button class="btn small" data-grr="${g.id}" ${(save.gEss | 0) < GRR[g.r] ? 'disabled' : ''}>重鑄 🔷${GRR[g.r]}</button>${save.gearQp && save.gearQp[g.id] ? `<button class="btn small" data-gundo="${g.id}">換回 ${Math.round(save.gearQp[g.id] * 100)}%</button>` : ''}` : ''}${n >= GMAX && gearTier(g.id) < GTMAX ? `<button class="btn small primary" data-gadv="${g.id}" ${gearSh(g.id) < GSH[gearTier(g.id)] || save.gold < gearAdvCost(g) ? 'disabled' : ''}>進階 ${gearAdvCost(g).toLocaleString()}</button>` : ''}</div></div>`
@@ -4479,7 +4495,7 @@ function recalc() {
   if (tier('item') >= 3) p.reduce += .08;
   p.atk = (14 + 2 * (G.wave - 1)) * (1 + .05 * (cl - 1)) * (c.ranged ? .88 : 1) * (c.id === 'darius' ? 1.12 : c.id === 'renekton' ? 1.08 : c.id === 'gruk' ? 1.06 : c.id === 'jarvan' ? 1.06 : c.id === 'alistar' ? 1.05 : 1) * (1 + .05 * lv('lifekill')) * ((G.heroes || []).some(h => bondOf(c.id, h.id) === 2) ? 1.06 : 1);
   p.ranged = !!c.ranged; if (p.ranged) p.range = 300 + (c.id === 'kayle' ? 10 : 0) + (c.id === 'caitlyn' ? 60 : 0) + (tier('item') >= 2 ? 20 : 0);
-  p.range += G.gb.rng; p.dodge = Math.min(.5, p.dodge); p.reduce = Math.min(.6, p.reduce); p.crit = Math.min(.9, p.crit);
+  p.range += G.gb.rng; p.dodge += G.gb.dg || 0; p.walk *= 1 + Math.min(.6, G.gb.mv || 0); p.dodge = Math.min(.5, p.dodge); p.reduce = Math.min(.6, p.reduce); p.crit = Math.min(.9, p.crit);
   const nm = Math.round((120 + 5 * (G.wave - 1) + 12 * (cl - 1)) * (tier('summ') >= 1 ? 1.12 : 1) * (1 + G.gb.hp) * (G.supHp || 1)); p.hp += nm - p.maxHp; p.maxHp = nm;
 }
 const CAT1 = { rune: '符', summ: '術', item: '器' };
@@ -4501,7 +4517,7 @@ const isBW = w => G && G.endless ? w % 10 === 0 : G && G.cm ? w === G.cm.waves :
 const isRush = w => G && G.endless ? (w >= 7 && w % 5 === 2) : (w === 5 || w === 10 || w === 15);
 function buildWave(si, w) {
   const s = si + 1, list = [];
-  const n = Math.min(G.endless ? 130 : 999, Math.floor(1.6 * (7 + w * 1.7) * Math.min(1.8, 1 + (s - 1) * .12) * (s > 30 ? 1 + (s - 30) * .03 : 1) * (s > 60 && !G.endless ? 1.3 + (s - 60) * .03 : 1)) * (!G.endless && !G.cm && w <= 4 ? .72 : 1));
+  const n = Math.min(G.endless ? 130 : 999, Math.floor(2.1 * (7 + w * 1.7) * Math.min(1.8, 1 + (s - 1) * .12) * (s > 30 ? 1 + (s - 30) * .03 : 1) * (s > 60 && !G.endless ? 1.3 + (s - 60) * .03 : 1)) * (!G.endless && !G.cm && w <= 4 ? .72 : 1));
   const rush = isRush(w);
   const pool = [['minion', 10]];
   if (w >= 3) pool.push(['wolf', 5]);
@@ -4544,12 +4560,12 @@ function mkEnemy(type, side, el) {
   const t = ET[type], si = G.dsi != null ? G.dsi : G.si, w = G.endless && G.wave > 20 ? 20 + (G.wave - 20) * .35 : G.wave;
   const ramp = Math.min(1, (w + 1) / 10);
   const sa = Math.min(si, 9), sb = Math.max(0, si - 9);
-  let hpm = (1.3 + (sa * .44 + sb * .16) * ramp) * (1 + (w - 1) * .2) * 1.06, dm = (1.1 + (sa * .15 + sb * .045) * ramp + (w - 1) * .06) * 1.03 * 1.35; /* 敵人傷害 +35% */
+  let hpm = (1.3 + (sa * .44 + sb * .16) * ramp) * (1 + (w - 1) * .2) * 1.06, dm = (1.1 + (sa * .15 + sb * .045) * ramp + (w - 1) * .06) * 1.03 * 1.62; /* 敵人傷害 +62% */
   if (!G.endless && !G.cm && w <= 4) hpm *= .85; /* 前 4 波暖身 */
   if (si > 29) { const sc = si - 29, sx = Math.max(0, sc - 10); hpm *= 1 + Math.min(sc, 10) * .42 + sx * .3; dm *= 1 + Math.min(sc, 10) * .12 + sx * .09; }
   if (G.endless && G.wave > 20) { const x = Math.min(G.wave - 20, 80), x2 = Math.max(0, G.wave - 100); hpm *= Math.pow(1.075, x) * (1 + x * .03) * (1 + x2 * .12); dm *= Math.pow(1.08, x) * (1 + x * .035) * (1 + x2 * .08); } /* 第 100 波後由指數成長改為緩坡，避免後段卡死 */
   const e = {
-    type, x: side < 0 ? -(t.r + 26) : W + t.r + 26, side, hp: t.hp * hpm, maxHp: t.hp * hpm, spd: t.spd * 2.75 * (1 + si * .03) * rand(.92, 1.08),
+    type, x: side < 0 ? -(t.r + 26) : W + t.r + 26, side, hp: t.hp * hpm, maxHp: t.hp * hpm, spd: t.spd * 3.15 * (1 + si * .03) * rand(.92, 1.08),
     dmg: t.dmg * dm, r: t.r, atkCd: t.atkCd, atkT: rand(.2, .8), stun: 0, slow: 0, burnT: 0, burnDps: 0, kv: 0, flash: 0, frog: false, dead: false,
     atkDur: .38, pend: false, pendAt: 0, elite: !!t.elite, boss: !!t.boss, ranged: !!t.ranged, range: t.range || 0, ph: Math.random() * 6.28, atkAnim: 0, stagger: 0,
     color: t.color || G.st.tint, summonT: 7, sk: SKINS[G.si % SKINS.length], vr: Math.floor(Math.random() * 3), healT: 2.5
@@ -9385,10 +9401,10 @@ const GUIDES = {
   brk: ['🛡️', '破防菁英', ['頭上有「破防條」的敵人，被攻擊會累積破防值。', '破防條滿了會硬直約 2.4 秒，期間受到的傷害 +50%。', '破防後有 10 秒冷卻，抓準時機輸出。', '第 10、20 波的破防菁英必掉裝備。']],
   boss: ['👹', 'BOSS 戰', ['BOSS 生命很高，也有破防條。', '出招前會有預警，預警期間攻擊能更快累積破防。', '破防後全力輸出；擊敗 BOSS 有機會掉落高階裝備。']],
   rage: ['🔥', '怒氣與大招', ['攻擊與受擊會累積怒氣。', '怒氣滿了會自動施放大招；也可以點大招鈕自己決定時機。']],
-  gear: ['⚔️', '第一件裝備！', ['裝備有頭盔、護手、護符、武器四個部位。', '戰鬥結束後到主畫面「裝備」穿戴。', '稀有度越高詞條越多，同套裝湊齊還有加成。']],
+  gear: ['⚔️', '第一件裝備！', ['裝備有頭盔、盔甲、護手、護符、武器、靴子六個部位。', '戰鬥結束後到主畫面「裝備」穿戴。', '稀有度越高詞條越多，同套裝湊齊還有加成。']],
   ovElite: ['🔥', '精英副本', ['主線關卡的高難度版，每關帶一個詞綴。', '需先通關主線該關與前一關精英，每次消耗體力 ×20。', '獎勵為 3 倍金幣與較好的裝備。']],
   ovMap: ['🗺️', '征途地圖', ['全部關卡依 14 個章節排列，每章 5 關。', '整章通關可領招募券。', '節點旁會標示首領的裝備掉落機率。']],
-  ovGear: ['🛡️', '裝備', ['四個部位各穿一件，詞條會影響戰鬥數值。', '稀有度分五階，最高為神話。', '同套裝件數越多，套裝加成越強。']],
+  ovGear: ['🛡️', '裝備', ['六個部位各穿一件，詞條會影響戰鬥數值。', '稀有度分五階，最高為神話。', '同套裝件數越多，套裝加成越強。']],
   ovRecruit: ['🎟️', '招募', ['簽到、任務與章節通關會獲得招募券。', '英靈券、神人券、神技券各對應不同卡池。']],
   ovTower: ['🗼', '天梯之塔', ['一對一單挑：每層只能派 1 位英靈對戰關主，每 5 層有守關。', '失敗不會損失進度，可以調整配置再試。']]
 };
@@ -9423,7 +9439,7 @@ const FEAT = {
   recruit: { n: '招募', ic: '🎟️', d: ['第一次通關的獎勵會給招募券。', '到「招募」用英靈券抽新英靈，重複抽到會累積星級。', '簽到、任務、章節通關都能拿到招募券。'], ids: ['tabRecruit'] },
   hero: { n: '神人', ic: '🧙', d: ['神人是戰鬥中自動施放技能的夥伴，每次派 1 位上陣。', '到「招募」用神人券抽取，抽到後在「神人」頁出戰、升級。', '技能有冷卻時間，升級與裝備護符可以縮短。'], ids: ['tabHero', 'loH'] },
   codex: { n: '神技圖鑑', ic: '📖', d: ['戰鬥中選過的神技會記錄在圖鑑。', '圖鑑可看技能組合、突破與套裝進度。'], ids: ['tabCodex'] },
-  gear: { n: '裝備', ic: '⚔️', d: ['擊敗首領有機會掉裝備：頭盔、護手、護符、武器。', '重複的裝備可升級或轉成精華；詞條與品質會影響戰力。', '同套裝件數越多，套裝加成越強。'], ids: ['tabGear', 'loG'] },
+  gear: { n: '裝備', ic: '⚔️', d: ['擊敗首領有機會掉裝備：頭盔、盔甲、護手、護符、武器、靴子。', '重複的裝備可升級或轉成精華；詞條與品質會影響戰力。', '同套裝件數越多，套裝加成越強。'], ids: ['tabGear', 'loG'] },
   elite: { n: '精英副本', ic: '🔥', d: ['主線關卡的高難度版，每關帶一個詞綴。', '獎勵為 3 倍金幣與更好的裝備，每次消耗體力 ×20。'], ids: [] },
   cm: { n: '委託任務', ic: '📋', d: ['每日更新的委託，指定英靈與神人出戰。', '沒擁有的角色會以「借調」等級出借。', '完成委託可得金幣。'], ids: [] },
   cmp: { n: '伴侶', ic: '💗', d: ['公主伴侶可以送禮、培養好感。', '好感度提升會帶來永久加成。'], ids: ['tabCmp', 'btnShpCmp'] },
