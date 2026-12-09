@@ -4506,7 +4506,7 @@ function recalc() {
   p.dodge = .08 * lv('dodge') + (evo('gale2') ? .08 : 0); p.reduce = .05 * lv('purify') + G.gb.red + (evo('bulwark2') ? .05 : 0);
   const c = G.champ, cl = G.cl;
   p.crit += c.id === 'ezreal' ? .06 : c.id === 'yasuo' ? .15 : c.id === 'caitlyn' ? .08 : c.id === 'zed' ? .1 : c.id === 'talon' ? .1 : 0; p.critMul += c.id === 'zed' ? .3 : 0; p.reduce += c.id === 'leona' ? .1 : c.id === 'shen' ? .08 : c.id === 'thresh' ? .06 : 0; p.dodge += c.id === 'wukong' ? .12 : 0;
-  p.hits = 2 + (c.id === 'kayle' || c.id === 'jarvan' || c.id === 'thresh' || c.id === 'talon' ? 1 : 0); p.range = 110 + (c.id === 'darius' ? 16 : 0) + (c.id === 'thresh' ? 25 : 0) + (c.id === 'kayle' ? 10 : 0) + (c.id === 'jarvan' ? 30 : 0) + (c.id === 'darius' ? 10 : 0);
+  p.hits = 3 + (c.id === 'kayle' || c.id === 'jarvan' || c.id === 'thresh' || c.id === 'talon' ? 1 : 0); p.range = 110 + (c.id === 'darius' ? 16 : 0) + (c.id === 'thresh' ? 25 : 0) + (c.id === 'kayle' ? 10 : 0) + (c.id === 'jarvan' ? 30 : 0) + (c.id === 'darius' ? 10 : 0);
   if (tier('rune') >= 3) { p.crit += .15; p.critMul += .3; }
   if (tier('summ') >= 2) p.reduce += .08;
   if (tier('item') >= 2) { p.range += 20; p.hits += 1; }
@@ -4573,6 +4573,11 @@ function buildWave(si, w) {
       if (mode === 1) side = -side; e.side = side; tm += gap * (rush ? 1 : .65) * (.7 + Math.random() * .6); e.delay = tm; e.bi = bi; e.bsz = bsz; bi++;
     }); }
   { const pe = Math.min(G.endless ? .16 : .08, .01 + .003 * w + si * .002); list.forEach(e => { if (w >= 4 && !e.rush && e.type !== 'cannon' && e.type !== 'bomber' && Math.random() < pe) e.el = 1; }); }
+  if (!isBW(w) && !rush && w >= 3) { /* 雜兵潮：成群的低血量小怪，一刀掃一片 */
+    const tail = list.reduce((m, e) => Math.max(m, e.delay), 4), spool = ['minion', 'minion', 'wolf', 'slime']; if (si >= 1 && w >= 4) spool.push('bat', 'bat');
+    const packs = Math.max(1, Math.round(list.length * (G.endless ? .26 : .42) / 10));
+    for (let k = 0; k < packs; k++) { const sd = Math.random() < .5 ? -1 : 1, t0 = rand(3, Math.max(4, tail * .9)), ty = spool[Math.floor(Math.random() * spool.length)], m = 12 + Math.floor(Math.random() * 9);
+      for (let i = 0; i < m; i++) list.push({ type: Math.random() < .75 ? ty : spool[Math.floor(Math.random() * spool.length)], side: sd, delay: t0 + i * .09 + Math.random() * .05, sw: 1, landed: true }); } }
   if (!G.endless && !G.cm && !G.raid && (w === 10 || w === 20)) { /* 破防菁英：累積失衡條，滿格後癱瘓並受傷 +50% */
     const ns = w === 10 ? 1 : 2; for (let i = 0; i < ns; i++) list.push({ type: w === 10 ? 'golem' : (i ? 'berserk' : 'golem'), el: 'brk', side: i % 2 ? -1 : 1, delay: 3.5 + i * 5 }); }
   if (isBW(w)) list.push({ type: 'boss', side: Math.random() < .5 ? -1 : 1, delay: .6 });
@@ -5205,7 +5210,7 @@ function swing(side) {
 function resolveSwing() {
   const p = G.p, side = p.pendSide;
   const targets = G.enemies.filter(e => !e.dead && (p.style === 24 || (side < 0 ? e.x < PX : e.x >= PX)) && Math.abs(e.x - PX) - e.r <= p.range)
-    .sort((a, b) => Math.abs(a.x - PX) - Math.abs(b.x - PX)).slice(0, p.hits + (G.buff.clone > 0 ? 3 : 0) + (p.style === 24 ? 2 : 0));
+    .sort((a, b) => Math.abs(a.x - PX) - Math.abs(b.x - PX)).slice(0, p.hits + (G.buff.clone > 0 ? 3 : 0) + (p.style === 24 ? 2 : 0) + (p.fin ? 3 : p.cmb === 4 ? 1 : 0));
   if (G.champ.wk === 'fist' || G.champ.wk === 'claw' || G.champ.wk === 'knuckle') { G.fx.push({ k: 'ring', x: PX + side * 64, y: GY - 62, r0: 6, r1: 46, t: 0, life: .2, c: '#ffe6a8' }); sparkAt(PX + side * 70, GY - 62, side, '#fff4c0', 6, 36); streakAt(PX + side * 40, GY - 64, -side, G.champ.color, 3, 110); }
   else if (!G.champ.ranged || G.champ.wk === 'qi') {
     if (p.style !== 21 && p.style !== 24) G.fx.push({ k: 'arc', x: PX, y: GY - 78 - (JSTY.includes(p.style) ? STY[p.style].jump * .35 : 0), side, style: p.style, t: 0, life: .22, wk: G.champ.wk, c2: G.champ.color });
@@ -6277,7 +6282,7 @@ function update(dt) {
   if (G.state === 'fight') {
     { const q1 = G.queue[0]; if (q1 && !q1.tw && (q1.boss || q1.elite || q1.brkOn) && q1.delay - G.spawnT < 1.2 && !REDUCE_FX) { q1.tw = 1; (G.edgeW = G.edgeW || []).push({ side: q1.side < 0 ? -1 : 1, t: 0, dur: 1.4, c: q1.boss ? '255,40,60' : '255,170,40' }); try { SFX.warn(); } catch (e) {} } }
     G.spawnT += dt * (G.enemies.some(b => b.boss && !b.dead && b.entT != null) ? .5 : 1);
-    while (G.queue.length && G.queue[0].delay <= G.spawnT) { const q0 = G.queue[0]; if (!q0.landed && introRoll(q0)) break; const q = G.queue.shift(); const ne = q.pre || (q.raid ? mkRaidBoss(q.raid, q.sub, q.side, q.i) : mkEnemy(q.type, q.side, q.el)); if (q.ik) introLand(ne, q); if (ne.boss && !q.pre && !G.cm) { ne.x = clamp(PX + ne.side * Math.min(330, visHalf() - 90), 80, W - 80); try { bossEnter(ne); } catch (er) {} } if (q.rush) { ne.hp *= .5; ne.maxHp *= .5; ne.rush = 1; } if (q.bsz && !q.raid && !q.pre) ne.spd *= q.bi < 2 ? 1.14 : q.bi >= q.bsz - 2 ? .93 : 1; G.enemies.push(ne); onSpawn(ne); }
+    while (G.queue.length && G.queue[0].delay <= G.spawnT) { const q0 = G.queue[0]; if (!q0.landed && introRoll(q0)) break; const q = G.queue.shift(); const ne = q.pre || (q.raid ? mkRaidBoss(q.raid, q.sub, q.side, q.i) : mkEnemy(q.type, q.side, q.el)); if (q.ik) introLand(ne, q); if (ne.boss && !q.pre && !G.cm) { ne.x = clamp(PX + ne.side * Math.min(330, visHalf() - 90), 80, W - 80); try { bossEnter(ne); } catch (er) {} } if (q.rush) { ne.hp *= .5; ne.maxHp *= .5; ne.rush = 1; } if (q.sw && !ne.boss && !ne.elite) { ne.hp *= .4; ne.maxHp *= .4; ne.dmg *= .75; ne.spd *= 1.08; ne.sw = 1; } if (q.bsz && !q.raid && !q.pre) ne.spd *= q.bi < 2 ? 1.14 : q.bi >= q.bsz - 2 ? .93 : 1; G.enemies.push(ne); onSpawn(ne); }
   }
   // walk toward the fight
   p.moving = false;
@@ -10252,6 +10257,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a7', d: '2026-12-09', tag: '更新', t: '雜兵潮來襲，一刀掃一片', ls: ['普攻一次可以打到更多敵人，第 4 段連擊多 1 隻、第 5 段終結技多 3 隻。', '各關卡新增成群衝來的雜兵潮：血量低、數量多，專門給你割草。', '雜兵潮的敵人較脆，但數量可觀，注意別被包圍。'] },
   { id: 'a6', d: '2026-12-09', tag: '更新', t: '割草更爽快！', ls: ['每隻敵人倒下都會噴出金幣，掉落物會飛向角色，吸取時音階會隨連續拾取一路升高。', '菁英與 Boss 倒下會觸發「磁暴吸取」，場上掉落物瞬間全部被吸過來。', '短時間內清掉一大群敵人，會跳出「一波 5／10／20 殺」的爆裂演出。', '偶爾會掉出藍色的靈晶，運氣好的話別錯過。'] },
   { id: 'a5', d: '2026-12-09', tag: '更新', t: '新怪物登場，裝備湊齊六件！', ls: ['裂隙裡出現新的怪物與野獸：史萊姆、吸血蝠、蠻牙野豬、毒牙巨蛛、裂爪巨熊，闖關時小心。', '裝備新增「盔甲」與「靴子」，六個部位湊齊；靴子加移速與閃避，盔甲加生命與減傷。', '教練團升級為「軍師團」，替你運籌帷幄。', '英靈們與敵人的戰鬥碎念變多了，聽聽誰最愛耍嘴皮。', '「技能口白」語音功能已移除。', '登入畫面新增公告，主畫面頂端有跑馬燈，神話好運會被大家看見。'] },
   { id: 'a4', d: '2026-12-08', tag: '調整', t: '主畫面更清爽', ls: ['放置寶箱換成新造型，簽到、任務、地圖、設定排在兩側，更好點。', '主畫面拿掉兩列資訊，空間更寬敞；天梯與裝備仍可從下方選單進入。', '裝備頁的角色立繪變大，穿搭一目了然。'] },
