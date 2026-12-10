@@ -255,6 +255,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 @keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .ann-btn{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:3;background:rgba(10,12,26,.78);border:1px solid rgba(255,210,74,.5);color:#ffe9a8}
 .ann-btn.law{right:auto;left:max(12px,env(safe-area-inset-left,0px));border-color:rgba(160,190,255,.45);color:#cfe0ff}
+#ovAcc{background:#07091a;z-index:60}#ovAcc .sheet{background:#0c0f1d;min-height:100%}.accf input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#070a16;color:#fff;font-size:15px;margin:6px 0}.accf .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.accmsg{min-height:20px;font-size:13px;margin-top:8px}.accdev{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;margin:6px 0;font-size:13px}.accdev b{flex:1}.acccmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.acccmp>div{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px;font-size:13px;line-height:1.6}
 #ovLaw{background:#07091a;z-index:60}#ovLaw .sheet{background:#0c0f1d;min-height:100%}
 .lawtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.lawtabs .btn.on{background:#ffd24a;color:#1a1204}
 .lawbody{font-size:14px;line-height:1.75}.lawbody h3{margin:16px 0 6px;font-size:15px;color:#ffd24a}.lawbody table{width:100%;border-collapse:collapse;margin:6px 0 10px}.lawbody td,.lawbody th{border:1px solid rgba(255,255,255,.14);padding:6px 8px;text-align:left;font-size:13px}.lawbody .draft{background:rgba(255,120,80,.12);border:1px solid rgba(255,120,80,.4);border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0}
@@ -860,6 +861,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <button class="btn small ann-btn" id="btnAnn" aria-label="遊戲公告">📢 公告<i class="adot" id="annDot" hidden></i></button>
     <div class="login-cta">
       <button class="start" id="btnLogin">遊客登入</button>
+      <button class="btn small" id="btnAcc">🔐 帳號登入／註冊（雲端存檔）</button>
       <small>進度保存在這台裝置的瀏覽器裡；換裝置或換頁面請用「紀錄碼」轉移</small>
       <button class="btn small" id="btnLoginCode">輸入紀錄碼</button>
     </div>
@@ -1041,6 +1043,12 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div id="cdxBody"></div>
   </div>
 </div>
+<div class="overlay" id="ovAcc" hidden>
+  <div class="sheet" style="max-width:560px">
+    <div class="panelhead"><button class="btn small js-close" id="accBack">← 返回</button><h2 class="grow">帳號與雲端存檔</h2></div>
+    <div class="accf" id="accBody"></div>
+  </div>
+</div>
 <div class="overlay" id="ovLaw" hidden>
   <div class="sheet" style="max-width:640px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">機率・條款・回報</h2></div>
@@ -1062,6 +1070,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div class="setrow"><div class="lb">機率公告・條款・問題回報<small>招募與掉落機率、隱私權政策、服務條款、回報資訊</small></div><button class="btn small" id="setLaw">查看</button></div>
     <div class="setrow"><div class="lb">角色名稱<small id="setNameV"></small></div><button class="btn small" id="setName">改名</button></div>
     <div class="setrow"><div class="lb">兌換序號<small>輸入序號領取獎勵，一般序號每個存檔限用一次，鑽石序號可重複使用</small></div><button class="btn small" id="setRedeem">輸入</button></div>
+    <div class="setrow"><div class="lb">帳號與雲端存檔<small id="setAccV">未登入（遊客）</small></div><button class="btn small" id="setAcc">登入／管理</button></div>
     <div class="setrow"><div class="lb">紀錄碼（備份／轉移）<small>產生一串代碼，在別的裝置或頁面貼上即可還原全部進度</small></div><button class="btn small" id="setCode">開啟</button></div>
     <div class="setrow" id="setGuideRow"><div class="lb">新手教學／世界觀<small>重看主畫面導覽或序章劇情</small></div><div class="seg"><button class="btn small" id="setTour">導覽</button><button class="btn small" id="setStory">序章</button></div></div>
     <div class="setrow" id="setHomeRow" hidden><div class="lb">返回主畫面<small>放棄目前這場闖關</small></div><button class="btn small" id="setHome">返回主畫面</button></div>
@@ -1937,6 +1946,7 @@ function cmpB() {
   return b;
 }
 function persist() {
+  try { if (window.cloudDirty) window.cloudDirty(); } catch (e) {}
   try { if (typeof refreshDots === 'function' && !$('scr-home').hidden) setTimeout(refreshDots, 0); } catch (e) {}
   store.set('cany.gold', save.gold); store.set('cany.assist', save.assist); store.set('cany.idleT', save.idleT); store.set('cany.champ', save.champ);
   store.set('cany.elite', save.elite); store.set('cany.cl', save.cl); store.set('cany.pl', save.pl); store.set('cany.en', save.en); store.set('cany.claimed', save.claimed); store.set('cany.sel', save.sel); store.set('cany.gear', save.gear); store.set('cany.gearEq', save.gearEq); store.set('cany.gearT', save.gearT); store.set('cany.gearSh', save.gearSh); store.set('cany.own', save.own); store.set('cany.pc', save.pc); store.set('cany.ps', save.ps); store.set('cany.pity', save.pity); store.set('cany.tal', save.tal); store.set('cany.awk', save.awk); store.set('cany.stat', save.stat); store.set('cany.dq', save.dq); store.set('cany.ach', save.ach); store.set('cany.cown', save.cown); store.set('cany.ccd', save.ccd); store.set('cany.tower', save.tower); store.set('cany.cp', save.cp); store.set('cany.evoN', save.evoN); store.set('cany.skMax', save.skMax); store.set('cany.rz', save.rz); store.set('cany.gearQ', save.gearQ); store.set('cany.gearQp', save.gearQp); store.set('cany.gEss', save.gEss); store.set('cany.co', save.co); store.set('cany.endBest', save.endBest); store.set('cany.endCk', save.endCk); store.set('cany.runCk', save.runCk); store.set('cany.dia', save.dia); store.set('cany.spdU', save.spdU); store.set('cany.spdP', save.spdP); store.set('cany.tk', save.tk); store.set('cany.ci', save.ci); store.set('cany.sk', save.sk);
@@ -10323,6 +10333,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a11', d: '2026-12-10', tag: '更新', t: '帳號登入與雲端存檔', ls: ['新增帳號登入／註冊：進度自動同步到雲端，換手機、換電腦都能接著玩。', '每個帳號最多綁定 2 台裝置，可在「設定 → 帳號與雲端存檔」管理。', '遊客模式仍可使用；之後想換成帳號，登入時會保留你的進度。'] },
   { id: 'a10', d: '2026-12-10', tag: '須知', t: '機率公告與條款上線', ls: ['新增「機率公告」：神人、英靈、神技招募與裝備掉落的機率、保底規則一次看。', '新增隱私權政策、服務條款與問題回報（可一鍵複製診斷資訊）。登入畫面左上角與設定裡都能進入。'] },
   { id: 'a9', d: '2026-12-10', tag: '更新', t: '大螢幕體驗優化', ls: ['戰鬥畫面解析度依螢幕自動提高，2K／4K 螢幕更清晰，光暈與特效在各解析度下看起來一致。', '設定新增「戰鬥畫面大小」：大螢幕覺得畫面太大時，可限制最大寬度（1200～1800px），畫面置中。', '「省電模式」改為待機畫面，滑動解鎖後繼續。'] },
   { id: 'a7', d: '2026-12-09', tag: '更新', t: '雜兵潮來襲，一刀掃一片', ls: ['普攻一次可以打到更多敵人，第 4 段連擊多 1 隻、第 5 段終結技多 3 隻。', '各關卡新增成群衝來的雜兵潮：血量低、數量多，專門給你割草。', '雜兵潮的敵人較脆，但數量可觀，注意別被包圍。'] },
@@ -10365,7 +10376,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v268', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v269', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -10380,9 +10391,9 @@ function lawRates() {
 }
 function lawPrivacy() {
   return `<div class="draft">以下為範本草稿，營運前請由法律專業人士審閱，並補上營運者名稱與聯絡方式。</div>
-  <h3>1. 我們蒐集什麼</h3><p>本遊戲目前沒有帳號系統，也不會要求你提供姓名、電話、電子郵件等個人資料。遊戲進度（角色、裝備、設定、暱稱等）只儲存在你這台裝置的瀏覽器本機儲存空間，不會自動上傳到伺服器。</p>
-  <h3>2. 第三方服務</h3><p>遊戲頁面可能向第三方載入字型等資源（例如 Google Fonts），該服務可能依其政策取得你的 IP 位址等連線資訊。遊戲網站的託管服務（例如 GitHub Pages）也可能依其政策記錄連線資訊。</p>
-  <h3>3. 你的資料與控制</h3><p>清除瀏覽器網站資料會一併刪除遊戲進度；請先到「設定」使用「紀錄碼」備份。換裝置或換瀏覽器時，可用紀錄碼還原。</p>
+  <h3>1. 我們蒐集什麼</h3><p><b>遊客模式：</b>不需要任何個人資料；遊戲進度只儲存在你這台裝置的瀏覽器本機儲存空間，不會上傳。<br><b>帳號模式（選用）：</b>若你註冊帳號，我們會蒐集：電子郵件地址、密碼（由 Supabase 驗證服務以加密方式處理，我們看不到明文）、雲端存檔內容（角色、裝備、進度、暱稱等）、裝置識別碼與裝置名稱（例如「iOS・Safari」，用來限制每個帳號最多 2 台裝置）、最後同步時間。</p>
+  <h3>2. 使用目的與第三方服務</h3><p>上述資料僅用於帳號登入、跨裝置同步進度、裝置管理與客服。帳號與雲端資料由 Supabase（supabase.com）提供的服務儲存與處理。遊戲頁面也可能向第三方載入字型等資源（例如 Google Fonts），遊戲網站的託管服務（例如 GitHub Pages）可能依其政策記錄連線資訊（如 IP 位址）。我們不會販售你的個人資料。</p>
+  <h3>3. 你的資料與控制</h3><p>你可以隨時在「設定 → 帳號與雲端存檔」登出、刪除雲端存檔、移除綁定裝置；要完整刪除帳號，請透過「問題回報」聯絡客服。清除瀏覽器網站資料會刪除本機進度；遊客請先用「紀錄碼」備份。</p>
   <h3>4. 未成年人</h3><p>未滿 18 歲的玩家請在法定代理人同意與陪同下遊玩，並注意遊戲時間。</p>
   <h3>5. 政策變更</h3><p>本政策若有修改，會在遊戲公告中說明。最後更新：${LAW_DATE}。</p>
   <h3>6. 聯絡我們</h3><p>${OPERATOR}　${CONTACT ? '聯絡方式：' + CONTACT : '聯絡方式：尚未設定'}</p>`;
@@ -10392,7 +10403,7 @@ function lawTerms() {
   <h3>1. 服務內容</h3><p>「裂隙破界」（以下稱本遊戲）由 ${OPERATOR} 提供。遊玩即表示你同意本條款。</p>
   <h3>2. 虛擬物品</h3><p>遊戲內的金幣、招募券、角色、裝備等皆為遊戲內虛擬物品，僅供遊戲內使用，不可兌換現金，也不得轉讓或販售。</p>
   <h3>3. 玩家行為</h3><p>請勿使用外掛、修改程式或存檔、利用漏洞牟利，或干擾他人遊玩。違規者可能被重置進度或限制使用。</p>
-  <h3>4. 資料保存</h3><p>遊戲進度存於你的瀏覽器，清除網站資料、換裝置或更新版本都可能造成進度遺失，建議定期備份「紀錄碼」。</p>
+  <h3>4. 帳號與資料保存</h3><p>遊客進度存於你的瀏覽器，清除網站資料、換裝置或更新版本都可能造成進度遺失，建議註冊帳號啟用雲端存檔，或定期備份「紀錄碼」。帳號請妥善保管密碼；每個帳號最多綁定 2 台裝置，我們可在發現違規或異常時限制帳號。</p>
   <h3>5. 排行榜與動態</h3><p>遊戲中的排行榜與跑馬燈可能包含系統模擬的虛擬選手與事件，僅供遊戲氛圍與參考。</p>
   <h3>6. 服務變更與中止</h3><p>我們可能調整、暫停或終止部分或全部服務，並盡量在公告中預先說明。</p>
   <h3>7. 免責與準據法</h3><p>本遊戲依現狀提供。因不可歸責於我們的事由造成的損失，在法律允許範圍內不負賠償責任。本條款以中華民國法律為準據法。最後更新：${LAW_DATE}。</p>`;
@@ -10411,6 +10422,151 @@ function lawRender() {
 }
 function lawOpen(t) { if (t) lawTab = t; lawRender(); $('ovLaw').hidden = false; }
 try { $('btnLaw').onclick = () => lawOpen('rates'); $('setLaw').onclick = () => lawOpen('rates'); } catch (e) {}
+
+
+/* ===== 雲端帳號（Supabase，純 fetch；密碼由 Supabase 處理，不經過本遊戲） ===== */
+const SB_URL = 'https://efjvfojkfwajpwkzbvsk.supabase.co', SB_KEY = 'sb_publishable_zInNFgLLAo3GXU0bJt3bUA_A1Yr15_5', DEV_MAX = 2;
+const AU = { s: null, dev: '', stamp: '', lastSync: 0, dirty: false, tm: 0, need: '', row: null, devs: [], err: '', mode: 'in', msg: '', busy: false, pushing: false, lastChk: 0, recover: false };
+const auGet = k => { try { return JSON.parse(localStorage.getItem('cnyauth.' + k)); } catch (e) { return null; } };
+const auSet = (k, v) => { try { if (v == null) localStorage.removeItem('cnyauth.' + k); else localStorage.setItem('cnyauth.' + k, JSON.stringify(v)); } catch (e) {} };
+const auEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+AU.s = auGet('sess'); AU.dev = auGet('dev'); AU.lastSync = +auGet('last') || 0;
+if (!AU.dev) { AU.dev = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); auSet('dev', AU.dev); }
+{ const st = auGet('stamp'); AU.stamp = (st && AU.s && st.u === AU.s.uid) ? st.v : ''; }
+const auStamp = v => { AU.stamp = v || ''; auSet('stamp', v && AU.s ? { u: AU.s.uid, v } : null); };
+function devLabel() { const u = navigator.userAgent; const os = /iPhone|iPad/.test(u) ? 'iOS' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : '未知系統'; const br = /Edg\//.test(u) ? 'Edge' : /Chrome\//.test(u) ? 'Chrome' : /Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : '瀏覽器'; return os + '・' + br; }
+function auErr(j, st) {
+  const raw = j ? (j.error_code || j.code || j.error || '') + ' ' + (j.msg || j.message || j.error_description || '') : '', t = String(raw).toLowerCase();
+  if (/device_limit/.test(t)) return 'device_limit';
+  if (/invalid_credentials|invalid login/.test(t)) return '電子郵件或密碼不正確';
+  if (/email_not_confirmed|not confirmed/.test(t)) return '請先到信箱點擊驗證連結，再回來登入';
+  if (/already|exists|registered/.test(t)) return '這個電子郵件已經註冊過了，請直接登入';
+  if (/weak_password|password should be|at least/.test(t)) return '密碼太弱，請使用至少 8 個字元（含英文與數字更安全）';
+  if (/rate.?limit|too many|over_.*_rate/.test(t)) return '操作太頻繁，請稍後再試（信件寄送有次數限制）';
+  if (/signup_disabled/.test(t)) return '目前未開放註冊';
+  if (/invalid.*email|validate email|email_address_invalid/.test(t)) return '電子郵件格式不正確';
+  return (j && (j.msg || j.message || j.error_description)) || ('伺服器回應錯誤（' + st + '）');
+}
+async function sbFetch(path, o = {}) {
+  const h = Object.assign({ apikey: SB_KEY, 'Content-Type': 'application/json' }, o.headers || {});
+  if (o.auth) { const t = await auToken(); if (!t) throw new Error('尚未登入或登入已過期'); h.Authorization = 'Bearer ' + t; }
+  let r; try { r = await fetch(SB_URL + path, { method: o.method || 'GET', headers: h, body: o.body != null ? JSON.stringify(o.body) : undefined, keepalive: !!o.keep }); } catch (e) { throw new Error('無法連線到伺服器，請檢查網路'); }
+  const tx = await r.text(); let j = null; try { j = tx ? JSON.parse(tx) : null; } catch (e) { j = { raw: tx }; }
+  if (!r.ok) { const e = new Error(auErr(j, r.status)); e.status = r.status; e.body = j; throw e; }
+  return j;
+}
+function auSess(j) {
+  if (!j || !j.access_token) return false; const u = j.user || {};
+  AU.s = { at: j.access_token, rt: j.refresh_token || (AU.s && AU.s.rt), exp: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), uid: u.id || (AU.s && AU.s.uid), email: u.email || (AU.s && AU.s.email) };
+  auSet('sess', AU.s); return true;
+}
+let auRefP = null;
+async function auToken() {
+  if (!AU.s) return null; if (AU.s.exp - 60 > Date.now() / 1000) return AU.s.at;
+  if (!auRefP) auRefP = (async () => { try { const j = await sbFetch('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: AU.s.rt } }); auSess(j); return AU.s.at; } catch (e) { if (e.status === 400 || e.status === 401 || e.status === 403) auLocalOut('登入已過期，請重新登入（本機進度仍保留）'); return null; } finally { auRefP = null; } })();
+  return auRefP;
+}
+function auLocalOut(msg) { AU.s = null; AU.need = ''; AU.row = null; clearTimeout(AU.tm); auSet('sess', null); auSet('stamp', null); AU.stamp = ''; if (msg) { try { toast(msg); } catch (e) {} } auRender(); }
+const auMeta = () => { let c = 0; try { c = clearedN(); } catch (e) {} let intro = false; try { intro = !!store.get('cany.intro', false); } catch (e) {} return { name: pname || '', cleared: c, gold: (typeof save !== 'undefined' && save.gold) || 0, t: Date.now(), fresh: c === 0 && !intro }; };
+const auRowQ = (sel) => sbFetch('/rest/v1/saves?select=' + sel + '&user_id=eq.' + AU.s.uid, { auth: 1 }).then(a => (a && a[0]) || null);
+const auDevices = () => sbFetch('/rest/v1/devices?select=device_id,label,last_seen&user_id=eq.' + AU.s.uid + '&order=last_seen.desc', { auth: 1 });
+async function auDevRegister() {
+  const list = await auDevices(); AU.devs = list; const uid = AU.s.uid;
+  if (list.some(d => d.device_id === AU.dev)) { await sbFetch(`/rest/v1/devices?user_id=eq.${uid}&device_id=eq.${encodeURIComponent(AU.dev)}`, { method: 'PATCH', auth: 1, body: { last_seen: new Date().toISOString(), label: devLabel() }, headers: { Prefer: 'return=minimal' } }); return true; }
+  if (list.length >= DEV_MAX) { AU.need = 'device'; return false; }
+  try { await sbFetch('/rest/v1/devices', { method: 'POST', auth: 1, body: { user_id: uid, device_id: AU.dev, label: devLabel() }, headers: { Prefer: 'return=minimal' } }); } catch (e) { if (e.message === 'device_limit' || e.status === 409) { AU.devs = await auDevices(); AU.need = 'device'; return false; } throw e; }
+  return true;
+}
+function auSig() { let h = 5381; try { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KC_ALLOW(k) && k !== 'cany.intro' && k !== 'cany.tour' && k !== 'cany.fd') ks.push(k); } ks.sort(); for (const k of ks) { const v = localStorage.getItem(k) || ''; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) | 0; for (let i = 0; i < v.length; i++) h = ((h << 5) + h + v.charCodeAt(i)) | 0; } } catch (e) {} return String(h); }
+AU.sig = auGet('sig') || '';
+async function auApply(row) {
+  const o = await kcRead(row.code); auSet('enter', 1); auStamp(row.updated_at); AU.busy = true; window.__imp = true;
+  try { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (KC_ALLOW(k)) ks.push(k); } ks.forEach(k => localStorage.removeItem(k)); Object.keys(o.d).forEach(k => localStorage.setItem(k, o.d[k])); localStorage.setItem('cany.intro', 'true'); localStorage.setItem('cany.tour', 'true'); auSet('sig', auSig()); } catch (e) { window.__imp = false; AU.busy = false; throw e; }
+  AU.msg = '已載入雲端進度，重新載入中…'; auRender(); setTimeout(() => { try { location.reload(); } catch (e) {} }, 400);
+}
+async function auPush(force, manual) {
+  if (!AU.s || AU.need || AU.pushing || (AU.busy && !force)) return false; AU.pushing = true; AU.err = ''; clearTimeout(AU.tm);
+  try {
+    const code = await kcMake(), meta = auMeta(), sig = auSig(); delete meta.fresh;
+    if (!manual && AU.stamp && sig === AU.sig) { AU.dirty = false; return true; } /* 內容沒變就不上傳 */ const body = { code, meta, device_id: AU.dev }; let rows; const uid = AU.s.uid;
+    if (AU.stamp) { rows = await sbFetch(`/rest/v1/saves?user_id=eq.${uid}&updated_at=eq.${encodeURIComponent(AU.stamp)}&select=updated_at`, { method: 'PATCH', auth: 1, body, headers: { Prefer: 'return=representation' } }); if (!rows || !rows.length) { await auConflict(); return false; } }
+    else { try { rows = await sbFetch('/rest/v1/saves?select=updated_at', { method: 'POST', auth: 1, body: Object.assign({ user_id: uid }, body), headers: { Prefer: 'return=representation' } }); } catch (e) { if (e.status === 409) { await auConflict(); return false; } throw e; } }
+    auStamp(rows[0].updated_at); AU.sig = sig; auSet('sig', sig); AU.lastSync = Date.now(); auSet('last', AU.lastSync); AU.dirty = false; AU.lastPush = Date.now(); return true;
+  } catch (e) { AU.err = e.message; return false; } finally { AU.pushing = false; auRender(); }
+}
+async function auConflict() { try { AU.row = await auRowQ('code,meta,updated_at,device_id'); } catch (e) { AU.err = e.message; return; } AU.need = AU.row ? 'choose' : ''; if (!AU.row) { auStamp(''); } auRender(); if (AU.need) { $('ovAcc').hidden = false; } }
+async function auFirstSync() {
+  const row = await auRowQ('code,meta,updated_at,device_id'), loc = auMeta();
+  if (!row) { auStamp(''); await auPush(true); return; }
+  if (loc.fresh) { await auApply(row); return; }
+  AU.row = row; AU.need = 'choose';
+}
+async function auAfterLogin() {
+  AU.busy = true; AU.err = '';
+  try { const ok = await auDevRegister(); if (ok) await auFirstSync(); } finally { AU.busy = false; }
+  auRender(); auAutoEnter();
+}
+function auAutoEnter() { if (AU.s && !AU.need && !AU.busy && !$('scr-login').hidden) { $('ovAcc').hidden = true; try { $('btnLogin').click(); } catch (e) {} } }
+async function auSignUp(email, pw) { const j = await sbFetch('/auth/v1/signup', { method: 'POST', body: { email, password: pw } }); if (auSess(j)) { await auAfterLogin(); return 'in'; } return 'confirm'; }
+async function auSignIn(email, pw) { const j = await sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password: pw } }); auSess(j); await auAfterLogin(); }
+async function auSignOut() { try { if (AU.dirty) await auPush(); } catch (e) {} try { await sbFetch('/auth/v1/logout', { method: 'POST', auth: 1 }); } catch (e) {} auLocalOut('已登出（本機進度保留，之後以遊客身分繼續）'); }
+async function auCheck(force) {
+  if (!AU.s || AU.need || AU.pushing || AU.busy) return; if (!force && Date.now() - AU.lastChk < 60000) return; if (!$('scr-battle').hidden) return; AU.lastChk = Date.now();
+  try {
+    const devs = await auDevices(); AU.devs = devs; if (!devs.some(d => d.device_id === AU.dev)) { auLocalOut('這台裝置已被帳號移除，已自動登出（本機進度仍保留）'); return; }
+    const row = await auRowQ('meta,updated_at,device_id'); if (!row) { if (AU.stamp) auStamp(''); return; }
+    if (row.updated_at === AU.stamp) return; if (row.device_id === AU.dev) { auStamp(row.updated_at); return; }
+    AU.row = await auRowQ('code,meta,updated_at,device_id'); AU.need = 'choose'; auRender(); $('ovAcc').hidden = false;
+  } catch (e) { AU.err = e.message; }
+}
+window.cloudDirty = () => { if (!AU.s || AU.need || AU.busy) return; AU.dirty = true; clearTimeout(AU.tm); AU.tm = setTimeout(() => auPush(), Math.max(15000, 45000 - (Date.now() - (AU.lastPush || 0)))); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (AU.dirty && AU.s) auPush(); } else auCheck(); });
+window.addEventListener('pagehide', () => { if (AU.dirty && AU.s) auPush(); });
+setInterval(() => auCheck(), 300000);
+const accT = t => { try { return new Date(t).toLocaleString(); } catch (e) { return ''; } };
+const metaBox = (title, m, t) => `<div><b>${title}</b><br>角色：${auEsc((m && m.name) || '（未命名）')}<br>通關：${(m && m.cleared) || 0} 關<br>金幣：${((m && m.gold) || 0).toLocaleString()}<br><small>${accT(t || (m && m.t))}</small></div>`;
+function auRender() {
+  try { const sv = $('setAccV'); if (sv) sv.textContent = AU.s ? ('已登入：' + AU.s.email + (AU.lastSync ? '　上次同步 ' + accT(AU.lastSync) : '')) : '未登入（遊客）'; $('btnLogin').textContent = AU.s ? '繼續遊戲' : '遊客登入'; } catch (e) {}
+  const el = $('accBody'); if (!el) return; const msg = AU.msg ? `<div class="accmsg" id="accMsg">${auEsc(AU.msg)}</div>` : '<div class="accmsg" id="accMsg"></div>', er = AU.err ? `<div class="accmsg" style="color:#ff8a8a">${auEsc(AU.err)}</div>` : '';
+  if (AU.recover) { el.innerHTML = `<p>請設定新的密碼。</p><input type="password" id="accP1" placeholder="新密碼（至少 8 個字元）" autocomplete="new-password"><input type="password" id="accP2" placeholder="再輸入一次新密碼" autocomplete="new-password"><div class="row"><button class="btn primary" data-act="newpw">設定新密碼</button></div>${msg}`; return; }
+  if (AU.s && AU.need === 'device') { el.innerHTML = `<p>此帳號已綁定 ${DEV_MAX} 台裝置（上限）。要在這台裝置使用，請先移除其中一台：</p>${(AU.devs || []).map(d => `<div class="accdev"><b>${auEsc(d.label || '未命名裝置')}<br><small>最後使用 ${accT(d.last_seen)}</small></b><button class="btn small" data-act="deldev" data-id="${auEsc(d.device_id)}">移除</button></div>`).join('')}<div class="row"><button class="btn small" data-act="out">取消並登出</button></div>${msg}${er}`; return; }
+  if (AU.s && AU.need === 'choose' && AU.row) { const loc = auMeta(); el.innerHTML = `<p>雲端與這台裝置的進度不一致，請選擇要保留哪一邊（另一邊會被覆蓋）：</p><div class="acccmp">${metaBox('☁️ 雲端進度', AU.row.meta, AU.row.updated_at)}${metaBox('📱 這台裝置', loc, Date.now())}</div><div class="row"><button class="btn primary" data-act="usecloud">使用雲端進度</button><button class="btn" data-act="uselocal">用本機覆蓋雲端</button></div>${msg}${er}`; return; }
+  if (AU.s) { el.innerHTML = `<p>已登入：<b>${auEsc(AU.s.email)}</b></p><p class="muted" style="font-size:13px">進度會自動同步到雲端（最近一次：${AU.lastSync ? accT(AU.lastSync) : '尚未同步'}）。這台裝置：${auEsc(devLabel())}</p><div class="row"><button class="btn primary" data-act="push">立即上傳</button><button class="btn" data-act="pull">從雲端載入</button><button class="btn" data-act="devs">管理裝置</button><button class="btn" data-act="out">登出</button></div><div id="accDevs"></div><div class="row"><button class="btn small" data-act="delcloud">刪除雲端存檔</button></div><p class="muted" style="font-size:12px">要完整刪除帳號，請透過「問題回報」聯絡客服。</p>${msg}${er}`; return; }
+  const reg = AU.mode === 'up';
+  el.innerHTML = `<div class="lawtabs"><button class="btn small ${reg ? '' : 'on'}" data-act="mode" data-m="in">登入</button><button class="btn small ${reg ? 'on' : ''}" data-act="mode" data-m="up">註冊</button></div><input type="email" id="accE" placeholder="電子郵件" autocomplete="email" value="${auEsc(AU.em || '')}"><input type="password" id="accP" placeholder="密碼（至少 8 個字元）" autocomplete="${reg ? 'new-password' : 'current-password'}">${reg ? '<input type="password" id="accP2" placeholder="再輸入一次密碼" autocomplete="new-password">' : ''}<div class="row"><button class="btn primary" data-act="${reg ? 'up' : 'in'}">${reg ? '註冊' : '登入'}</button>${reg ? '' : '<button class="btn small" data-act="forgot">忘記密碼</button>'}</div><p class="muted" style="font-size:12px">帳號只用來備份並跨裝置同步進度。每個帳號最多綁定 ${DEV_MAX} 台裝置。註冊即表示同意<a href="#" data-act="law">隱私權政策與服務條款</a>。</p>${msg}${er}`;
+}
+async function auAct(b) {
+  const a = b.dataset.act, v = id => { const x = $(id); return x ? x.value.trim() : ''; }, say = (m, bad) => { AU.msg = m; const e = $('accMsg'); if (e) { e.textContent = m; e.style.color = bad ? '#ff8a8a' : 'var(--gold)'; } };
+  const run = async f => { if (b.disabled) return; b.disabled = true; try { await f(); } catch (e) { AU.err = e.message; auRender(); say(e.message, 1); } finally { b.disabled = false; } };
+  if (a === 'mode') { AU.mode = b.dataset.m; AU.msg = ''; AU.err = ''; auRender(); return; }
+  if (a === 'law') { lawOpen('privacy'); return; }
+  if (a === 'in') return run(async () => { const e = v('accE'), p = $('accP').value; if (!e || !p) { say('請輸入電子郵件與密碼', 1); return; } AU.err = ''; say('登入中…'); await auSignIn(e, p); });
+  if (a === 'up') return run(async () => { const e = v('accE'), p = $('accP').value, p2 = $('accP2').value; if (!/^\S+@\S+\.\S+$/.test(e)) { say('電子郵件格式不正確', 1); return; } if (p.length < 8) { say('密碼至少需要 8 個字元', 1); return; } if (p !== p2) { say('兩次輸入的密碼不一致', 1); return; } AU.err = ''; say('註冊中…'); const r = await auSignUp(e, p); if (r === 'confirm') { AU.mode = 'in'; auRender(); say('註冊成功！請到信箱點擊驗證連結，完成後回來登入。'); } });
+  if (a === 'forgot') return run(async () => { const e = v('accE'); if (!e) { say('請先輸入電子郵件', 1); return; } await sbFetch('/auth/v1/recover', { method: 'POST', body: { email: e } }); say('已寄出重設密碼信，請到信箱點擊連結。'); });
+  if (a === 'newpw') return run(async () => { const p = $('accP1').value, p2 = $('accP2').value; if (p.length < 8) { say('密碼至少需要 8 個字元', 1); return; } if (p !== p2) { say('兩次輸入的密碼不一致', 1); return; } await sbFetch('/auth/v1/user', { method: 'PUT', auth: 1, body: { password: p } }); AU.recover = false; AU.msg = '密碼已更新'; await auAfterLogin(); });
+  if (a === 'out') return run(async () => { await auSignOut(); });
+  if (a === 'push') return run(async () => { say('上傳中…'); const ok = await auPush(false, true); say(ok ? '已上傳到雲端' : (AU.err || '上傳未完成'), !ok); });
+  if (a === 'pull') return run(async () => { say('讀取雲端進度…'); const row = await auRowQ('code,meta,updated_at,device_id'); if (!row) { say('雲端還沒有存檔，請先按「立即上傳」', 1); return; } AU.row = row; AU.need = 'choose'; auRender(); });
+  if (a === 'devs') return run(async () => { AU.devs = await auDevices(); const box = $('accDevs'); if (box) box.innerHTML = AU.devs.map(d => `<div class="accdev"><b>${auEsc(d.label || '未命名裝置')}${d.device_id === AU.dev ? '（這台）' : ''}<br><small>最後使用 ${accT(d.last_seen)}</small></b>${d.device_id === AU.dev ? '' : `<button class="btn small" data-act="deldev2" data-id="${auEsc(d.device_id)}">移除</button>`}</div>`).join(''); });
+  if (a === 'deldev' || a === 'deldev2') return run(async () => { await sbFetch(`/rest/v1/devices?user_id=eq.${AU.s.uid}&device_id=eq.${encodeURIComponent(b.dataset.id)}`, { method: 'DELETE', auth: 1, headers: { Prefer: 'return=minimal' } }); if (a === 'deldev') { AU.need = ''; AU.busy = true; try { const ok = await auDevRegister(); if (ok) await auFirstSync(); } finally { AU.busy = false; } auRender(); auAutoEnter(); } else { b.closest('.accdev').remove(); say('已移除裝置'); } });
+  if (a === 'usecloud') return run(async () => { await auApply(AU.row); });
+  if (a === 'uselocal') return run(async () => { auStamp(AU.row.updated_at); AU.need = ''; const ok = await auPush(); if (!ok && AU.need === 'choose') return; auRender(); say(ok ? '已用本機進度覆蓋雲端' : (AU.err || '上傳失敗'), !ok); auAutoEnter(); });
+  if (a === 'delcloud') return run(async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = '再按一次確認刪除'; b.disabled = false; return; } await sbFetch('/rest/v1/saves?user_id=eq.' + AU.s.uid, { method: 'DELETE', auth: 1, headers: { Prefer: 'return=minimal' } }); auStamp(''); say('雲端存檔已刪除（本機進度保留）'); });
+}
+{ const el = $('accBody'); el.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) { e.preventDefault(); auAct(b); } }); el.addEventListener('input', e => { if (e.target.id === 'accE') AU.em = e.target.value; }); el.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = el.querySelector('.btn.primary[data-act]'); if (b) b.click(); } }); }
+function auOpen() { AU.msg = ''; AU.err = ''; auRender(); $('ovAcc').hidden = false; if (AU.s && !AU.need) auCheck(true); }
+try { $('btnAcc').onclick = auOpen; $('setAcc').onclick = () => { $('ovSet').hidden = true; auOpen(); }; } catch (e) {}
+async function auHash() {
+  const h = location.hash || ''; if (!/access_token=|error_description=/.test(h)) return;
+  const q = new URLSearchParams(h.replace(/^#/, '')); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (q.get('error_description')) { AU.mode = 'in'; AU.err = q.get('error_description').replace(/\+/g, ' '); auOpen(); return; }
+  AU.s = { at: q.get('access_token'), rt: q.get('refresh_token'), exp: +q.get('expires_at') || (Math.floor(Date.now() / 1000) + (+q.get('expires_in') || 3600)), uid: '', email: '' };
+  try { const u = await sbFetch('/auth/v1/user', { auth: 1 }); AU.s.uid = u.id; AU.s.email = u.email; auSet('sess', AU.s); } catch (e) { AU.s = null; AU.err = e.message; auOpen(); return; }
+  if (q.get('type') === 'recovery') { AU.recover = true; auOpen(); return; }
+  toast('信箱驗證完成，已登入'); await auAfterLogin(); if (AU.need) auOpen();
+}
+auRender(); auHash();
+if (AU.s) { if (auGet('enter')) { auSet('enter', null); setTimeout(() => { try { if (!$('scr-login').hidden) $('btnLogin').click(); } catch (e) {} }, 500); } setTimeout(() => auCheck(true), 3000); }
 
 
 })();
