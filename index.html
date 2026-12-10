@@ -1040,7 +1040,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div class="setrow"><div class="lb">音效<small>打擊、技能、過關等聲音</small></div><button class="btn small" id="setSfx">開</button></div>
     <div class="setrow"><div class="lb">音效音量</div><input type="range" id="setVol" min="0" max="100" step="5" aria-label="音效音量"></div>
     <div class="setrow"><div class="lb">戰鬥速度<small>進入戰鬥時的預設速度</small></div><div class="seg" id="setSpd"><button class="btn small" data-s="1">×1</button><button class="btn small" data-s="2">×2（鑽石開啟）</button></div></div>
-    <div class="setrow"><div class="lb">省電模式<small>久未操作時降低畫面更新率與特效（戰鬥照常進行），點擊即恢復</small></div><button class="btn small" id="setIdle">2 分鐘</button></div>
+    <div class="setrow"><div class="lb">待機畫面<small>久未操作時進入待機畫面並暫停戰鬥與繪圖（省電），滑動解鎖後繼續</small></div><button class="btn small" id="setIdle">2 分鐘</button></div>
     <div class="setrow"><div class="lb">遊戲公告<small>查看最新更新與須知</small></div><button class="btn small" id="setAnn">查看</button></div>
     <div class="setrow"><div class="lb">角色名稱<small id="setNameV"></small></div><button class="btn small" id="setName">改名</button></div>
     <div class="setrow"><div class="lb">兌換序號<small>輸入序號領取獎勵，一般序號每個存檔限用一次，鑽石序號可重複使用</small></div><button class="btn small" id="setRedeem">輸入</button></div>
@@ -1780,8 +1780,19 @@ const IDLE = { on: false, last: 0, sec: 120, lowSave: false };
 try { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur'); if (d && d.set) Object.defineProperty(ctx, 'shadowBlur', { get() { return d.get.call(this); }, set(v) { d.set.call(this, LOWFX ? 0 : v); }, configurable: true }); } catch (e) {}
 const fxCap = n => LOWFX ? Math.round(n * .45) : n;
 /* 解析度依實際顯示寬度決定：手機直式畫面約 1.2 倍已與螢幕原生像素相當，不必用 2 倍，可省下近一半的繪製量 */
-const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1, Math.min(window.innerWidth || W, W) * Math.min(3, window.devicePixelRatio || 1) / W));
+let dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1, Math.min(window.innerWidth || W, W) * Math.min(3, window.devicePixelRatio || 1) / W));
 cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+/* 大螢幕：依畫布實際顯示的像素大小提高解析度（上限 2 倍；效能不足時自動降到 1.25 倍） */
+function fitRes() {
+  try {
+    const r = cv.getBoundingClientRect(); if (r.width < 80 || r.height < 60) return;
+    const dev = window.devicePixelRatio || 1, cssW = Math.min(r.width, r.height * W / H, window.innerWidth || r.width);
+    if (LOWFX && typeof IDLE !== 'undefined' && !IDLE.on) window.__lowRes = 1; /* 掉幀過一次就不再回到高解析，避免來回切換 */
+    let t = Math.min(window.__lowRes ? 1.25 : 2, cssW * dev / W); t = Math.max(1, Math.round(t * 8) / 8);
+    if (Math.abs(t - dpr) >= .12) { dpr = t; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  } catch (e) {}
+}
+window.addEventListener('resize', () => { clearTimeout(window.__frT); window.__frT = setTimeout(fitRes, 250); });
 const bgCache = {};
 const lvR = id => (G && G.lv[id]) || 0;
 const skAdv = id => (save.sk && save.sk.adv && +save.sk.adv[id]) || 0;
@@ -3720,8 +3731,8 @@ function drawAmbFront(si) {
 }
 function makeBG(st, idx) {
   const th = THEMES[idx] || 'river';
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d');
+  const BK = dpr >= 1.4 ? 2 : 1, c = document.createElement('canvas'); c.width = W * BK; c.height = H * BK;
+  const g = c.getContext('2d'); g.scale(BK, BK);
   const R = rngSeed(idx * 977 + 13);
   const rn = (a, b) => a + R() * (b - a);
   const sk = g.createLinearGradient(0, 0, 0, GY);
@@ -9446,28 +9457,58 @@ function arDraw() {
   } finally { ctx = sv; }
 }
 /* ---------- 省電模式：久未操作 → 降低更新率與特效，點擊恢復 ---------- */
-let idleEl = null;
-function idleBump() { IDLE.last = performance.now(); if (IDLE.on) idleWake(); }
-function idleEnter() {
-  if (IDLE.on) return; IDLE.on = true; IDLE.lowSave = LOWFX; LOWFX = true;
-  if (!idleEl) { idleEl = document.createElement('div'); idleEl.id = 'idleO'; idleEl.setAttribute('role', 'button'); idleEl.tabIndex = -1;
-    idleEl.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,3,10,.62);display:flex;align-items:center;justify-content:center;color:#cfd6e6;font:600 15px system-ui,sans-serif;letter-spacing:.06em;text-align:center;padding:24px;cursor:pointer;touch-action:manipulation';
-    idleEl.innerHTML = '<div>🔋 省電模式<br><small style="font-weight:400;opacity:.75;line-height:2">戰鬥仍在進行・點擊畫面或按任意鍵恢復</small></div>'; document.body.appendChild(idleEl); }
-  idleEl.hidden = false; idleEl.style.display = 'flex';
+let idleEl = null, idleTk = 0;
+function idleBump() { if (!IDLE.on) IDLE.last = performance.now(); }
+function idleClock() {
+  if (!idleEl) return; const d = new Date(), z = n => String(n).padStart(2, '0'), W7 = '日一二三四五六';
+  const t = idleEl.querySelector('.ik-t'), dd = idleEl.querySelector('.ik-d'); if (t) t.textContent = z(d.getHours()) + ':' + z(d.getMinutes());
+  if (dd) dd.textContent = `${d.getMonth() + 1} 月 ${d.getDate()} 日　星期${W7[d.getDay()]}`;
+  const box = idleEl.querySelector('.ik-box'); if (box) box.style.transform = `translate(${((d.getMinutes() * 7) % 41) - 20}px,${((d.getMinutes() * 11) % 31) - 15}px)`; /* 每分鐘微移，避免燒屏 */
 }
-function idleWake() { if (!IDLE.on) return; IDLE.on = false; LOWFX = IDLE.lowSave; if (idleEl) { idleEl.hidden = true; idleEl.style.display = 'none'; } IDLE.last = performance.now(); last = performance.now(); }
+function idleEnter() {
+  if (IDLE.on) return; IDLE.on = true; IDLE.lowSave = LOWFX;
+  try { clearInput(); } catch (e) {}
+  if (!idleEl) {
+    idleEl = document.createElement('div'); idleEl.id = 'idleO';
+    idleEl.style.cssText = 'position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at 50% 30%,#141a33 0,#07091a 60%,#02030a 100%);display:flex;align-items:center;justify-content:center;color:#dfe6f7;font-family:"Noto Sans TC",system-ui,sans-serif;text-align:center;user-select:none;-webkit-user-select:none;touch-action:none';
+    idleEl.innerHTML = `<div class="ik-box" style="display:flex;flex-direction:column;align-items:center;gap:14px;width:min(86vw,360px);transition:transform 2s">
+      <div class="ik-t" style="font:300 clamp(64px,18vw,120px)/1 'Noto Serif TC',serif;letter-spacing:.06em;color:#f2f5ff">00:00</div>
+      <div class="ik-d" style="font-size:15px;letter-spacing:.12em;opacity:.7"></div>
+      <div style="font-size:13px;opacity:.55;letter-spacing:.08em;margin-top:6px">🔋 待機中・戰鬥已暫停</div>
+      <div class="ik-trk" style="position:relative;width:100%;height:56px;border-radius:28px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);margin-top:40px;overflow:hidden" role="slider" aria-label="滑動解鎖" tabindex="0">
+        <div class="ik-fill" style="position:absolute;left:0;top:0;bottom:0;width:56px;border-radius:28px;background:linear-gradient(90deg,rgba(255,210,74,.0),rgba(255,210,74,.28))"></div>
+        <div class="ik-hint" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:.2em;opacity:.7;padding-left:40px;pointer-events:none">滑動解鎖 ›››</div>
+        <div class="ik-h" style="position:absolute;left:4px;top:4px;width:46px;height:46px;border-radius:50%;background:#ffd24a;color:#1a1204;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;box-shadow:0 2px 10px rgba(255,210,74,.45);cursor:grab">›</div>
+      </div></div>`;
+    document.body.appendChild(idleEl);
+    const trk = idleEl.querySelector('.ik-trk'), h = idleEl.querySelector('.ik-h'), fill = idleEl.querySelector('.ik-fill'), hint = idleEl.querySelector('.ik-hint');
+    let drag = false, x0 = 0, dx = 0; const max = () => trk.clientWidth - 54;
+    const set = v => { dx = Math.max(0, Math.min(max(), v)); h.style.transform = `translateX(${dx}px)`; fill.style.width = (dx + 56) + 'px'; hint.style.opacity = String(Math.max(0, .7 - dx / max())); };
+    h.addEventListener('pointerdown', e => { drag = true; x0 = e.clientX - dx; h.style.transition = 'none'; fill.style.transition = 'none'; try { h.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); });
+    h.addEventListener('pointermove', e => { if (drag) set(e.clientX - x0); });
+    const end = () => { if (!drag) return; drag = false; if (dx >= max() * .85) { idleWake(); } else { h.style.transition = fill.style.transition = 'all .25s'; set(0); } };
+    h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+    trk.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); idleWake(); } });
+    idleEl._reset = () => { h.style.transition = fill.style.transition = 'none'; set(0); };
+  }
+  idleEl._reset(); idleEl.hidden = false; idleEl.style.display = 'flex'; idleClock(); clearInterval(idleTk); idleTk = setInterval(idleClock, 5000);
+  try { idleEl.querySelector('.ik-trk').focus({ preventScroll: true }); } catch (e) {}
+}
+function idleWake() { if (!IDLE.on) return; IDLE.on = false; clearInterval(idleTk); if (idleEl) { idleEl.hidden = true; idleEl.style.display = 'none'; } IDLE.last = performance.now(); last = performance.now(); }
 { const v = +store.get('cany.idle', 120); IDLE.sec = [0, 60, 120, 300].includes(v) ? v : 120; IDLE.last = performance.now();
   ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'].forEach(ev => window.addEventListener(ev, idleBump, { passive: true, capture: true })); }
 /* ---------- LOOP ---------- */
 let last = performance.now();
 let drawTs = 0;
 function frame(ts) {
-  if (ts - drawTs < (IDLE.on ? 95 : 15)) { requestAnimationFrame(frame); return; } drawTs = ts;
+  if (ts - drawTs < (IDLE.on ? 500 : 15)) { requestAnimationFrame(frame); return; } drawTs = ts;
+  if (IDLE.on) { last = ts; requestAnimationFrame(frame); return; } /* 待機畫面：戰鬥與繪製完全暫停 */
   if (!IDLE.on && IDLE.sec && !document.hidden && IDLE.last && ts - IDLE.last > IDLE.sec * 1000) idleEnter(); /* 高更新率螢幕（90/120Hz）上限 60fps，減少耗電與發熱 */
   { const raw = ts - last; if (raw > 0 && raw < 400 && G && !$('scr-battle').hidden && !document.hidden) { fpsEma += (raw / (G.slow ? 1 : speed) - fpsEma) * .08; const w = raw / 1000;
       if (fpsEma > 25) { lowT += w; hiT = 0; if (!LOWFX && lowT > 1.5) { LOWFX = true; lowT = 0; } } else if (fpsEma < 19) { hiT += w; lowT = 0; if (LOWFX && hiT > 6) { LOWFX = false; hiT = 0; } } else { lowT = 0; hiT = 0; } } }
   if (speed > 1 && !spdOk()) { speed = 1; store.set('cany.speed', 1); try { renderSpeed(); toast('×2 加速已到期，可到鑽石商店續用'); } catch (e) {} }
   const raw0 = clamp((ts - last) / 1000, 0, .3), sub = IDLE.on ? Math.max(1, Math.ceil(raw0 / .05)) : 1, dt = IDLE.on ? raw0 / sub : Math.min(raw0, .05); last = ts;
+  if (G && !$('scr-battle').hidden && ts - (window.__fitTs || 0) > 1000) { window.__fitTs = ts; fitRes(); }
   if (A && !$('scr-arena').hidden) { const reps = A.spd * sub; for (let i = 0; i < reps; i++) if (A) arStep(dt); if (A) arDraw(); }
   if (G && !$('scr-battle').hidden) { const reps = (G.slow ? 1 : speed) * sub; for (let i = 0; i < reps; i++) { if (!G) break; update(dt); } if (G) { draw(); if (ts - (window.__hudTs || 0) > (IDLE.on ? 400 : 90)) { window.__hudTs = ts; hud(); } } }
   requestAnimationFrame(frame);
@@ -10295,7 +10336,7 @@ function tkNext() {
   el.onanimationend = () => { TK.busy = false; TK.timer = setTimeout(tkNext, TK.own.length ? 600 : 2500 + Math.random() * 6000); };
 }
 TK.timer = setTimeout(tkNext, 2500);
-window.__cany = { kill: e => killEnemy(e), tkOwn: m => tkOwn(m), tkAmbient: () => tkAmbient(), mkEnemy: (t, s, e) => mkEnemy(t, s, e), castCut: i => castHero(i), ultNow: () => manualUlt(), guide, celebrate, IDLE, dropGear, poseSet, castHero: i => castHero(i, true), save, lvR: id => lvR(id), lvE: id => lv(id), SHP, RSX: RS, DSX: DS, CM, cmStart: i => cmStart(i), cmEnd: w => cmEnd(w), CM_TIERS, FX_ITEMS, skFit: r => skFit(r), duelStart: id => duelStart(id), dlAuto: () => dlAuto(), duelAbort: () => duelAbort(), startRaid: id => startRaid(id), raidSwap: id => raidSwap(id), RS: () => RS, RAIDS: () => RAIDS, finish: w => finish(w), skArt: id => skArt(id), PASSIVES: () => PASSIVES, EVOS: () => EVOS, kill: e => killEnemy(e), hurt: (a, m, sr) => hurt(a, m, sr), SFX, BM, ultVfx: id => ultVfx(id), heroVfx: (k, c, id) => heroVfx(k, c, id), kitSet: o => { KIT = o; kitSaveStore(); }, kitInfo: () => ({ used: kitUsed(), budget: KIT_BUDGET }), react: ev => cmpReact(ev), duelTest: (ti, pos, c, h) => { const T = DUEL_TEAMS[ti]; DS.setup[pos] = { c, h }; DS.run = { t: T, i: pos, w: 0, l: 0, res: [] }; duelRound(); }, DS: () => DS, DUEL_TEAMS: () => DUEL_TEAMS,
+window.__cany = { idleEnter: () => idleEnter(), idleOn: () => IDLE.on, kill: e => killEnemy(e), tkOwn: m => tkOwn(m), tkAmbient: () => tkAmbient(), mkEnemy: (t, s, e) => mkEnemy(t, s, e), castCut: i => castHero(i), ultNow: () => manualUlt(), guide, celebrate, IDLE, dropGear, poseSet, castHero: i => castHero(i, true), save, lvR: id => lvR(id), lvE: id => lv(id), SHP, RSX: RS, DSX: DS, CM, cmStart: i => cmStart(i), cmEnd: w => cmEnd(w), CM_TIERS, FX_ITEMS, skFit: r => skFit(r), duelStart: id => duelStart(id), dlAuto: () => dlAuto(), duelAbort: () => duelAbort(), startRaid: id => startRaid(id), raidSwap: id => raidSwap(id), RS: () => RS, RAIDS: () => RAIDS, finish: w => finish(w), skArt: id => skArt(id), PASSIVES: () => PASSIVES, EVOS: () => EVOS, kill: e => killEnemy(e), hurt: (a, m, sr) => hurt(a, m, sr), SFX, BM, ultVfx: id => ultVfx(id), heroVfx: (k, c, id) => heroVfx(k, c, id), kitSet: o => { KIT = o; kitSaveStore(); }, kitInfo: () => ({ used: kitUsed(), budget: KIT_BUDGET }), react: ev => cmpReact(ev), duelTest: (ti, pos, c, h) => { const T = DUEL_TEAMS[ti]; DS.setup[pos] = { c, h }; DS.run = { t: T, i: pos, w: 0, l: 0, res: [] }; duelRound(); }, DS: () => DS, DUEL_TEAMS: () => DUEL_TEAMS,
   start: startBattle, step: dt => { update(dt); }, choose, cast: castHero,
   setChamp: (id, l) => { save.champ = id; save.cl[id] = l; }, setPl: (id, l) => { save.pl[id] = l; }, hold: () => {}, clearN: n => { for (let i = 0; i < n; i++) progress[i] = { cleared: true }; renderHome(); }, unlockAll: () => { for (let i = 0; i < STAGES.length - 1; i++) progress[i] = { cleared: true }; },
   get save() { return save; }, tlOrder: id => tlRecOrder(id), RS: () => RS, get G() { return G; }, get A() { return A; }, tower: (f, ids) => { twSel = ids; startTower(f); }, arStep, arDraw, own: ids => { ids.forEach(i => { save.cown[i] = 1; }); }, mk: (t, sd) => mkEnemy(t, sd), draw, hud, STAGES, PASSIVES, HEROES, setLineup: ids => { lineup = ids.slice(0, 3); },
