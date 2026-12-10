@@ -534,6 +534,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
 /* ---- battle: fit one screen, no scrolling ---- */
 body.inbattle{padding-block:8px}
 body.inbattle .shell{max-width:none}
+@media (orientation:landscape){body.inbattle .shell{max-width:var(--bmax,none)}
+html.bm body.inbattle #scr-battle:not([hidden]){height:auto;min-height:0}
+html.bm #scr-battle>.arena{flex:none;aspect-ratio:16/9;width:min(100%,calc((100dvh - 330px)*16/9));margin:0 auto}
+html.bm body.inbattle .shell{min-height:calc(100dvh - 16px);display:flex;flex-direction:column;justify-content:center}}
 /* 戰鬥中兩側不留黑：整頁背景延伸關卡天空與地面色 */
 body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear-gradient(180deg,var(--s0,#0a0b14) 0,var(--s1,#0a0b14) calc(var(--hz,600px)*.55),var(--s2,#0a0b14) var(--hz,600px),var(--gd,#0a0b14) var(--hz,600px),var(--gd,#0a0b14) 100%) fixed}
 #scr-battle:not([hidden]){display:flex;flex-direction:column;height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:430px}
@@ -1040,6 +1044,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div class="setrow"><div class="lb">音效<small>打擊、技能、過關等聲音</small></div><button class="btn small" id="setSfx">開</button></div>
     <div class="setrow"><div class="lb">音效音量</div><input type="range" id="setVol" min="0" max="100" step="5" aria-label="音效音量"></div>
     <div class="setrow"><div class="lb">戰鬥速度<small>進入戰鬥時的預設速度</small></div><div class="seg" id="setSpd"><button class="btn small" data-s="1">×1</button><button class="btn small" data-s="2">×2（鑽石開啟）</button></div></div>
+    <div class="setrow"><div class="lb">戰鬥畫面大小<small>大螢幕覺得畫面太大、太粗時，可限制最大寬度（橫向時有效），畫面會置中、兩側留白</small></div><button class="btn small" id="setBmax">自動</button></div>
     <div class="setrow"><div class="lb">待機畫面<small>久未操作時進入待機畫面並暫停戰鬥與繪圖（省電），滑動解鎖後繼續</small></div><button class="btn small" id="setIdle">2 分鐘</button></div>
     <div class="setrow"><div class="lb">遊戲公告<small>查看最新更新與須知</small></div><button class="btn small" id="setAnn">查看</button></div>
     <div class="setrow"><div class="lb">角色名稱<small id="setNameV"></small></div><button class="btn small" id="setName">改名</button></div>
@@ -1770,6 +1775,9 @@ let progress = store.get('cany.progress', {});
 let lineup = (store.get('cany.lineup', ['zeus']) || []).filter(id => HERO_BY[id]).slice(0, 1);
 let curStage = 0;
 const cv = $('cv'); let ctx = cv.getContext('2d');
+/* shadowBlur 不會隨 scale 放大：高解析度下光暈會變小變淡。這裡讓光暈半徑跟著解析度倍率縮放，各解析度下看起來一致 */
+function scaleGlow(c, k) { try { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur'); if (!d || !d.set) return; Object.defineProperty(c, 'shadowBlur', { configurable: true, get() { return d.get.call(c) / k(); }, set(v) { d.set.call(c, v * k()); } }); } catch (e) {} }
+scaleGlow(ctx, () => dpr);
 /* 火柴人／敵人線條加粗：繪製角色時 LWM>1，所有 lineWidth 同比放大 */
 let LWM = 1;
 (function () { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'lineWidth'); if (!d || !d.set) return;
@@ -1782,13 +1790,13 @@ const fxCap = n => LOWFX ? Math.round(n * .45) : n;
 /* 解析度依實際顯示寬度決定：手機直式畫面約 1.2 倍已與螢幕原生像素相當，不必用 2 倍，可省下近一半的繪製量 */
 let dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1, Math.min(window.innerWidth || W, W) * Math.min(3, window.devicePixelRatio || 1) / W));
 cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-/* 大螢幕：依畫布實際顯示的像素大小提高解析度（上限 2 倍；效能不足時自動降到 1.25 倍） */
+/* 大螢幕：依畫布實際顯示的像素大小提高解析度（上限 3 倍；效能不足時自動降到 1.25 倍） */
 function fitRes() {
   try {
     const r = cv.getBoundingClientRect(); if (r.width < 80 || r.height < 60) return;
     const dev = window.devicePixelRatio || 1, cssW = Math.min(r.width, r.height * W / H, window.innerWidth || r.width);
     if (LOWFX && typeof IDLE !== 'undefined' && !IDLE.on) window.__lowRes = 1; /* 掉幀過一次就不再回到高解析，避免來回切換 */
-    let t = Math.min(window.__lowRes ? 1.25 : 2, cssW * dev / W); t = Math.max(1, Math.round(t * 8) / 8);
+    let t = Math.min(window.__lowRes ? 1.25 : 3, cssW * dev / W); t = Math.max(1, Math.round(t * 8) / 8);
     if (Math.abs(t - dpr) >= .12) { dpr = t; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   } catch (e) {}
 }
@@ -3732,7 +3740,7 @@ function drawAmbFront(si) {
 function makeBG(st, idx) {
   const th = THEMES[idx] || 'river';
   const BK = dpr >= 1.4 ? 2 : 1, c = document.createElement('canvas'); c.width = W * BK; c.height = H * BK;
-  const g = c.getContext('2d'); g.scale(BK, BK);
+  const g = c.getContext('2d'); g.scale(BK, BK); scaleGlow(g, () => BK);
   const R = rngSeed(idx * 977 + 13);
   const rn = (a, b) => a + R() * (b - a);
   const sk = g.createLinearGradient(0, 0, 0, GY);
@@ -6921,6 +6929,10 @@ $('pResume').onclick = () => setPause(false);
 $('pRestart').onclick = () => { if (G && G.elite) { if (energy() < EL_COST) { toast('體力不足，稍候回復'); return; } $('ovPause').hidden = true; G.paused = false; eliteStart(G.elite.si); return; } if (G && G.cm && G.cm.c.trial) { const c = G.cm.c; $('ovPause').hidden = true; G.paused = false; trialStart(c.champ, c.hero); return; } if (G && G.cm) { const i = G.cm.c.id; $('ovPause').hidden = true; G.paused = false; cmStart(i); return; } if (G && G.raid) { if (raidLeft(G.raid.R.id) <= 0) { toast('今日挑戰次數已用完，無法重新挑戰'); return; } $('ovPause').hidden = true; G.paused = false; startRaid(G.raid.R.id); } else startBattle(curStage, !!(G && G.endless)); };
 $('pQuit').onclick = () => { if (G && G.cm && G.cm.c.trial) { $('ovPause').hidden = true; G.paused = false; show('home'); openTrial(); return; } if (G && G.raid && G.raid.R.duel && !G.raid.done) { $('ovPause').hidden = true; G.paused = false; if (G.raid.R.tower) { DUEL_CUR = null; show('home'); twF = twTop(); renderTower(); $('ovTower').hidden = false; } else duelAbort(); return; } if (G && G.endless && G.state !== 'end') { $('ovPause').hidden = true; G.paused = false; finish(false); } else show('home'); };
 /* ---------- SETTINGS ---------- */
+const BMAX = [0, 1200, 1400, 1600, 1800];
+function applyBmax() { const v = +store.get('cany.bmax', 0); document.documentElement.style.setProperty('--bmax', v ? v + 'px' : 'none'); document.documentElement.classList.toggle('bm', !!v); const b = $('setBmax'); if (b) b.textContent = v ? ('限制 ' + v + 'px') : '自動'; setTimeout(() => { try { fitView(); window.dispatchEvent(new Event('resize')); } catch (e) {} }, 60); }
+$('setBmax').onclick = () => { const v = +store.get('cany.bmax', 0), i = BMAX.indexOf(v); store.set('cany.bmax', BMAX[(i + 1) % BMAX.length]); applyBmax(); };
+applyBmax();
 function renderIdleSet() { const b = $('setIdle'); if (b) b.textContent = IDLE.sec ? (IDLE.sec / 60) + ' 分鐘' : '關閉'; }
 function renderSet() {
   try { renderIdleSet(); } catch (e) {}
@@ -10298,6 +10310,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a9', d: '2026-12-10', tag: '更新', t: '大螢幕體驗優化', ls: ['戰鬥畫面解析度依螢幕自動提高，2K／4K 螢幕更清晰，光暈與特效在各解析度下看起來一致。', '設定新增「戰鬥畫面大小」：大螢幕覺得畫面太大時，可限制最大寬度（1200～1800px），畫面置中。', '「省電模式」改為待機畫面，滑動解鎖後繼續。'] },
   { id: 'a7', d: '2026-12-09', tag: '更新', t: '雜兵潮來襲，一刀掃一片', ls: ['普攻一次可以打到更多敵人，第 4 段連擊多 1 隻、第 5 段終結技多 3 隻。', '各關卡新增成群衝來的雜兵潮：血量低、數量多，專門給你割草。', '雜兵潮的敵人較脆，但數量可觀，注意別被包圍。'] },
   { id: 'a6', d: '2026-12-09', tag: '更新', t: '割草更爽快！', ls: ['每隻敵人倒下都會噴出金幣，掉落物會飛向角色，吸取時音階會隨連續拾取一路升高。', '菁英與 Boss 倒下會觸發「磁暴吸取」，場上掉落物瞬間全部被吸過來。', '短時間內清掉一大群敵人，會跳出「一波 5／10／20 殺」的爆裂演出。', '偶爾會掉出藍色的靈晶，運氣好的話別錯過。'] },
   { id: 'a5', d: '2026-12-09', tag: '更新', t: '新怪物登場，裝備湊齊六件！', ls: ['裂隙裡出現新的怪物與野獸：史萊姆、吸血蝠、蠻牙野豬、毒牙巨蛛、裂爪巨熊，闖關時小心。', '裝備新增「盔甲」與「靴子」，六個部位湊齊；靴子加移速與閃避，盔甲加生命與減傷。', '教練團升級為「軍師團」，替你運籌帷幄。', '英靈們與敵人的戰鬥碎念變多了，聽聽誰最愛耍嘴皮。', '「技能口白」語音功能已移除。', '登入畫面新增公告，主畫面頂端有跑馬燈，神話好運會被大家看見。'] },
