@@ -74,6 +74,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .kname{width:100%;background:var(--bg2,#14172a);color:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:18px;font-weight:700;text-align:center}
 .kmsg{min-height:20px;margin-top:8px;font-size:13px;color:var(--mute)}
 .login-cta .btn.small{margin-top:10px}
+.login-cta .btn.guest{opacity:.85;font-size:13px}
 .power b{font-family:var(--f-disp);font-size:22px;color:var(--gold);font-variant-numeric:tabular-nums}
 .stage-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:44px 14px 0;position:relative}
 .stage-head h2{font-size:clamp(28px,8vw,40px);font-weight:900;letter-spacing:.1em;text-shadow:0 3px 14px rgba(0,0,0,.6);min-width:5.5em;text-align:center}
@@ -860,10 +861,9 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <button class="btn small ann-btn law" id="btnLaw" aria-label="機率與條款">📜 機率・條款</button>
     <button class="btn small ann-btn" id="btnAnn" aria-label="遊戲公告">📢 公告<i class="adot" id="annDot" hidden></i></button>
     <div class="login-cta">
-      <button class="start" id="btnLogin">遊客登入</button>
-      <button class="btn small" id="btnAcc">🔐 帳號登入／註冊（雲端存檔）</button>
-      <small>進度保存在這台裝置的瀏覽器裡；換裝置或換頁面請用「紀錄碼」轉移</small>
-      <button class="btn small" id="btnLoginCode">輸入紀錄碼</button>
+      <button class="start" id="btnAcc">帳號登入／註冊</button>
+      <small id="loginHint">註冊帳號即可雲端存檔，換手機、換電腦都能接著玩</small>
+      <button class="btn small guest" id="btnLogin">遊客登入（進度只存在這台裝置）</button>
     </div>
   </div>
 </section>
@@ -9860,7 +9860,7 @@ $('setRedeem').onclick = () => { $('ovSet').hidden = true; $('rdIn').value = '';
 $('rdOk').onclick = () => { const r = rdRedeem($('rdIn').value); $('rdMsg').textContent = r.m; $('rdMsg').style.color = r.ok ? 'var(--gold)' : '#ff8a8a'; if (r.ok) { SFX.drop && SFX.drop(2); $('rdIn').value = ''; try { renderHome(); } catch (e) {} } };
 $('rdIn').onkeydown = e => { if (e.key === 'Enter') $('rdOk').click(); };
 $('setCode').onclick = () => { $('ovSet').hidden = true; openCode(); };
-$('btnLoginCode').onclick = openCode;
+
 $('setName').onclick = () => askName(() => renderSet());
 renderName();
 $('setTour').onclick = () => { $('ovSet').hidden = true; setTimeout(() => Tour.start(), 100); };
@@ -10333,6 +10333,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a12', d: '2026-12-10', tag: '更新', t: '可用帳號名稱註冊', ls: ['註冊時可選擇「用帳號名稱」（英數字或底線，3–20 字）加密碼，不必填電子郵件。', '用帳號名稱註冊的帳號無法使用「忘記密碼」，請記好密碼；想保有找回功能請改用電子郵件註冊。', '登入畫面改以「帳號登入／註冊」為主；「紀錄碼」備份仍可在「設定」使用。'] },
   { id: 'a11', d: '2026-12-10', tag: '更新', t: '帳號登入與雲端存檔', ls: ['新增帳號登入／註冊：進度自動同步到雲端，換手機、換電腦都能接著玩。', '每個帳號最多綁定 2 台裝置，可在「設定 → 帳號與雲端存檔」管理。', '遊客模式仍可使用；之後想換成帳號，登入時會保留你的進度。'] },
   { id: 'a10', d: '2026-12-10', tag: '須知', t: '機率公告與條款上線', ls: ['新增「機率公告」：神人、英靈、神技招募與裝備掉落的機率、保底規則一次看。', '新增隱私權政策、服務條款與問題回報（可一鍵複製診斷資訊）。登入畫面左上角與設定裡都能進入。'] },
   { id: 'a9', d: '2026-12-10', tag: '更新', t: '大螢幕體驗優化', ls: ['戰鬥畫面解析度依螢幕自動提高，2K／4K 螢幕更清晰，光暈與特效在各解析度下看起來一致。', '設定新增「戰鬥畫面大小」：大螢幕覺得畫面太大時，可限制最大寬度（1200～1800px），畫面置中。', '「省電模式」改為待機畫面，滑動解鎖後繼續。'] },
@@ -10376,7 +10377,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v269', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v270', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -10426,7 +10427,7 @@ try { $('btnLaw').onclick = () => lawOpen('rates'); $('setLaw').onclick = () => 
 
 /* ===== 雲端帳號（Supabase，純 fetch；密碼由 Supabase 處理，不經過本遊戲） ===== */
 const SB_URL = 'https://efjvfojkfwajpwkzbvsk.supabase.co', SB_KEY = 'sb_publishable_zInNFgLLAo3GXU0bJt3bUA_A1Yr15_5', DEV_MAX = 2;
-const AU = { s: null, dev: '', stamp: '', lastSync: 0, dirty: false, tm: 0, need: '', row: null, devs: [], err: '', mode: 'in', msg: '', busy: false, pushing: false, lastChk: 0, recover: false };
+const AU = { s: null, dev: '', stamp: '', lastSync: 0, dirty: false, tm: 0, need: '', row: null, devs: [], err: '', mode: 'in', rt: 'name', msg: '', busy: false, pushing: false, lastChk: 0, recover: false };
 const auGet = k => { try { return JSON.parse(localStorage.getItem('cnyauth.' + k)); } catch (e) { return null; } };
 const auSet = (k, v) => { try { if (v == null) localStorage.removeItem('cnyauth.' + k); else localStorage.setItem('cnyauth.' + k, JSON.stringify(v)); } catch (e) {} };
 const auEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10438,9 +10439,10 @@ function devLabel() { const u = navigator.userAgent; const os = /iPhone|iPad/.te
 function auErr(j, st) {
   const raw = j ? (j.error_code || j.code || j.error || '') + ' ' + (j.msg || j.message || j.error_description || '') : '', t = String(raw).toLowerCase();
   if (/device_limit/.test(t)) return 'device_limit';
-  if (/invalid_credentials|invalid login/.test(t)) return '電子郵件或密碼不正確';
+  if (/invalid_credentials|invalid login/.test(t)) return '帳號（或電子郵件）或密碼不正確';
   if (/email_not_confirmed|not confirmed/.test(t)) return '請先到信箱點擊驗證連結，再回來登入';
-  if (/already|exists|registered/.test(t)) return '這個電子郵件已經註冊過了，請直接登入';
+  if (/email_address_invalid|invalid format|unable to validate email/.test(t)) return '伺服器不接受這個帳號格式，請改用電子郵件註冊或回報客服';
+  if (/already|exists|registered/.test(t)) return '這個帳號已經被使用，請換一個名稱，或直接登入';
   if (/weak_password|password should be|at least/.test(t)) return '密碼太弱，請使用至少 8 個字元（含英文與數字更安全）';
   if (/rate.?limit|too many|over_.*_rate/.test(t)) return '操作太頻繁，請稍後再試（信件寄送有次數限制）';
   if (/signup_disabled/.test(t)) return '目前未開放註冊';
@@ -10507,6 +10509,10 @@ async function auAfterLogin() {
   auRender(); auAutoEnter();
 }
 function auAutoEnter() { if (AU.s && !AU.need && !AU.busy && !$('scr-login').hidden) { $('ovAcc').hidden = true; try { $('btnLogin').click(); } catch (e) {} } }
+const UN_DOM = 'rift-breakers.invalid';
+const auIsName = s => !/@/.test(s), auNameOk = s => /^[A-Za-z0-9_]{3,20}$/.test(s);
+const auId = s => { s = String(s || '').trim(); return auIsName(s) ? s.toLowerCase() + '@' + UN_DOM : s; };
+const auShow = e => { e = String(e || ''); return e.endsWith('@' + UN_DOM) ? e.slice(0, -UN_DOM.length - 1) : e; };
 async function auSignUp(email, pw) { const j = await sbFetch('/auth/v1/signup', { method: 'POST', body: { email, password: pw } }); if (auSess(j)) { await auAfterLogin(); return 'in'; } return 'confirm'; }
 async function auSignIn(email, pw) { const j = await sbFetch('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password: pw } }); auSess(j); await auAfterLogin(); }
 async function auSignOut() { try { if (AU.dirty) await auPush(); } catch (e) {} try { await sbFetch('/auth/v1/logout', { method: 'POST', auth: 1 }); } catch (e) {} auLocalOut('已登出（本機進度保留，之後以遊客身分繼續）'); }
@@ -10526,23 +10532,24 @@ setInterval(() => auCheck(), 300000);
 const accT = t => { try { return new Date(t).toLocaleString(); } catch (e) { return ''; } };
 const metaBox = (title, m, t) => `<div><b>${title}</b><br>角色：${auEsc((m && m.name) || '（未命名）')}<br>通關：${(m && m.cleared) || 0} 關<br>金幣：${((m && m.gold) || 0).toLocaleString()}<br><small>${accT(t || (m && m.t))}</small></div>`;
 function auRender() {
-  try { const sv = $('setAccV'); if (sv) sv.textContent = AU.s ? ('已登入：' + AU.s.email + (AU.lastSync ? '　上次同步 ' + accT(AU.lastSync) : '')) : '未登入（遊客）'; $('btnLogin').textContent = AU.s ? '繼續遊戲' : '遊客登入'; } catch (e) {}
+  try { const sv = $('setAccV'); if (sv) sv.textContent = AU.s ? ('已登入：' + auShow(AU.s.email) + (AU.lastSync ? '　上次同步 ' + accT(AU.lastSync) : '')) : '未登入（遊客）'; $('btnLogin').textContent = AU.s ? '繼續遊戲' : '遊客登入（進度只存在這台裝置）'; $('btnLogin').classList.toggle('start', !!AU.s); $('btnLogin').classList.toggle('guest', !AU.s); $('btnLogin').classList.toggle('small', !AU.s); $('btnLogin').classList.toggle('btn', !AU.s); $('btnAcc').classList.toggle('start', !AU.s); $('btnAcc').classList.toggle('small', !!AU.s); $('btnAcc').classList.toggle('btn', !!AU.s); $('btnAcc').textContent = AU.s ? '帳號與雲端存檔' : '帳號登入／註冊'; $('btnLogin').style.order = AU.s ? 0 : 3; $('btnAcc').style.order = AU.s ? 3 : 0; $('loginHint').style.order = AU.s ? 4 : 1; $('loginHint').textContent = AU.s ? '已登入：' + auShow(AU.s.email) : '註冊帳號即可雲端存檔，換手機、換電腦都能接著玩'; } catch (e) {}
   const el = $('accBody'); if (!el) return; const msg = AU.msg ? `<div class="accmsg" id="accMsg">${auEsc(AU.msg)}</div>` : '<div class="accmsg" id="accMsg"></div>', er = AU.err ? `<div class="accmsg" style="color:#ff8a8a">${auEsc(AU.err)}</div>` : '';
   if (AU.recover) { el.innerHTML = `<p>請設定新的密碼。</p><input type="password" id="accP1" placeholder="新密碼（至少 8 個字元）" autocomplete="new-password"><input type="password" id="accP2" placeholder="再輸入一次新密碼" autocomplete="new-password"><div class="row"><button class="btn primary" data-act="newpw">設定新密碼</button></div>${msg}`; return; }
   if (AU.s && AU.need === 'device') { el.innerHTML = `<p>此帳號已綁定 ${DEV_MAX} 台裝置（上限）。要在這台裝置使用，請先移除其中一台：</p>${(AU.devs || []).map(d => `<div class="accdev"><b>${auEsc(d.label || '未命名裝置')}<br><small>最後使用 ${accT(d.last_seen)}</small></b><button class="btn small" data-act="deldev" data-id="${auEsc(d.device_id)}">移除</button></div>`).join('')}<div class="row"><button class="btn small" data-act="out">取消並登出</button></div>${msg}${er}`; return; }
   if (AU.s && AU.need === 'choose' && AU.row) { const loc = auMeta(); el.innerHTML = `<p>雲端與這台裝置的進度不一致，請選擇要保留哪一邊（另一邊會被覆蓋）：</p><div class="acccmp">${metaBox('☁️ 雲端進度', AU.row.meta, AU.row.updated_at)}${metaBox('📱 這台裝置', loc, Date.now())}</div><div class="row"><button class="btn primary" data-act="usecloud">使用雲端進度</button><button class="btn" data-act="uselocal">用本機覆蓋雲端</button></div>${msg}${er}`; return; }
-  if (AU.s) { el.innerHTML = `<p>已登入：<b>${auEsc(AU.s.email)}</b></p><p class="muted" style="font-size:13px">進度會自動同步到雲端（最近一次：${AU.lastSync ? accT(AU.lastSync) : '尚未同步'}）。這台裝置：${auEsc(devLabel())}</p><div class="row"><button class="btn primary" data-act="push">立即上傳</button><button class="btn" data-act="pull">從雲端載入</button><button class="btn" data-act="devs">管理裝置</button><button class="btn" data-act="out">登出</button></div><div id="accDevs"></div><div class="row"><button class="btn small" data-act="delcloud">刪除雲端存檔</button></div><p class="muted" style="font-size:12px">要完整刪除帳號，請透過「問題回報」聯絡客服。</p>${msg}${er}`; return; }
+  if (AU.s) { el.innerHTML = `<p>已登入：<b>${auEsc(auShow(AU.s.email))}</b></p><p class="muted" style="font-size:13px">進度會自動同步到雲端（最近一次：${AU.lastSync ? accT(AU.lastSync) : '尚未同步'}）。這台裝置：${auEsc(devLabel())}</p><div class="row"><button class="btn primary" data-act="push">立即上傳</button><button class="btn" data-act="pull">從雲端載入</button><button class="btn" data-act="devs">管理裝置</button><button class="btn" data-act="out">登出</button></div><div id="accDevs"></div><div class="row"><button class="btn small" data-act="delcloud">刪除雲端存檔</button></div><p class="muted" style="font-size:12px">要完整刪除帳號，請透過「問題回報」聯絡客服。</p>${msg}${er}`; return; }
   const reg = AU.mode === 'up';
-  el.innerHTML = `<div class="lawtabs"><button class="btn small ${reg ? '' : 'on'}" data-act="mode" data-m="in">登入</button><button class="btn small ${reg ? 'on' : ''}" data-act="mode" data-m="up">註冊</button></div><input type="email" id="accE" placeholder="電子郵件" autocomplete="email" value="${auEsc(AU.em || '')}"><input type="password" id="accP" placeholder="密碼（至少 8 個字元）" autocomplete="${reg ? 'new-password' : 'current-password'}">${reg ? '<input type="password" id="accP2" placeholder="再輸入一次密碼" autocomplete="new-password">' : ''}<div class="row"><button class="btn primary" data-act="${reg ? 'up' : 'in'}">${reg ? '註冊' : '登入'}</button>${reg ? '' : '<button class="btn small" data-act="forgot">忘記密碼</button>'}</div><p class="muted" style="font-size:12px">帳號只用來備份並跨裝置同步進度。每個帳號最多綁定 ${DEV_MAX} 台裝置。註冊即表示同意<a href="#" data-act="law">隱私權政策與服務條款</a>。</p>${msg}${er}`;
+  el.innerHTML = `<div class="lawtabs"><button class="btn small ${reg ? '' : 'on'}" data-act="mode" data-m="in">登入</button><button class="btn small ${reg ? 'on' : ''}" data-act="mode" data-m="up">註冊</button></div>${reg ? `<div class="lawtabs"><button class="btn small ${AU.rt === 'mail' ? '' : 'on'}" data-act="rt" data-m="name">用帳號名稱</button><button class="btn small ${AU.rt === 'mail' ? 'on' : ''}" data-act="rt" data-m="mail">用電子郵件</button></div>` : ''}<input type="text" id="accE" placeholder="${reg ? (AU.rt === 'mail' ? '電子郵件' : '帳號名稱（英數字或底線，3–20 字）') : '帳號名稱或電子郵件'}" autocomplete="${reg ? 'username' : 'username'}" autocapitalize="none" spellcheck="false" value="${auEsc(AU.em || '')}"><input type="password" id="accP" placeholder="密碼（至少 8 個字元）" autocomplete="${reg ? 'new-password' : 'current-password'}">${reg && AU.rt !== 'mail' ? '<div class="accmsg" style="color:#ffd27a">⚠ 用帳號名稱註冊無法使用「忘記密碼」，請務必記住密碼。想保有找回功能請改用電子郵件。</div>' : ''}${reg ? '<input type="password" id="accP2" placeholder="再輸入一次密碼" autocomplete="new-password">' : ''}<div class="row"><button class="btn primary" data-act="${reg ? 'up' : 'in'}">${reg ? '註冊' : '登入'}</button>${reg ? '' : '<button class="btn small" data-act="forgot">忘記密碼</button>'}</div><p class="muted" style="font-size:12px">帳號只用來備份並跨裝置同步進度。每個帳號最多綁定 ${DEV_MAX} 台裝置。註冊即表示同意<a href="#" data-act="law">隱私權政策與服務條款</a>。</p>${msg}${er}`;
 }
 async function auAct(b) {
   const a = b.dataset.act, v = id => { const x = $(id); return x ? x.value.trim() : ''; }, say = (m, bad) => { AU.msg = m; const e = $('accMsg'); if (e) { e.textContent = m; e.style.color = bad ? '#ff8a8a' : 'var(--gold)'; } };
   const run = async f => { if (b.disabled) return; b.disabled = true; try { await f(); } catch (e) { AU.err = e.message; auRender(); say(e.message, 1); } finally { b.disabled = false; } };
+  if (a === 'rt') { AU.rt = b.dataset.m; AU.err = ''; AU.msg = ''; auRender(); return; }
   if (a === 'mode') { AU.mode = b.dataset.m; AU.msg = ''; AU.err = ''; auRender(); return; }
   if (a === 'law') { lawOpen('privacy'); return; }
-  if (a === 'in') return run(async () => { const e = v('accE'), p = $('accP').value; if (!e || !p) { say('請輸入電子郵件與密碼', 1); return; } AU.err = ''; say('登入中…'); await auSignIn(e, p); });
-  if (a === 'up') return run(async () => { const e = v('accE'), p = $('accP').value, p2 = $('accP2').value; if (!/^\S+@\S+\.\S+$/.test(e)) { say('電子郵件格式不正確', 1); return; } if (p.length < 8) { say('密碼至少需要 8 個字元', 1); return; } if (p !== p2) { say('兩次輸入的密碼不一致', 1); return; } AU.err = ''; say('註冊中…'); const r = await auSignUp(e, p); if (r === 'confirm') { AU.mode = 'in'; auRender(); say('註冊成功！請到信箱點擊驗證連結，完成後回來登入。'); } });
-  if (a === 'forgot') return run(async () => { const e = v('accE'); if (!e) { say('請先輸入電子郵件', 1); return; } await sbFetch('/auth/v1/recover', { method: 'POST', body: { email: e } }); say('已寄出重設密碼信，請到信箱點擊連結。'); });
+  if (a === 'in') return run(async () => { const e = v('accE'), p = $('accP').value; if (!e || !p) { say('請輸入帳號與密碼', 1); return; } AU.err = ''; say('登入中…'); await auSignIn(auId(e), p); });
+  if (a === 'up') return run(async () => { const e = v('accE'), p = $('accP').value, p2 = $('accP2').value; const mail = AU.rt === 'mail'; if (mail ? !/^\S+@\S+\.\S+$/.test(e) : !auNameOk(e)) { say(mail ? '電子郵件格式不正確' : '帳號名稱需為 3–20 個英文字母、數字或底線', 1); return; } if (p.length < 8) { say('密碼至少需要 8 個字元', 1); return; } if (p !== p2) { say('兩次輸入的密碼不一致', 1); return; } AU.err = ''; say('註冊中…'); const r = await auSignUp(mail ? e : auId(e), p); if (r === 'confirm') { AU.mode = 'in'; auRender(); say('註冊成功！請到信箱點擊驗證連結，完成後回來登入。'); } });
+  if (a === 'forgot') return run(async () => { const e = v('accE'); if (!e) { say('請先輸入電子郵件', 1); return; } if (auIsName(e)) { say('帳號名稱註冊的帳號無法自助重設密碼，請透過「問題回報」聯絡客服。', 1); return; } await sbFetch('/auth/v1/recover', { method: 'POST', body: { email: e } }); say('已寄出重設密碼信，請到信箱點擊連結。'); });
   if (a === 'newpw') return run(async () => { const p = $('accP1').value, p2 = $('accP2').value; if (p.length < 8) { say('密碼至少需要 8 個字元', 1); return; } if (p !== p2) { say('兩次輸入的密碼不一致', 1); return; } await sbFetch('/auth/v1/user', { method: 'PUT', auth: 1, body: { password: p } }); AU.recover = false; AU.msg = '密碼已更新'; await auAfterLogin(); });
   if (a === 'out') return run(async () => { await auSignOut(); });
   if (a === 'push') return run(async () => { say('上傳中…'); const ok = await auPush(false, true); say(ok ? '已上傳到雲端' : (AU.err || '上傳未完成'), !ok); });
