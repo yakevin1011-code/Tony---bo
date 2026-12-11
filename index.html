@@ -1716,10 +1716,10 @@ const HCD = 3.4;
 const um = l => 1 + .08 * (l - 1);
 const CHAMPS = [
   { id: 'garen', name: '乞丐大劍', role: '上路', color: '#6aa0e0', unlock: -1, ref: 'Beggar Blade',
-    pas: '每秒回復 1.2% 最大生命。',
+    pas: '每秒回復 1.2% 最大生命。 攻擊有機率施展跳斬（傷害加倍），並有機率強化防禦（短時間大幅減傷）。',
     ult: '裁決之光', ud: l => `對生命低於 40% 的非首領敵人直接處決，其餘敵人受 ${(4 * um(l)).toFixed(1)} 倍攻擊力傷害，並回復 15% 最大生命。` },
   { id: 'yasuo', name: '快樂風男', role: '中路', color: '#9fe8ff', unlock: 0, ref: 'Merry Gale',
-    pas: '暴擊率 +15%。',
+    pas: '暴擊率 +15%。 戰鬥時有機率展開風牆，短時間抵銷所有攻擊。',
     ult: '無盡風暴', ud: l => `全場敵人被擊飛並暈眩 2 秒（首領 1 秒），並受 ${(5 * um(l)).toFixed(1)} 倍攻擊力傷害。` },
   { id: 'teemo', name: '吹箭狸貓', role: '上路', color: '#7bc47f', unlock: 0, ref: 'Dart Tanuki',
     pas: '揮擊使敵人中毒 3 秒，持續受到傷害；命中時有 10% 機率短暫提升攻擊速度（1.6 秒）。',
@@ -1752,28 +1752,28 @@ const CHAMPS = [
     pas: '暴擊率 +10%，暴擊傷害 +30%。',
     ult: '冥王烙印', ud: l => `化作 6 道分身從不同方向瞬間襲向敵人，各造成 ${(2.6 * um(l)).toFixed(1)} 倍攻擊力傷害並暈眩，最後引爆終結斬再對全體造成 ${(2.5 * um(l)).toFixed(1)} 倍傷害，期間 1.5 秒無敵。` },
   { id: 'leona', name: '太陽盾后', role: '輔助', color: '#ffc040', ref: 'Sun Shield',
-    pas: '減傷 +10%，每波開始額外獲得 20 點護盾。',
+    pas: '減傷 +10%，每波開始額外獲得 20 點護盾。 戰鬥時有機率提升防禦，期間普攻會暈眩敵人。',
     ult: '永晝隕落', ud: l => `420 範圍內所有敵人暈眩 2.5 秒（首領 1 秒）並受 ${(2 * um(l)).toFixed(1)} 倍攻擊力傷害，自身獲得 60 點護盾。` },
   { id: 'soraka', name: '星空聖女', role: '輔助', color: '#9fe8b8', ref: 'Starry Saint',
-    pas: '每秒回復 1.6% 最大生命。',
+    pas: '每秒回復 1.6% 最大生命。 戰鬥時有機率展開星辰魔法陣，緩速並壓制範圍內敵人。',
     ult: '星光奇蹟', ud: l => `回復 40% 最大生命並獲得 50 點護盾，4 秒內攻速加倍，全場敵人受 ${(2.5 * um(l)).toFixed(1)} 倍攻擊力傷害。` },
   { id: 'orianna', name: '機械球女', role: '中路', color: '#e8c060', ref: 'Gear Doll',
-    pas: '每波開始時怒氣 +25，大招傷害 +10%。',
+    pas: '每波開始時怒氣 +25，大招傷害 +10%。 戰鬥時有機率在敵人腳下開啟發條球，造成傷害並緩速。',
     ult: '次元衝擊', ud: l => `發條球爆發，將全場敵人向中央聚攏並暈眩 1.2 秒（首領 0.5 秒），造成 ${(2.8 * 1.1 * um(l)).toFixed(1)} 倍攻擊力傷害。` },
   { id: 'shen', name: '忍風護衛', role: '上路', color: '#5a7ad0', ref: 'Wind Guardian',
-    pas: '減傷 +8%，每波開始額外獲得 15 點護盾。',
+    pas: '減傷 +8%，每波開始額外獲得 15 點護盾。 戰鬥時有機率以劍意形成範圍法陣，短暫抵擋所有普通攻擊。',
     ult: '聖盾守護', ud: l => `3 秒無敵並獲得 80 點護盾，300 範圍內敵人被嘲諷暈眩 1.5 秒（首領 0.8 秒），並受 ${(2.5 * um(l)).toFixed(1)} 倍攻擊力傷害。` },
   { id: 'ezreal', name: '探險家', role: '下路', color: '#ffd24a', ref: 'Explorer',
     pas: '暴擊率 +6%；施放大招後 3 秒內攻速加倍。',
     ult: '百步穿楊', ud: l => `蓄力後發射橫貫全場的奧術彈幕，對所有敵人造成 ${(4.2 * um(l)).toFixed(1)} 倍攻擊力傷害（可暴擊），並獲得 3 秒攻速加倍。` },
   { id: 'thresh', name: '幽冥鎖鏈', role: '輔助', color: '#4ad0a0', ref: 'Chain Wraith',
-    pas: '減傷 +6%；鎖鏈多命中 1 名敵人，並將敵人拉近、緩速 20%（首領不被拉動）。',
+    pas: '減傷 +6%；鎖鏈多命中 1 名敵人，並將敵人拉近、緩速 20%（首領不被拉動）。 戰鬥時有機率以範圍鎖鏈勾取並控制敵人，也有機率以鎖鏈掃蕩周圍敵人。',
     ult: '亡魂囚籠', ud: l => `以鎖鏈與燈籠火圍成牢籠，將 380 範圍內敵人拉向身邊並暈眩 1.8 秒（首領 0.8 秒），並受 ${(2.6 * um(l)).toFixed(1)} 倍攻擊力傷害，自身獲得 40 點護盾。` },
   { id: 'talon', name: '殺手之刃', role: '中路', color: '#c0283c', ref: 'Blade Assassin',
-    pas: '暴擊率 +10%；雙刃多命中 1 名敵人，並使敵人流血 3 秒。',
+    pas: '暴擊率 +10%；雙刃多命中 1 名敵人，並使敵人流血 3 秒。 戰鬥時有機率擲出金屬刀扇，造成範圍傷害並使敵人流血。',
     ult: '無形風華', ud: l => `金屬刀扇向四面八方發散，全場敵人受 ${(1.8 * um(l)).toFixed(1)} 倍攻擊力傷害；刀扇集體收回時再受 ${(2.4 * um(l)).toFixed(1)} 倍，並流血 4 秒。` },
   { id: 'renekton', name: '沙漠鱷魚', role: '上路', color: '#e8862a', ref: 'Desert Croc',
-    pas: '傷害 +8%；每命中 8 次進入「暴怒」：額外揮出一記 1.2 倍攻擊力的重斬並回復 4 點生命。',
+    pas: '傷害 +8%；每命中 8 次進入「暴怒」：額外揮出一記 1.2 倍攻擊力的重斬並回復 4 點生命。 戰鬥時有機率位移突襲並造成敵人暈眩。',
     ult: '狂暴撕裂', ud: l => `身軀短暫巨大化並引燃烈焰席捲全場，3 秒內全場敵人受 5 次 ${(0.8 * um(l)).toFixed(1)} 倍攻擊力灼燒，最後一擊再受 ${(2.2 * um(l)).toFixed(1)} 倍並持續燃燒；期間無敵。` },
   { id: 'gruk', name: '格魯醫生', role: '上路', color: '#58b89a', ref: 'Dr. Gruk',
     pas: '最大生命 +12%；每次近戰揮砍有 28% 機率甩出菜刀（穿透最多 3 名敵人，1.3 倍攻擊力），每次擲出回復 3 點生命。',
@@ -5136,6 +5136,7 @@ function bowl(e, side) {
       if (n <= 3) { G.hitstop = Math.max(G.hitstop, .022); G.shake = Math.max(G.shake, .08); } if (n === 1) { fxText(o.x, GY - 90, '撞飛！', '#ffe08a', 17); try { SFX.hit(false, true, true); } catch (er) {} } }); });
 }
 function applyHit(e, side, o = {}) {
+  if (G.cp && G.cp.sun > 0 && G.p.swingT > 0 && !e.dead) { e.stun = Math.max(e.stun || 0, e.boss ? .25 : .6); }
   if (!e.boss && !e.dead && G.p.swingT > 0 && (G.p.fin || o.launch || o.kb > 1.5)) bowl(e, side);
   e.kv += side * (e.boss ? 90 : e.elite ? 220 : e.ranged ? 70 : 420) * (o.kb || 1);
   if (!e.boss && !(e.air > 0) && G.p.swingT > 0 && (o.launch || ([1, 10, 17, 16].includes(G.p.style) && Math.random() < .6) || (G.p.fin && Math.random() < .5))) { SFX.launch(); e.air = e.airT = rand(.5, .7); e.airH = (e.elite ? 40 : 80) + rand(0, 50); e.airR = side * rand(1.2, 3.2); }
@@ -5202,6 +5203,7 @@ function swing(side) {
   if (cid0 === 'alistar' && G.time > (p.alT || 0) && Math.random() < .3) { p.alT = G.time + 1.3; later(.2, () => { try { alistarHit(side); } catch (e) {} }); }
   if (cid0 === 'gruk' && G.time > (p.cvT || 0) && Math.random() < .28) { p.cvT = G.time + 1.1; try { cleaverThrow(side); } catch (e) {} }
   if (cid0 === 'renekton' && G.time > (p.rSp || 0) && Math.random() < .26) { p.style = 24; p.rSp = G.time + 1.5; p.fx1 = 'spin'; }
+  try { cpSwing(cid0, side); } catch (e) { console.warn(e); }
   if (cid0 === 'wukong' && G.time > (p.wDs || 0) && Math.random() < .26 && !G.leap) { p.style = 17; p.wDs = G.time + 2.6; p.fx1 = 'wdash'; }
   if (!G.champ.ranged) { if (p.style === 21 || p.style === 22 || p.style === 24 || p.style === 17) { /* 衝刺/拔刀/旋風/滑步不跳 */ } else if (p.sw % 5 === 0) p.style = 12; else if (!JSTY.includes(p.style) && Math.random() < .15) p.style = Math.random() < .6 ? 12 : 13; }
   { p.cmb = G.time > (p.cmbExp || 0) ? 1 : p.cmb % 5 + 1; p.cmbExp = G.time + p.cd + .9; p.cmM = [.92, .92, .96, .94, 1.26][p.cmb - 1];
@@ -5300,7 +5302,7 @@ function resolveSwing() {
   G.pressN = (G.pressN || 0) + 1;
   const pr4 = lv('press') && G.pressN % (evo('warlord2') ? 2 : 3) === 0, pm4 = pr4 ? 1 + (.6 + .3 * lv('press')) : 1;
   if (pr4) { skCue('press', PX + side * 40, GY - 150); fxText(PX + side * 40, GY - 185, '×' + pm4.toFixed(1), '#ffb04a', 30); G.shake = Math.max(G.shake, .16); shockAt(PX + side * 80, GY + 2, 220, '#ff7a4a', .4); G.fx.push({ k: 'ring', x: PX + side * 80, y: GY - 10, r0: 10, r1: 130, t: 0, life: .3, c: '#ff9a5a' }); }
-  const mMul = (p.cmM || 1) * (p.style === 24 ? .5 : (p.style === 15 || p.style === 19 || p.burst) ? .6 : p.rocket ? 1.4 : 1);
+  const mMul = (p.cpMul || 1) * (p.cmM || 1) * (p.style === 24 ? .5 : (p.style === 15 || p.style === 19 || p.burst) ? .6 : p.rocket ? 1.4 : 1);
   if (p.cmM !== 1 && p.cmb !== 5) { sparkAt(PX + side * 70, GY - 66, side, '#fff', 3, 40); } else if (p.cmM !== 1 && G.champ.ranged) { G.shake = Math.max(G.shake, .1); G.hitstop = Math.max(G.hitstop, .03); }
   targets.forEach(e => { dealDamage(e, p.atk * pm4 * mMul, { canCrit: true, melee: true }); applyHit(e, side, pr4 ? { kb: 1.8 } : {}); });
   if (p.rocket) { const c0 = targets[0].x; G.enemies.forEach(e => { if (e.dead || targets.includes(e) || Math.abs(e.x - c0) > 100 + e.r) return; dealDamage(e, p.atk * .7, { canCrit: true, melee: true }); if (!e.boss) e.kv += (e.x >= c0 ? 1 : -1) * 220; }); targets.forEach(e => { if (!e.boss) e.kv += side * 120; }); }
@@ -5333,12 +5335,13 @@ function hurt(raw, melee, src) {
   if (G.state === 'end' || G.state === 'pick') return;
   if (G.raid && G.raid.allies && sqHurt(raw, src)) return;
   if (G.invuln > 0) return;
+  if (cpGuard(raw, melee, src)) return;
   if (src && src.boss && melee && p.swingT > 0 && !p.ranged && G.time > (G.clT || 0)) { G.clT = G.time + .6; raw *= .5; const cx = PX + (p.face || 1) * 56; sparkAt(cx, GY - 70, p.face || 1, '#fff', 12, 90); sparkAt(cx, GY - 70, -(p.face || 1), '#ffd24a', 12, 90); shockAt(cx, GY - 66, 120, '#fff', .3); G.fx.push({ k: 'rift', x: cx, y: GY - 70, t: 0, life: .35, c: '#ffd24a', seed: rand(0, 99) }); G.hitstop = Math.max(G.hitstop, .07); G.shake = Math.max(G.shake, .25); fxText(cx, GY - 140, '拼刀！', '#ffe08a', 28, { sub: '傷害減半' }); try { SFX.block(); } catch (er) {} }
   if (Math.random() < p.dodge) { fxText(PX - 20, GY - 140, '閃避', '#7ae0ff', 32); SFX.block(); G.fx.push({ k: 'ghost', x: PX, y: GY, fc: G.p.face, c: '#7ae0ff', al: .7, t: 0, life: .4, a0: -.6, a1: .2 }); G.fx.push({ k: 'ring', x: PX, y: GY - 55, r0: 20, r1: 80, t: 0, life: .3, c: '#7ae0ff' }); skCue('dodge', PX, GY - 175); return; }
   if (G.wallReady) { SFX.block(); skCue('wall', PX, GY - 175); G.wallReady = false; G.wallT = Math.max(2.5, 12 - 1.6 * lv('wall') - (evo('deathless2') ? 2 : 0)); G.invuln = Math.max(G.invuln, .6); G.enemies.forEach(o => { if (!o.dead && Math.abs(o.x - PX) < 170) { dealDamage(o, G.p.atk * (1 + .5 * lv('wall')), { canCrit: true }); o.kv += (o.x < PX ? -1 : 1) * (o.boss ? 120 : 380); } }); G.fx.push({ k: 'ring', x: PX, y: GY - 50, r0: 20, r1: 70, t: 0, life: .35, c: '#9fe8ff' }); fxText(PX - 20, GY - 140, '格擋', '#7ae0ff', 32, { sub: '法術護盾' }); return; }
   if (src && src.weakT > 0) raw *= 1 - (.1 + .05 * lv('slow'));
   if (src && src.raid) raw += G.p.maxHp * (RAID_PCT[src.raid] || .05) * (raw / Math.max(1, src.dmg));
-  let d = raw * (1 - p.reduce) * (G.buff.ghost > 0 ? (evo('ghost2') ? .75 : .9) : 1) * (G.buff.ali > 0 ? .55 : 1) * (evo('warmog2') && lv('warmog') && G.p.hp < G.p.maxHp * .3 ? .85 : 1);
+  let d = raw * (1 - p.reduce) * (G.buff.ghost > 0 ? (evo('ghost2') ? .75 : .9) : 1) * (G.buff.ali > 0 ? .55 : 1) * cpRed() * (evo('warmog2') && lv('warmog') && G.p.hp < G.p.maxHp * .3 ? .85 : 1);
   const cut = raw - d;
   if (cut >= 1) fxText(PX - 70, GY - 175, '減傷 ' + Math.round(cut), '#c9b7ff', 20);
   if (p.shield > 0) { const a = Math.min(p.shield, d); p.shield -= a; d -= a; G.shHitT = G.time; if (a >= 1) fxText(PX + 40, GY - 165, '-' + Math.round(a), '#6fb8ff', 28, { sub: '護盾' });
@@ -6170,10 +6173,10 @@ function autoTgSync() {
 $('tgHero').onclick = () => { autoHeroOn = !autoHeroOn; store.set('cany.autoHero', autoHeroOn); SFX.click(); toast(autoHeroOn ? '神人技能：自動施放' : '神人技能：手動施放（技能就緒時點擊技能鈕，或按 1～5）'); autoTgSync(); };
 $('tgUlt').onclick = () => { autoUltOn = !autoUltOn; store.set('cany.autoUlt', autoUltOn); SFX.click(); toast(autoUltOn ? '英靈大招：自動施放' : '英靈大招：手動施放（怒氣滿時點擊怒氣條，或按 Q）'); autoTgSync(); };
 autoTgSync();
-function manualUlt() { if (!G || G.paused || G.cut || G.rage < 100 || G.state !== 'fight' || G.bi || !G.enemies.some(e => !e.dead)) return false; maybeUlt(true); return true; }
-function manualHero(i) { if (!G || G.paused || G.cut || G.cine || G.state !== 'fight' || !G.heroes[i] || G.heroCd[i] > 0) return false; return castHero(i); }
+function manualUlt() { if (!G || G.paused || G.cut || G.kof || G.rage < 100 || G.state !== 'fight' || G.bi || !G.enemies.some(e => !e.dead)) return false; maybeUlt(true); return true; }
+function manualHero(i) { if (!G || G.paused || G.cut || G.kof || G.cine || G.state !== 'fight' || !G.heroes[i] || G.heroCd[i] > 0) return false; return castHero(i); }
 function maybeUlt(manual) {
-  if (G.rage < 100 || G.state !== 'fight' || G.bi || G.cut) return;
+  if (G.rage < 100 || G.state !== 'fight' || G.bi || G.cut || G.kof) return;
   const alive = G.enemies.filter(e => !e.dead);
   if (!alive.length) return;
   if (!manual && !(alive.length >= 3 || (G.cm && G.cm.c.trial) || alive.some(e => e.elite) || G.p.hp < G.p.maxHp * .5)) return;
@@ -6186,9 +6189,8 @@ function maybeUlt(manual) {
     try { ultVfx(c.id); } catch (e) {} G.srcCtx = 'ult'; try { ULT[c.id](); } finally { G.srcCtx = null; } };
   /* 奧義演出：畫面定格 → 英靈頭像特寫與「奧義・名號」→ 再施放大招 */
   /* 優化：不再定格全螢幕，戰鬥持續進行；改在角落顯示輕量提示條 */
-  (G.cutin = G.cutin || []).push({ t: 0, dur: 2.4, c, kind: 'ult' });
   try { SFX.cutin(0); } catch (e) {}
-  fire();
+  G.kof = { t: 0, dur: REDUCE_FX ? .55 : 1.0, c, go: () => { (G.cutin = G.cutin || []).push({ t: 0, dur: 2.4, c, kind: 'ult' }); fire(); } };
 }
 const CUT_LINES = ['—— 此刻，裂隙為我顫抖 ——', '—— 吾之真名，將刻入天穹 ——', '—— 見證吧，命運的終焉 ——', '—— 封印解除，宿命覺醒 ——', '—— 以此身，斬斷一切因果 ——', '—— 凡塵之力，豈能阻我 ——'];
 function renderWho() {
@@ -6216,7 +6218,7 @@ function tagStrike(h) {
   G.bondN = (G.bondN || 0) + 1;
 }
 function castHero(i, noCut) {
-  if (!G || G.paused || G.state === 'pick' || G.state === 'end' || G.cut) return false;
+  if (!G || G.paused || G.state === 'pick' || G.state === 'end' || G.cut || G.kof) return false;
   const h = G.heroes[i];
   if (!h || G.heroCd[i] > 0) return false;
   G.heroCd[i] = G.heroMax[i]; G.castIdx = i; tip('b4', '神人技能冷卻完畢！可用左側「技能」鈕切換自動／手動。升級、進階神人與裝備護符可縮短冷卻。');
@@ -6246,6 +6248,7 @@ function update(dt) {
   if (!G || G.paused) return;
   if (G.cutin && G.cutin.length) { G.cutin.forEach(u => { u.t += dt; }); G.cutin = G.cutin.filter(u => u.t < u.dur); }
   if (G.cut) { const u = G.cut; u.t += dt / Math.max(1, speed); if (!u.hit && u.t > u.dur * .38) { u.hit = 1; try { SFX.cutin(1); } catch (e) {} G.shake = Math.max(G.shake, .25); } if (u.t >= u.dur) { G.cut = null; G.lastCut = G.time; u.fire(); } return; }
+  if (G.kof) { const u = G.kof; u.t += dt / Math.max(1, speed); if (u.t >= u.dur) { G.kof = null; u.go(); } return; }
   const p = G.p;
   if (G.warn) { G.warn.t += dt; if (G.warn.t >= G.warn.dur) G.warn = null; }
   if (!G.paused && G.state === 'fight' && G.p.hp > 0 && G.p.hp / G.p.maxHp < .3) { G.hbT = (G.hbT || 0) - dt; if (G.hbT <= 0) { G.hbT = .55 + 1.1 * (G.p.hp / G.p.maxHp / .3); try { BM.sting('beat'); } catch (e) {} } }
@@ -6266,6 +6269,7 @@ function update(dt) {
   if (G.flash > 0) G.flash -= dt;
   if (G.hurtV > 0) G.hurtV = Math.max(0, G.hurtV - dt * 1.7); if (G.edgeW && G.edgeW.length) G.edgeW = G.edgeW.filter(w => (w.t += dt) < w.dur);
   if (G.state === 'pick' || G.state === 'end') return;
+  try { cpTick(dt); } catch (e) { console.warn(e); }
   G.dt = dt;
   if (G.hitstop > 0) { G.hitstop -= dt; return; }
   if (G.slowT > 0) { G.slowT -= dt; dt *= .38; G.dt = dt; }
@@ -8865,7 +8869,10 @@ function draw() {
     if (e.air > 0) { const k = 1 - e.air / e.airT, lf = e.airH * Math.sin(k * Math.PI); ctx.save(); ctx.translate(e.x, GY - 30 - lf); ctx.rotate(e.airR * Math.sin(k * Math.PI * .5)); ctx.translate(-e.x, -GY + 30); drawEnemy(e); ctx.restore(); } else drawEnemy(e); });
   drawSquad();
   if (G.ghosts && G.ghosts.length) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; G.ghosts.forEach(g => { const k = (performance.now() - g.t0) / 230; ctx.globalAlpha = .38 * (1 - k); ctx.strokeStyle = g.c; ctx.lineWidth = 5; ctx.lineCap = 'round'; const gx = g.x - g.fc * 6, hy = GY - 84 * FIG; ci(gx + g.fc * 6, hy, 9 * FIG * 1.6); ctx.stroke(); ln(gx + g.fc * 6, hy + 10, gx, GY - 40 * FIG); ln(gx, GY - 40 * FIG, gx - g.fc * 12, GY - 2); ln(gx, GY - 40 * FIG, gx + g.fc * 12, GY - 4); }); ctx.restore(); }
+  if (G.kof) { try { kofBack(); } catch (e) {} }
+  try { cpDraw(); } catch (e) { G.cp = null; }
   drawZedUlt();
+  if (G.kof) { try { kofFront(); } catch (e) {} }
   drawOri();
   try { drawSkAuras(); } catch (e) {}
   if (G.buff.aura > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const an = G.time * 7 + i * 1.5708, bx = PX + Math.cos(an) * 82, by = GY - 58 + Math.sin(an) * 34; ctx.save(); ctx.translate(bx, by); ctx.rotate(an + 1.57); ctx.shadowColor = '#c8a0ff'; ctx.shadowBlur = 14; ctx.fillStyle = '#e0c8ff'; poly([[0, -18], [6, 0], [0, 18], [-6, 0]]); ctx.restore(); } ctx.restore(); }
@@ -8874,7 +8881,7 @@ function draw() {
   G.enemies.forEach(e => { if (!e.dead && e.stun > 0) { const sy = GY - 22 * escale(e) * 2.2 - 14; ctx.save(); ctx.fillStyle = '#ffe27a'; ctx.shadowColor = '#ffe27a'; ctx.shadowBlur = 8; ctx.font = '900 16px sans-serif'; ctx.textAlign = 'center'; for (let i = 0; i < 3; i++) { const an = G.time * 6 + i * 2.094; ctx.fillText('★', e.x + Math.cos(an) * 20, sy + Math.sin(an) * 6); } ctx.restore(); } });
   ctx.fillStyle = '#ff9a8a';
   G.proj.forEach(pr => { if (pr.arrow) { const d = Math.sign(pr.vx); ctx.strokeStyle = '#e8e0c0'; ctx.lineWidth = 3; ln(pr.x - d * 22, pr.y, pr.x, pr.y); ctx.fillStyle = '#ffd24a'; poly([[pr.x, pr.y], [pr.x - d * 8, pr.y - 4], [pr.x - d * 8, pr.y + 4]]); } else { ctx.fillStyle = pr.c || '#ff9a8a'; ci(pr.x, pr.y, pr.big ? 12 : 7); ctx.fill(); if (pr.big) { ctx.fillStyle = '#fff'; ci(pr.x, pr.y, 5); ctx.fill(); } } });
-  drawFx();
+  if (!G.kof) drawFx();
   try { drawAmbFront(G.si); } catch (e) {}
   wxDraw(true);
   drawBubbles();
@@ -10333,6 +10340,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a14', d: '2026-12-11', tag: '更新', t: '奧義定格演出・英靈新技能', ls: ['英靈施放大招時，畫面會定格變暗約 1 秒，只有英靈本身發亮，之後才釋放大招。', '乞丐大劍、快樂風男、太陽盾后、星空聖女、機械球女、忍風護衛、幽冥鎖鏈、殺手之刃、沙漠鱷魚，各自新增戰鬥中機率觸發的專屬技能（跳斬、風牆、魔法陣、鎖鏈、刀扇、突襲等）。'] },
   { id: 'a13', d: '2026-12-11', tag: '修正', t: '修正擊殺殘影', ls: ['修正擊倒敵人後，原地留下一個大尺寸半透明人形的問題；現在敵人會被打飛出去，並且同時飛行的數量有上限，畫面更乾淨。'] },
   { id: 'a12', d: '2026-12-10', tag: '更新', t: '可用帳號名稱註冊', ls: ['註冊時可選擇「用帳號名稱」（英數字或底線，3–20 字）加密碼，不必填電子郵件。', '用帳號名稱註冊的帳號無法使用「忘記密碼」，請記好密碼；想保有找回功能請改用電子郵件註冊。', '登入畫面改以「帳號登入／註冊」為主；「紀錄碼」備份仍可在「設定」使用。'] },
   { id: 'a11', d: '2026-12-10', tag: '更新', t: '帳號登入與雲端存檔', ls: ['新增帳號登入／註冊：進度自動同步到雲端，換手機、換電腦都能接著玩。', '每個帳號最多綁定 2 台裝置，可在「設定 → 帳號與雲端存檔」管理。', '遊客模式仍可使用；之後想換成帳號，登入時會保留你的進度。'] },
@@ -10378,7 +10386,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v271', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v272', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -10576,6 +10584,106 @@ async function auHash() {
 auRender(); auHash();
 if (AU.s) { if (auGet('enter')) { auSet('enter', null); setTimeout(() => { try { if (!$('scr-login').hidden) $('btnLogin').click(); } catch (e) {} }, 500); } setTimeout(() => auCheck(true), 3000); }
 
+/* ---------- 英靈戰鬥被動（機率觸發）＋ 奧義定格演出 v272 ---------- */
+function cpS() { return G.cp || (G.cp = { z: [], f: [] }); }
+function cpRoll(k, pr, cd) { const C = cpS(); if (G.cpForce) return true; if (G.time < (C['c_' + k] || 0) || Math.random() >= pr) return false; C['c_' + k] = G.time + cd; return true; }
+function cpFront(side, lo, hi) { return G.enemies.filter(q => !q.dead && (q.x - PX) * side > lo && Math.abs(q.x - PX) < hi).sort((u, v) => Math.abs(u.x - PX) - Math.abs(v.x - PX))[0]; }
+function cpSwing(cid, side) {
+  const C = cpS(), p = G.p, atk = p.atk; p.cpMul = 0;
+  if (cid === 'garen') {
+    if (!G.leap && cpRoll('gj', .16, 3.5)) { p.style = 12; p.fx1 = 'cpjump'; p.cpMul = 2; fxText(PX, GY - 150, '跳斬！傷害加倍', '#ffd24a', 24); G.fx.push({ k: 'ring', x: PX, y: GY - 6, r0: 10, r1: 90, t: 0, life: .3, c: '#ffd24a' }); }
+    if (cpRoll('gd', .12, 9)) { C.def = 4.5; fxText(PX, GY - 210, '鋼鐵意志！防禦提升', '#9fd0ff', 24); shockAt(PX, GY + 2, 150, '#6aa0e0', .4); try { SFX.block(); } catch (e) {} }
+  } else if (cid === 'yasuo') {
+    if (cpRoll('yw', .10, 8)) { C.wall = C.wallD = 2.2; C.wallSide = side; fxText(PX, GY - 178, '風牆！抵銷攻擊', '#cfefff', 26); shockAt(PX + side * 80, GY + 2, 150, '#9fe8ff', .4); try { SFX.block(); } catch (e) {} }
+  } else if (cid === 'leona') {
+    if (cpRoll('ls', .12, 9)) { C.sun = C.sunD = 4.5; fxText(PX, GY - 178, '日冕護盾！防禦提升・普攻暈眩', '#ffd060', 22); shockAt(PX, GY + 2, 170, '#ffc040', .45); try { SFX.block(); } catch (e) {} }
+  } else if (cid === 'soraka') {
+    if (cpRoll('sm', .13, 7)) { const e = cpFront(side, -460, 460) || { x: PX + side * 150 }; C.z.push({ k: 'star', x: clamp(e.x, 90, W - 90), r: 195, dur: 3.4, t: 0, tk: 0, c: '#9fe8b8' }); fxText(PX, GY - 178, '星辰法陣！', '#bff5d0', 24); }
+  } else if (cid === 'orianna') {
+    if (cpRoll('ob', .14, 4.5)) { const e = cpFront(side, -460, 460) || { x: PX + side * 200 }; C.z.push({ k: 'ball', x: clamp(e.x, 90, W - 90), r: 130, dur: 2.6, t: 0, tk: 0, c: '#e8c060' }); fxText(PX, GY - 178, '發條球・啟動！', '#ffe08a', 24); }
+  } else if (cid === 'shen') {
+    if (cpRoll('sh', .10, 9)) { C.shen = C.shenD = 2.4; fxText(PX, GY - 178, '劍意護陣！抵擋普攻', '#9fb8ff', 24); shockAt(PX, GY + 2, 190, '#5a7ad0', .45); try { SFX.block(); } catch (e) {} }
+  } else if (cid === 'thresh') {
+    if (cpRoll('th', .11, 6)) { const L = G.enemies.filter(e => !e.dead && Math.abs(e.x - PX) < 360).slice(0, 10); if (L.length) { C.f.push({ k: 'hook', t: 0, dur: .6, es: L.map((e, i) => ({ e, x0: e.x, i })) }); fxText(PX, GY - 178, '鎖鏈勾取！', '#7affd0', 26); try { SFX.dash(); } catch (e) {} L.forEach(e => { e.stun = Math.max(e.stun || 0, e.boss ? .5 : 1.3); }); } }
+    if (cpRoll('ts', .11, 5.5)) { C.f.push({ k: 'sweep', t: 0, dur: .7, dir: side, hit: false }); fxText(PX, GY - 178, '鎖鏈掃蕩！', '#4ad0a0', 26); try { SFX.whoosh(1); } catch (e) {} }
+  } else if (cid === 'talon') {
+    if (cpRoll('tk', .14, 4)) { C.f.push({ k: 'fan', t: 0, dur: .6, side }); fxText(PX, GY - 178, '刀扇！', '#ff6a7a', 26); try { SFX.whoosh(1); } catch (e) {}
+      later(.14, () => { if (!G || G.state !== 'fight') return; let n = 0; G.enemies.forEach(e => { if (e.dead || (e.x - PX) * side < -30 || Math.abs(e.x - PX) - e.r > 360) return; n++; dealDamage(e, atk * 1.6, { canCrit: true, melee: true }); e.burnT = Math.max(e.burnT || 0, 3); e.burnDps = Math.max(e.burnDps || 0, atk * .12); sparkAt(e.x, GY - e.r * 1.3, side, '#ff4a5a', 7, 50); }); if (n) { G.shake = Math.max(G.shake, .12); } }); }
+  } else if (cid === 'renekton') {
+    if (Math.abs(p.bo || 0) < 4 && !G.leap && cpRoll('rd', .16, 4)) { const e = cpFront(side, 60, 460); if (e) { const d = clamp((e.x - PX) * side - e.r - 44, 50, 250) * side;
+      for (let i = 0; i < 5; i++) G.fx.push({ k: 'ghost', x: PX + d * i / 5, y: GY, fc: side, c: '#ff8a2a', al: .5, t: -i * .02, life: .3, a0: -.9, a1: .2 });
+      G.fx.push({ k: 'line', x1: PX, y1: GY - 60, x2: PX + d, y2: GY - 60, t: 0, life: .2, c: '#ffb04a', w: 9 }); p.boK = 'ahri'; p.boT = d; try { SFX.dash(); } catch (er) {} fxText(PX, GY - 178, '鱷魚突襲！暈眩', '#ffb04a', 26);
+      later(.1, () => { if (!G || G.state !== 'fight') return; const cx = PX + (p.bo || 0); G.enemies.forEach(q => { if (!q.dead && Math.abs(q.x - cx) < 125) { dealDamage(q, atk * 1.8, { canCrit: true, melee: true }); q.stun = Math.max(q.stun || 0, q.boss ? .5 : 1.2); sparkAt(q.x - side * q.r * .4, GY - q.r * 1.3, -side, '#ffb04a', 7, 50); } }); shockAt(cx + side * 30, GY + 2, 170, '#e8862a', .4); G.shake = Math.max(G.shake, .18); });
+      later(.5, () => { if (!G) return; p.boK = 'ahri'; p.boT = 0; }); } }
+  }
+}
+function cpGuard(raw, melee, src) {
+  const C = G.cp; if (!C) return false;
+  const say1 = (t, c) => { if (!C.gT || G.time - C.gT > .3) { C.gT = G.time; fxText(PX, GY - 150, t, c, 26); G.fx.push({ k: 'ring', x: PX, y: GY - 60, r0: 20, r1: 90, t: 0, life: .25, c }); try { SFX.block(); } catch (e) {} } };
+  if (C.wall > 0) { say1('風牆抵銷', '#cfefff'); return true; }
+  if (C.shen > 0 && src && !src.boss && !src.raid) { say1('劍意抵擋', '#9fb8ff'); return true; }
+  return false;
+}
+function cpRed() { const C = G.cp; return C ? (C.def > 0 ? .6 : 1) * (C.sun > 0 ? .65 : 1) : 1; }
+function cpTick(dt) {
+  const C = G.cp; if (!C) return;
+  ['def', 'wall', 'shen', 'sun'].forEach(k => { if (C[k] > 0) C[k] -= dt; });
+  C.z = C.z.filter(z => (z.t += dt) < z.dur);
+  C.z.forEach(z => { z.tk -= dt; const open = z.k === 'ball' ? z.t >= .25 : z.t >= .2; if (!open) return;
+    if (z.k === 'ball' && !z.o) { z.o = 1; G.shake = Math.max(G.shake, .12); try { SFX.block(); } catch (e) {} shockAt(z.x, GY + 2, z.r * 1.5, z.c, .4);
+      G.enemies.forEach(e => { if (!e.dead && Math.abs(e.x - z.x) < z.r + e.r) { dealDamage(e, G.p.atk * 1.7, { canCrit: true }); sparkAt(e.x, GY - e.r * 1.3, 1, '#ffe08a', 7, 50); } }); }
+    if (z.tk > 0) return; z.tk = .3;
+    G.enemies.forEach(e => { if (e.dead || Math.abs(e.x - z.x) > z.r + e.r) return; e.slow = Math.max(e.slow || 0, .5); e.slowAmt = Math.max(e.slowAmt || 0, z.k === 'star' ? .7 : .55); dealDamage(e, G.p.atk * (z.k === 'star' ? .14 : .22));
+      if (z.k === 'star' && !e.boss && G.time > (e.zsT || 0)) { e.zsT = G.time + 1.2; e.stun = Math.max(e.stun || 0, .55); sparkAt(e.x, GY - e.r * 1.4, 1, '#bff5d0', 5, 36); } });
+  });
+  C.f = C.f.filter(f => (f.t += dt) < f.dur);
+  C.f.forEach(f => {
+    if (f.k === 'hook') f.es.forEach(o => { const e = o.e; if (e.dead || e.boss || e.raid) return; const dest = PX + (o.x0 < PX ? -1 : 1) * (e.r + 40 + o.i * 12), k = clamp(f.t / .35, 0, 1), ez = 1 - Math.pow(1 - k, 3); e.x = o.x0 + (dest - o.x0) * ez; e.stun = Math.max(e.stun || 0, .3); });
+    if (f.k === 'sweep' && !f.hit && f.t >= .2) { f.hit = true; G.shake = Math.max(G.shake, .16); G.enemies.forEach(e => { if (e.dead || Math.abs(e.x - PX) > 250 + e.r) return; dealDamage(e, G.p.atk * 1.7, { canCrit: true, melee: true }); if (!e.boss) e.kv += (e.x < PX ? -1 : 1) * 480; e.slow = Math.max(e.slow || 0, 1.5); e.slowAmt = Math.max(e.slowAmt || 0, .3); sparkAt(e.x, GY - e.r * 1.3, e.x < PX ? -1 : 1, '#7affd0', 7, 50); }); shockAt(PX, GY + 2, 260, '#4ad0a0', .4); }
+  });
+}
+function cpDraw() {
+  const C = G.cp; if (!C) return; const T = G.time;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  C.z.forEach(z => { const k = z.t / z.dur, a = Math.min(1, z.t / .2) * (k > .82 ? (1 - k) / .18 : 1), rx = z.r * (z.t < .25 ? .35 + 2.6 * z.t : 1), ry = rx * .28, cy = GY + 6, n = z.k === 'star' ? 5 : 6, rot = z.t * (z.k === 'star' ? 1.2 : -1.5);
+    ctx.globalAlpha = a; ctx.strokeStyle = z.c; ctx.shadowColor = z.c; ctx.shadowBlur = 14; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(z.x, cy, rx, ry, 0, 0, 6.2832); ctx.stroke();
+    ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(z.x, cy, rx * .72, ry * .72, 0, 0, 6.2832); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.fillStyle = z.c; ctx.globalAlpha = a * .14; ctx.beginPath(); ctx.ellipse(z.x, cy, rx, ry, 0, 0, 6.2832); ctx.fill(); ctx.globalAlpha = a; ctx.lineWidth = 2; ctx.beginPath();
+    for (let i = 0; i <= n; i++) { const j = z.k === 'star' ? (i * 2) % n : i, an = rot + j * 6.2832 / n; const px = z.x + Math.cos(an) * rx * .9, py = cy + Math.sin(an) * ry * .9; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+    if (z.k === 'ball') for (let i = 0; i < 12; i++) { const an = -rot * .7 + i * .5236; ctx.beginPath(); ctx.moveTo(z.x + Math.cos(an) * rx * .98, cy + Math.sin(an) * ry * .98); ctx.lineTo(z.x + Math.cos(an) * rx * 1.08, cy + Math.sin(an) * ry * 1.08); ctx.stroke(); }
+    const op = z.k === 'ball' ? clamp((z.t - .25) / .25, 0, 1) : 1; ctx.globalCompositeOperation = 'lighter';
+    const gr = ctx.createLinearGradient(0, cy - 150, 0, cy); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, z.c); ctx.globalAlpha = a * .32 * op; ctx.fillStyle = gr; ctx.fillRect(z.x - rx * .55, cy - 150, rx * 1.1, 150);
+    if (z.k === 'star') { ctx.globalAlpha = a * .9; ctx.fillStyle = '#fff'; for (let i = 0; i < 7; i++) { const sx = z.x + Math.sin(i * 2.3 + T * 1.3) * rx * .8, sy = cy - ((T * 40 + i * 31) % 120); ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3); } }
+    ctx.globalCompositeOperation = 'source-over'; });
+  const hx = PX, hy = GY - 56;
+  if (C.def > 0) { const a = Math.min(1, C.def / .4) * (.55 + .15 * Math.sin(T * 8)); ctx.globalAlpha = a; ctx.strokeStyle = '#9fd0ff'; ctx.shadowColor = '#6aa0e0'; ctx.shadowBlur = 16; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(hx, hy, 52, 86, 0, 0, 6.2832); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = a * .22; ctx.fillStyle = '#6aa0e0'; ctx.fill(); }
+  if (C.sun > 0) { const a = Math.min(1, C.sun / .4); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(hx, hy, 10, hx, hy, 120); g.addColorStop(0, 'rgba(255,210,96,.55)'); g.addColorStop(1, 'rgba(255,190,60,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 120, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,224,140,.7)'; ctx.lineWidth = 3; for (let i = 0; i < 8; i++) { const an = T * 1.5 + i * .7854; ctx.beginPath(); ctx.moveTo(hx + Math.cos(an) * 70, hy + Math.sin(an) * 70); ctx.lineTo(hx + Math.cos(an) * 104, hy + Math.sin(an) * 104); ctx.stroke(); } ctx.globalCompositeOperation = 'source-over'; }
+  if (C.shen > 0) { const a = Math.min(1, C.shen / .3) * Math.min(1, (C.shenD - C.shen) / .15 + .2); ctx.globalAlpha = a * .9; ctx.strokeStyle = '#9fb8ff'; ctx.shadowColor = '#5a7ad0'; ctx.shadowBlur = 14; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(hx, GY + 6, 150, 42, 0, 0, 6.2832); ctx.stroke(); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(hx, GY + 6, 105, 29, 0, 0, 6.2832); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.globalAlpha = a * .12; ctx.fillStyle = '#7a98ff'; ctx.beginPath(); ctx.ellipse(hx, GY - 20, 150, 120, 0, Math.PI, 0); ctx.fill(); ctx.globalAlpha = a;
+    for (let i = 0; i < 8; i++) { const an = T * 2.2 + i * .7854, sx = hx + Math.cos(an) * 138, sy = GY + 2 + Math.sin(an) * 38, up = Math.sin(an) > 0 ? 1 : .6; ctx.fillStyle = '#e8f2ff'; ctx.beginPath(); ctx.moveTo(sx, sy - 52 * up); ctx.lineTo(sx - 5, sy - 6); ctx.lineTo(sx + 5, sy - 6); ctx.closePath(); ctx.fill(); } }
+  if (C.wall > 0) { const a = Math.min(1, C.wall / .3) * Math.min(1, (C.wallD - C.wall) / .12 + .15), wx = PX + C.wallSide * 96; ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(wx - 30, 0, wx + 30, 0); g.addColorStop(0, 'rgba(160,235,255,0)'); g.addColorStop(.5, 'rgba(200,248,255,.85)'); g.addColorStop(1, 'rgba(160,235,255,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(wx - 40, GY - 200, 80, 206); ctx.fillRect(wx - 40, GY - 200, 80, 206);
+    ctx.strokeStyle = 'rgba(235,252,255,.85)'; ctx.lineWidth = 2.5; for (let i = 0; i < 7; i++) { const y0 = GY - 8 - i * 27; ctx.beginPath(); for (let s = 0; s <= 8; s++) { const yy = y0 - s * 3.4, xx = wx + Math.sin(T * 9 + i * 1.1 + s * .7) * 14; s ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } ctx.globalCompositeOperation = 'source-over'; }
+  C.f.forEach(f => { const k = f.t / f.dur, a = k > .7 ? (1 - k) / .3 : 1; ctx.globalAlpha = a;
+    if (f.k === 'hook') { ctx.strokeStyle = '#7affd0'; ctx.shadowColor = '#4ad0a0'; ctx.shadowBlur = 10; ctx.lineWidth = 3; ctx.setLineDash([9, 5]); f.es.forEach(o => { const e = o.e; if (e.dead) return; ctx.beginPath(); ctx.moveTo(PX + (e.x < PX ? -14 : 14), GY - 58); ctx.lineTo(e.x, GY - e.r * 1.2); ctx.stroke(); ctx.fillStyle = '#c9fff0'; ctx.beginPath(); ctx.arc(e.x, GY - e.r * 1.2, 5, 0, 6.2832); ctx.fill(); }); ctx.setLineDash([]); ctx.shadowBlur = 0; }
+    if (f.k === 'sweep') { const an0 = f.dir * k * 6.2832 * 1.3, R = 90 + 160 * Math.min(1, k * 4); ctx.strokeStyle = '#7affd0'; ctx.shadowColor = '#4ad0a0'; ctx.shadowBlur = 12; ctx.lineWidth = 4; ctx.beginPath(); for (let s = 0; s <= 14; s++) { const an = an0 - f.dir * s * .1, rr = R * (1 - s * .012); const px = PX + Math.cos(an) * rr, py = GY - 34 + Math.sin(an) * rr * .34; s ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); ctx.shadowBlur = 0;
+      const tx = PX + Math.cos(an0) * R, ty = GY - 34 + Math.sin(an0) * R * .34; ctx.fillStyle = '#d8fff0'; ctx.beginPath(); ctx.arc(tx, ty, 8, 0, 6.2832); ctx.fill(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(120,255,200,.4)'; ctx.beginPath(); ctx.arc(tx, ty, 20, 0, 6.2832); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; }
+    if (f.k === 'fan') { const pr = Math.min(1, k / .45), ez = 1 - Math.pow(1 - pr, 3); ctx.strokeStyle = '#ff6a7a'; ctx.fillStyle = '#e8ecf4'; for (let i = 0; i < 7; i++) { const an = (i - 3) * .17, d = 360 * ez, bx = PX + f.side * (40 + Math.cos(an) * d), by = GY - 62 + Math.sin(an) * d * .55, r0 = T * 22 + i; ctx.save(); ctx.translate(bx, by); ctx.rotate(r0); ctx.beginPath(); for (let s = 0; s < 4; s++) { const aa = s * 1.5708; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(aa) * 15, Math.sin(aa) * 15); ctx.lineTo(Math.cos(aa + .5) * 6, Math.sin(aa + .5) * 6); } ctx.closePath(); ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); } }
+  });
+  ctx.restore();
+}
+function kofBack() {
+  const u = G.kof, a = clamp(u.t / .1, 0, 1) * (u.t > u.dur - .14 ? clamp((u.dur - u.t) / .14, 0, 1) : 1), col = u.c.color;
+  ctx.save(); ctx.globalAlpha = .92 * a; ctx.fillStyle = '#02030e'; ctx.fillRect(-W, -H, W * 3, H * 3);
+  ctx.globalCompositeOperation = 'lighter'; const hx = PX, hy = GY - 60, g = ctx.createRadialGradient(hx, hy, 10, hx, hy, 280); g.addColorStop(0, col + 'cc'); g.addColorStop(.45, col + '44'); g.addColorStop(1, col + '00'); ctx.globalAlpha = .85 * a; ctx.fillStyle = g; ctx.fillRect(hx - 300, hy - 300, 600, 600);
+  ctx.strokeStyle = '#fff'; ctx.lineCap = 'round'; for (let i = 0; i < 22; i++) { const an = i * .2856 + (i % 2 ? .05 : 0), r1 = 60 + (i * 37 % 40), r2 = r1 + 120 + (i * 53 % 170) * (.5 + .5 * Math.min(1, u.t / .25)); ctx.globalAlpha = .35 * a * (i % 3 ? .6 : 1); ctx.lineWidth = i % 3 ? 1.5 : 3; ctx.strokeStyle = i % 2 ? '#fff' : col; ctx.beginPath(); ctx.moveTo(hx + Math.cos(an) * r1, hy + Math.sin(an) * r1 * .8); ctx.lineTo(hx + Math.cos(an) * r2, hy + Math.sin(an) * r2 * .8); ctx.stroke(); }
+  ctx.restore();
+}
+function kofFront() {
+  const u = G.kof, a = clamp(u.t / .1, 0, 1) * (u.t > u.dur - .14 ? clamp((u.dur - u.t) / .14, 0, 1) : 1);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .5 * a; try { drawPlayer(); } catch (e) {} ctx.restore();
+  ctx.save(); ctx.globalAlpha = .7 * a * (u.t < .12 ? 1 - u.t / .12 : 0); ctx.fillStyle = '#fff'; ctx.fillRect(-W, -H, W * 3, H * 3); ctx.restore();
+}
 
 })();
 </script>
