@@ -5091,7 +5091,7 @@ function killEnemy(e) {
   { const dir = Math.sign(e.x - PX) || 1;
     const sc = escale(e), hv = !e.boss && (e.type === 'golem' || e.type === 'cannon' || e.type === 'berserk' || e.type === 'shield'), cb = Math.min(1.6, 1 + (G.kc || 0) / 80), lc = e.lc ? 1.5 : 1;
     G.fx.push({ k: 'pow', x: e.x, y: GY - e.r * 1.4, t: 0, life: .42, c: G.champ.color, s: sc * .8 * (e.elite ? 1.5 : 1) * (e.boss ? 2 : 1) * cb });
-    const mkG = (vx, vy, vr, g, life, sm) => G.fx.push({ k: 'ghost', x: e.x, y: GY - 22 * sc, t: 0, life, c: e.color, s: sc * 1.15 * sm, g, vx, vy, vr, ko: Math.random() < .5 });
+    const mkG = (vx, vy, vr, g, life, sm) => { if (!e.boss && G.fx.reduce((n, q) => n + (q.k === 'ghost' && q.vx != null ? 1 : 0), 0) >= fxCap(10)) return; G.fx.push({ k: 'ghost', x: e.x, y: GY - 22 * sc, t: 0, life, c: e.color, s: sc * 1.15 * sm, g, vx, vy, vr, ko: Math.random() < .5 }); };
     if (e.boss) { for (let i = 0; i < 5; i++) mkG(dir * rand(-300, 700), -rand(500, 900), rand(-16, 16), 300, 1.3, .8); }
     else if (hv) { const vx = dir * rand(90, 190), lw = 1.05; mkG(vx, -rand(520, 640), dir * rand(3, 6), 520, lw, 1); const lx = e.x + vx * lw * .98; later(lw * .97, () => { if (!G) return; shockAt(lx, GY + 2, 170 * sc, e.color, .45); crackAt(lx, e.color); debrisAt(lx, GY, 7, e.color); G.shake = Math.max(G.shake, .16); }); }
     else { const sw = G.kcN >= 3 ? Math.min(1.5, 1 + (G.kcN - 2) * .08) : 1; mkG(dir * rand(380, 700) * lc * sw, -rand(620, 900) * (e.lc ? 1.2 : 1) * sw, dir * rand(11, 20) * sw, 260, 1.1 + (sw - 1) * .5, 1); }
@@ -8743,7 +8743,7 @@ function drawFx() {
     } else if (f.k === 'shell') {
       const t = f.t; let sy = f.y + f.vy * t + 350 * t * t; const sx = f.x + f.vx * t; if (sy > GY) sy = GY - 1;
       ctx.save(); ctx.globalAlpha = clamp((f.life - t) / .25, 0, 1); ctx.translate(sx, sy); ctx.rotate(f.rot + (sy < GY - 1 ? t * 14 : 0)); ctx.fillStyle = '#d9a83a'; ctx.fillRect(-3, -1.6, 6, 3.2); ctx.restore();
-    } else if (f.k === 'ghost') {
+    } else if (f.k === 'ghost' && f.vx == null) {
       if (f.t < 0) continue; const k = clamp(f.t / f.life, 0, 1), x = f.x, y = f.y, fc = f.fc || 1, lean = fc * (f.lean || 9);
       ctx.save(); ctx.globalAlpha = (1 - k) * (f.al || .7); ctx.strokeStyle = f.c; ctx.fillStyle = f.c; ctx.shadowColor = f.c; ctx.shadowBlur = 14; ctx.lineWidth = 5; ctx.lineCap = 'round';
       ln(x, y - 44, x + fc * 15, y - 2); ln(x, y - 44, x - fc * 12, y); ln(x, y - 44, x + lean, y - 80); ci(x + lean, y - 93, 12); ctx.fill();
@@ -10333,6 +10333,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a13', d: '2026-12-11', tag: '修正', t: '修正擊殺殘影', ls: ['修正擊倒敵人後，原地留下一個大尺寸半透明人形的問題；現在敵人會被打飛出去，並且同時飛行的數量有上限，畫面更乾淨。'] },
   { id: 'a12', d: '2026-12-10', tag: '更新', t: '可用帳號名稱註冊', ls: ['註冊時可選擇「用帳號名稱」（英數字或底線，3–20 字）加密碼，不必填電子郵件。', '用帳號名稱註冊的帳號無法使用「忘記密碼」，請記好密碼；想保有找回功能請改用電子郵件註冊。', '登入畫面改以「帳號登入／註冊」為主；「紀錄碼」備份仍可在「設定」使用。'] },
   { id: 'a11', d: '2026-12-10', tag: '更新', t: '帳號登入與雲端存檔', ls: ['新增帳號登入／註冊：進度自動同步到雲端，換手機、換電腦都能接著玩。', '每個帳號最多綁定 2 台裝置，可在「設定 → 帳號與雲端存檔」管理。', '遊客模式仍可使用；之後想換成帳號，登入時會保留你的進度。'] },
   { id: 'a10', d: '2026-12-10', tag: '須知', t: '機率公告與條款上線', ls: ['新增「機率公告」：神人、英靈、神技招募與裝備掉落的機率、保底規則一次看。', '新增隱私權政策、服務條款與問題回報（可一鍵複製診斷資訊）。登入畫面左上角與設定裡都能進入。'] },
@@ -10377,7 +10378,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v270', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v271', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
