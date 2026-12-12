@@ -4642,6 +4642,7 @@ function drawDuelLabel(e) {
 }
 
 function startBattle(si, endless, ck, raid, cm, elite) {
+  try { if (chapterIntroGate(si, endless, ck, raid, cm, elite)) return; } catch (e) {}
   CMLOAN = cm ? { hero: cm.c.hero, pl: cm.t.st * 3 + 1, st: cm.t.st } : null;
   if (endless) si = endTheme(1); else if (!raid && !cm && !elite && !isUnlocked(si)) return;
   if (!endless && !raid && !cm && !elite) curStage = si;
@@ -4802,6 +4803,56 @@ const STORY_LN = [{"a": "旁白", "p": "河道上浮著無數蟹殼，像一條�
 const BOSS_TT = ["河道霸主", "深林先鋒", "孤塔守衛", "迷霧刺客", "巢穴之主", "潮汐魔將", "雲霄審判者", "虛空吞噬者", "暗影君主", "水晶女王", "曙光騎士長", "赤鐵將軍", "櫻靈劍姬", "港口機械王", "毒霧煉金師", "霜原巨人", "沙陵法老", "天穹守望者", "暗潮海盜王", "符印守護者", "絨球大王", "以絮塔爾之主", "海淵歌者", "枯骨王", "黑薔薇女爵", "奧術院長", "煉獄領主", "星界迷宮主", "時間裂縫守門人", "終焉裂隙之主", "星穹祭司", "深淵鑄魂者", "冰窟古龍", "機械大師", "蒼穹龍王", "血月伯爵", "晶石統領", "雷原之王", "時光畫師", "神座守護者", "前庭石像王", "星橋守夜者", "命運織女", "世界樹之靈", "深淵之王", "鍛神爐主", "符印大祭司", "虛無使者", "終末觀測者", "永恆君王", "墜星之王", "逆流河神", "鏡像君王", "白骨長廊守衛", "殘響導演", "熔星鑄王", "靜默館長", "潮門之主", "黎明前的巨影", "起源守護者", "深淵回音王", "星砂領主", "熔核主宰", "時砂守護者", "終焉前鋒", "水晶王", "裂隙之主", "核心守衛者", "符印王", "裂隙本身"];
 const STW = { '殘影': '#c9a0ff', '你': '#7affb0', '旁白': '#b9bfd6' };
 let stBubT = 0;
+const STORY_CR = [["河水不深，擋得住我的只有螃蟹。", "霧很濃，但我看得見。", "這點小角色，三發解決。", "我先繞過去，你們跟上。", "小心腳下，河灘很滑。"], ["海風帶鹽味，讓人想起故鄉。", "神殿的光，比預想中刺眼。", "這片海，連風都在說話。", "島上的影子動了，注意。", "別怕，我在你身後。"], ["這座城的城牆，比我的盾更硬。", "王城的鐘聲，像是在送別。", "我要讓整座港口都聽見。", "城裡有埋伏，我去探探。", "大家先喝口水，再繼續。"], ["雪再大，也凍不住我的劍。", "荒原好安靜，像是在等什麼。", "風太冷了，弓弦都結霜了。", "沙陵裡有東西在呼吸。", "手給我，我來溫一溫。"], ["這小鎮好可愛，我捨不得砍。", "別被表面騙了，這裡有殺氣。", "絨球？先射一發再說。", "黑色玫瑰的味道，讓我不安。", "大家都小心，花裡有刺。"], ["熔岩的熱浪，我的盾也快化了。", "這座學院的符文，我讀得懂。", "星界的路，不能用眼睛看。", "時間在這裡很亂，別走散。", "我會一直在，不論哪個時間。"], ["祭壇的星光，真亮。", "英靈之間，我們再聚首。", "天空島的風，太舒服了。", "冰窟裡有東西在動。", "機械聲太吵，捂一下耳朵吧。"], ["墓園再陰森，我也不退。", "血月之下，魔法最強。", "雷聲好大，嚇到我的準星了。", "迴廊的畫，在偷看我們。", "別看牆上的畫，會迷路。"], ["諸神的前庭，比想像中安靜。", "命運如線，我來剪一剪。", "星河好美，可惜要打仗。", "世界樹的根，在動。", "深淵王座前，請務必小心。"], ["爐火再旺，我的意志更旺。", "符印在耳邊說話，別聽。", "終末的天幕，好壯觀。", "虛無裡什麼都沒有，所以最危險。", "永恆王座就在前方了。"], ["墜落的星，比想像中燙手。", "逆流的河，是時間的反面。", "鏡子裡的我，今天比我帥。", "白骨長廊，我來開路。", "劇院好安靜，像是在屏息。"], ["鑄場的火，燒得我的盔發燙。", "圖書館好，我想借幾本書。", "潮門要開了，準備好。", "天快亮了，再撐一下。", "起源之地，空氣不一樣。"], ["深淵的回聲，我不怕。", "星砂迷眼，閉上眼我也能打。", "熔核好熱，水呢？", "時砂迴廊，別落單。", "前線沒人了，我們就是前線。"], ["王庭的光，真美。", "裂隙的氣息，和殘影好像。", "核心的聲音，我認得。", "最後一程了，大家一起。", "不論結局如何，我都在這裡。"]];
+const STORY_HR = {"上路": "那影子，我感覺不到敵意。", "中路": "那道殘影，似乎認得我們。", "下路": "他看起來不像敵人。", "打野": "他在看著我們，一直在。", "輔助": "他的聲音……好孤單。"};
+const STORY_PR = {"aria": ["那道影子……他在哭嗎？", "月光看得見他，我也看得見。", "他並不想傷害你，我知道。"], "lena": ["喂，那個影子！不要嚇我們！", "他好像有話想說，我們聽聽吧！", "不管他是誰，我跟你一起。"], "sera": ["……那個影子，我見過。在某本舊書裡。", "他不是敵人。別問我怎麼知道。", "星光說，他欠了某個人一句話。"], "sophie": ["嗚，他看起來好難過喔……", "我們幫幫他好不好？", "太陽也會有暗的時候，他一定可以的。"], "mira": ["哼，鬼鬼祟祟的。不過……不像壞人。", "他有話就直說，我最討厭悶葫蘆。", "要是他敢騙你，我第一個燒了他。"]};
+const STORY_EPI = [["第一章　裂隙初探", "河水依舊流淌，只是不再通向海。", "一切，從第一隻螃蟹開始。"], ["第二章　迷霧深處", "霧不是天氣，是一種記憶。", "有些記憶，需要被打碎。"], ["第三章　列國戰場", "七國的旗，已無一面完整。", "你只有一把鍵盤，卻要替他們收拾這一切。"], ["第四章　符印之地", "雪封了路，沙埋了名。", "但符印，從來不曾忘記任何人。"], ["第五章　異界奇境", "這裡的天空，是倒著的。", "連溫柔，也帶著刺。"], ["第六章　終焉之路", "每一步，都在靠近某個等待已久的結局。", "你知道，卻沒有停下。"], ["第七章　星穹熔爐", "星辰之火，鍛造著英靈的名字。", "這一次，輪到你鍛造自己。"], ["第八章　神之試煉", "神不會回答，只會看著。", "他們想看，你究竟會怎麼選。"], ["第九章　諸神之路", "諸神靜默了三千年。", "不是不想說，是說了，也沒人聽得懂。"], ["第十章　永恆邊境", "邊境的盡頭，不是終點，是起點。", "你站在那條線上，向前看，也向後看。"], ["第十一章　逆流時空", "時間往回流，記憶卻往前走。", "你終於，開始記得更早以前的事。"], ["第十二章　起源追尋", "每一個傳說，都有一個沒人記得的開頭。", "這一章，你要去找那個開頭。"], ["第十三章　終焉前夜", "風停了，連鳥也不叫。", "所有人都在等一個人，按下最後一個鍵。"], ["第十四章　傳說終點", "走到這裡，已經沒有路了。", "只剩下你，和那個你一直想問的問題。"]];
+const HZ_MAP = {"暴風雷原": "bolt", "雲霄神殿": "bolt", "星穹祭壇": "bolt", "蒼穹空島": "bolt", "熔岩煉獄": "lava", "熔鑄深淵": "lava", "熔星鑄場": "lava", "熔核深井": "lava", "鍛神熔爐": "lava", "赤鐵帝都": "lava", "星墜荒原": "meteor", "終末天幕": "meteor", "星界迷宮": "meteor", "星河長橋": "meteor", "虛無盡頭": "meteor", "永凍荒原": "frost", "凍原冰窟": "frost", "上路孤塔": "frost", "毒霧深城": "fog", "黑色玫瑰": "fog", "巢穴王座": "fog"};
+const STROLE = ['上路', '中路', '下路', '打野', '輔助'];
+/* 英靈／神人／公主對劇情的反應：開場對白之後登場；殘影登場的關卡，公主與神人會另外接話 */
+function stReact() {
+  if (!G || G.endless || G.raid || G.cm || G.elite || G.wave !== 1) return; const L = STORY_LN[G.si]; if (!L) return;
+  const ch = Math.floor(G.si / 5), ri = Math.max(0, STROLE.indexOf(G.champ.role)), ln = STORY_CR[ch] && STORY_CR[ch][ri];
+  const ghost = L.a === '殘影';
+  later(2.6, () => { if (!G || G.state === 'end' || G.state === 'pick') return;
+    if (ghost) { const h = G.heroes && G.heroes[0], pid = cmpAct(), P = pid && PRIN_BY[pid];
+      if (P && STORY_PR[pid]) say('c', STORY_PR[pid][G.si % 3], { force: true, tag: P.name, tc: P.c, life: 2.8 });
+      else if (h && STORY_HR[h.role]) say('p', STORY_HR[h.role], { force: true, tag: h.name, tc: h.color, life: 2.6 }); }
+    else if (ln) say('p', ln, { force: true, tag: G.champ.name, tc: G.champ.color, life: 2.6 }); });
+}
+/* ---------- 章節開場過場 ---------- */
+function chapterIntroGate(si, endless, ck, raid, cm, elite) {
+  if (endless || raid || cm || elite || si % 5 !== 0 || !isUnlocked(si)) return false;
+  const ch = si / 5, se = seGet(); if (se['c' + ch] || !STORY_EPI[ch]) return false; se['c' + ch] = 1; persist();
+  const e = STORY_EPI[ch]; Story.play([{ t: e[0], l: [e[1], e[2]] }], () => startBattle(si, endless, ck, raid, cm, elite)); return true;
+}
+/* ---------- 戰場環境事件：依關卡主題，定時出現預警圈，之後落下攻擊（同時波及敵人與英靈） ---------- */
+const HZ = {
+  bolt: { n: '落雷', c: '#9fd4ff', cd: 9, r: 80, w: 1.1, f: 5, p: .05 },
+  lava: { n: '熔岩噴發', c: '#ff7a3a', cd: 10, r: 90, w: 1.3, f: 6, p: .05 },
+  meteor: { n: '隕石墜落', c: '#ffd24a', cd: 11, r: 100, w: 1.5, f: 7, p: .06 },
+  frost: { n: '寒潮', c: '#bfe6ff', cd: 12, r: 120, w: 1.4, f: 2, p: .03 },
+  fog: { n: '毒霧', c: '#8fdc6a', cd: 11, r: 120, w: 1.2, f: 3, p: .04 }
+};
+function hzTick(dt) {
+  if (!G || G.endless || G.raid || G.cm || G.elite || G.state !== 'fight') return; const k = HZ_MAP[G.st && G.st.name], H0 = k && HZ[k]; if (!H0) return;
+  G.hz = G.hz || { t: 4, list: [] };
+  G.hz.t -= dt; if (G.hz.t <= 0) { G.hz.t = H0.cd * (.8 + Math.random() * .4); const x = clamp(PX + rand(-260, 260), 70, W - 70); G.hz.list.push({ x, t: 0, w: H0.w, r: H0.r, k }); try { SFX.click(); } catch (e) {} fxText(x, GY - 150, '⚠ ' + H0.n, H0.c, 20); }
+  G.hz.list.forEach(h => { h.t += dt; if (!h.done && h.t >= h.w) { h.done = 1; const c = HZ[h.k];
+    G.enemies.forEach(e => { if (!e.dead && !e.dummy && Math.abs(e.x - h.x) <= h.r + e.r) { dealDamage(e, G.p.atk * c.f, { canCrit: false }); if (h.k === 'frost' || h.k === 'fog') e.stun = Math.max(e.stun || 0, .6); } });
+    if (Math.abs(PX - h.x) <= h.r + 20 && G.invuln <= 0) { hurt(G.p.maxHp * c.p, false, null); }
+    shockAt(h.x, GY + 2, h.r * 1.4, c.c, .5); G.shake = Math.max(G.shake, .3); sparkAt(h.x, GY - 40, 0, c.c, 18, 140); }
+  });
+  G.hz.list = G.hz.list.filter(h => h.t < h.w + .5);
+}
+function hzDraw() {
+  if (!G || !G.hz) return; G.hz.list.forEach(h => { const c = HZ[h.k], k = Math.min(1, h.t / h.w);
+    ctx.save(); ctx.globalAlpha = h.done ? Math.max(0, 1 - (h.t - h.w) / .5) : .35 + .35 * Math.sin(h.t * 14); ctx.strokeStyle = c.c; ctx.fillStyle = c.c + '33'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(h.x, GY + 4, h.r, h.r * .22, 0, 0, 7); ctx.fill(); ctx.stroke();
+    if (!h.done) { ctx.beginPath(); ctx.ellipse(h.x, GY + 4, h.r * k, h.r * .22 * k, 0, 0, 7); ctx.stroke(); }
+    else { ctx.fillStyle = c.c; ctx.globalAlpha *= .8; ctx.fillRect(h.x - 14, 0, 28, GY + 4); }
+    ctx.restore(); });
+}
 function stBubShow() {
   if (!G || G.endless || G.raid || G.cm || G.elite || G.wave !== 1) return; const L = STORY_LN[G.si]; if (!L) return;
   const el = $('stBub'); el.innerHTML = `<b style="color:${STW[L.a] || '#fff'}">${L.a}</b>${L.p}`; el.hidden = false; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
@@ -4814,7 +4865,7 @@ function startWave() {
   if (G.raid) { raidWave(); return; }
   if (!G.endless && !G.raid && !G.cm && G.wave >= 2) { save.runCk = { kind: G.elite ? 'elite' : 'stage', si: G.si, aff: G.elite ? G.elite.aff : 0, w: G.wave, lv: Object.assign({}, G.lv), evo: Object.assign({}, G.evo), supM: G.supM || 1, supHp: G.supHp || 1, t: Date.now() }; persist(); }
   if (G.endless && G.wave >= 2) { save.endCk = { w: G.wave, lv: Object.assign({}, G.lv), evo: Object.assign({}, G.evo), supM: G.supM || 1, supHp: G.supHp || 1 }; persist(); }
-  G.state = 'intro'; G.introT = G.wave === 1 ? 3.6 : 1.8; SFX.wave(); if (G.wave === 1) { poseSet('land', 2.2, .4); try { stBubShow(); } catch (e) {} }
+  G.state = 'intro'; G.introT = G.wave === 1 ? 3.6 : 1.8; SFX.wave(); if (G.wave === 1) { poseSet('land', 2.2, .4); try { stBubShow(); stReact(); } catch (e) {} }
   if (G.endless) { G.dsi = Math.min(49, Math.floor((G.wave - 1) / 4)); const ts = endTheme(G.wave); if (ts !== G.si) { G.si = ts; G.st = STAGES[ts]; if (!bgCache[ts]) bgCache[ts] = makeBG(G.st, ts); G.bg = bgCache[ts]; $('hudStage').textContent = `無盡・${G.st.name}`; } }
   if (isRush(G.wave)) { setTimeout(() => guide('rush'), 1400); G.warn = { t: 0, dur: 2.2, txt: '怪潮來襲', sub: '大量小怪湧入，用大招清場吧！' }; try { BM.sting('alarm'); } catch (e) {} }
   else if (isBW(G.wave) || (G.wave % 5 === 0 && G.wave >= 5)) { G.warn = { t: 0, dur: 2.3, txt: isBW(G.wave) ? '魔王即將現身' : '強敵來襲', sub: isBW(G.wave) ? (G.endless && PRIN.some(p => !cmpHas(p.id)) ? 'BOSS WAVE・擊敗首領，或許能救出被囚禁的公主' : 'BOSS WAVE') : '精英與砲塔增援' }; try { BM.sting('alarm'); } catch (e) {} }
@@ -6424,6 +6475,7 @@ function update(dt) {
   if (G.hurtV > 0) G.hurtV = Math.max(0, G.hurtV - dt * 1.7); if (G.edgeW && G.edgeW.length) G.edgeW = G.edgeW.filter(w => (w.t += dt) < w.dur);
   if (G.state === 'pick' || G.state === 'end') return;
   try { cpTick(dt); } catch (e) { console.warn(e); }
+  try { hzTick(dt); } catch (e) { console.warn(e); }
   G.dt = dt;
   if (G.hitstop > 0) { G.hitstop -= dt; return; }
   if (G.slowT > 0) { G.slowT -= dt; dt *= .38; G.dt = dt; }
@@ -9028,6 +9080,7 @@ function draw() {
   if (G.ghosts && G.ghosts.length) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; G.ghosts.forEach(g => { const k = (performance.now() - g.t0) / 230; ctx.globalAlpha = .38 * (1 - k); ctx.strokeStyle = g.c; ctx.lineWidth = 5; ctx.lineCap = 'round'; const gx = g.x - g.fc * 6, hy = GY - 84 * FIG; ci(gx + g.fc * 6, hy, 9 * FIG * 1.6); ctx.stroke(); ln(gx + g.fc * 6, hy + 10, gx, GY - 40 * FIG); ln(gx, GY - 40 * FIG, gx - g.fc * 12, GY - 2); ln(gx, GY - 40 * FIG, gx + g.fc * 12, GY - 4); }); ctx.restore(); }
   if (G.kof) { try { kofBack(); } catch (e) {} }
   try { cpDraw(); } catch (e) { G.cp = null; }
+  try { hzDraw(); } catch (e) { G.hz = null; }
   drawZedUlt();
   if (G.kof) { try { kofFront(); } catch (e) {} }
   drawOri();
@@ -10500,6 +10553,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a22', d: '2026-12-12', tag: '新增', t: '劇情反應・章節開場・戰場環境事件', ls: ['每關開場後，出戰英靈會依章節與定位說出一句反應台詞；殘影登場的關卡，出戰的公主或神人會接話。', '每章第一次進入第 1 關時，播放章節開場過場畫面。', '約 20 個關卡新增環境事件（落雷、熔岩噴發、隕石、寒潮、毒霧）：先出現預警圈，之後落下，會同時波及敵人與你。'] },
   { id: 'a21', d: '2026-12-12', tag: '優化', t: '大招金屬撞擊音效', ls: ['英靈施放大招、畫面定格的瞬間，加入類似格鬥遊戲的金屬撞擊音；解凍時再加一聲利刃出鞘音。'] },
   { id: 'a20', d: '2026-12-12', tag: '新增', t: '主線劇情強化', ls: ['每關開場出現一句劇情對白，通關畫面也有一句收尾（70 關各自不同）。', '「殘影」在各章反覆登場，串起一條貫穿 14 章的伏筆。', 'BOSS 登場畫面新增專屬頭銜。'] },
   { id: 'a19', d: '2026-12-12', tag: '新增', t: '每個關卡都有戰場奇遇', ls: ['70 個關卡各有一則專屬戰場奇遇，每關只觸發一次，波數隨關卡位置不同（第 5／8／11／14／17 波）。', '每則二選一，可獲得回血、護盾、金幣或怒氣。'] },
@@ -10553,7 +10607,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v280', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v281', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
