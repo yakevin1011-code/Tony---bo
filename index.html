@@ -5251,11 +5251,11 @@ function dealDamage(e, raw, o = {}) {
     let f = o.melee ? (crit ? 330 : 190) : 90; if (heavy) f *= .45; if (o.melee && G.swN >= 3) f *= 1.5;
     e.nb = clamp((e.nb || 0) + dk * f, -560, 560); e.kbCd = .26;
   }
-  e.dAcc = (e.dAcc || 0) + d;
+  e.dAcc = (e.dAcc || 0) + (crit && e.hp > 0 ? 0 : d); /* 暴擊（未致死）單獨顯示自己的傷害，不與普通傷害合併 */
   { const big = crit || e.boss || e.elite, crowd = G.enemies.length > 14, gap = crowd ? .5 : .22;
     if (big || e.hp <= 0 || G.time - (e.dLast == null ? -9 : e.dLast) >= gap) {
-      const v = e.dAcc, yy = GY - 56 * escale(e) - 4, dir = (Math.sign(e.x - PX) || 1) * (Math.random() < .75 ? 1 : -1);
-      const fin = e.hp <= 0 && G.state === 'fight' && !G.queue.length && G.enemies.every(o => o.dead || o === e), exec = e.hp <= 0 && (fin || e.elite || e.boss); e.dAcc = 0; e.dLast = G.time;
+      const cv = crit && e.hp > 0, v = cv ? d : e.dAcc, yy = GY - 56 * escale(e) - 4, dir = (Math.sign(e.x - PX) || 1) * (Math.random() < .75 ? 1 : -1);
+      const fin = e.hp <= 0 && G.state === 'fight' && !G.queue.length && G.enemies.every(o => o.dead || o === e), exec = e.hp <= 0 && (fin || e.elite || e.boss); if (!cv) { e.dAcc = 0; e.dLast = G.time; }
       if (exec) fxText(e.x, yy - 10, Math.round(v), '#ff5a4a', clamp(30 + Math.sqrt(v) * 1.6, 36, 62), { sub: '處決', life: 1.1, rise: 80 });
       else if (crit) fxText(e.x, yy - 6, Math.round(v), '#ffd24a', clamp(34 + Math.sqrt(v) * 1.7, 38, 66), { sub: '暴擊！', life: 1.2, rise: 84 });
       else if (e.boss || e.elite) fxText(e.x, yy, Math.round(v), '#ffffff', clamp(11 + Math.sqrt(v) * .5, 12, 19), { dx: dir * rand(18, 38), rise: 50, life: .55, sm: 1 });
@@ -10552,6 +10552,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a24', d: '2026-12-13', tag: '修正', t: '傷害數字顯示修正', ls: ['暴擊數字現在只顯示該次暴擊本身的傷害，不再把前面累積的普通傷害一起算進去（先前怪多時會讓暴擊看起來特別頻繁、數字特別大）。'] },
   { id: 'a23', d: '2026-12-13', tag: '優化', t: '戰鬥畫面精簡', ls: ['戰鬥中不再浮出神技名稱文字（神技的光環與擴散特效保留）。', '普通傷害數字縮小、停留更短；暴擊數字加大、停留更久，更醒目。'] },
   { id: 'a22', d: '2026-12-12', tag: '新增', t: '劇情反應・章節開場・戰場環境事件', ls: ['每關開場後，出戰英靈會依章節與定位說出一句反應台詞；殘影登場的關卡，出戰的公主或神人會接話。', '每章第一次進入第 1 關時，播放章節開場過場畫面。', '約 20 個關卡新增環境事件（落雷、熔岩噴發、隕石、寒潮、毒霧）：先出現預警圈，之後落下，會同時波及敵人與你。'] },
   { id: 'a21', d: '2026-12-12', tag: '優化', t: '大招金屬撞擊音效', ls: ['英靈施放大招、畫面定格的瞬間，加入類似格鬥遊戲的金屬撞擊音；解凍時再加一聲利刃出鞘音。'] },
@@ -10607,7 +10608,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v282', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v283', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
