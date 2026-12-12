@@ -438,6 +438,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .waveTxt{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;white-space:nowrap}
 .arena{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+.stBub{position:absolute;left:50%;top:21%;transform:translateX(-50%);max-width:84%;width:max-content;background:rgba(8,9,20,.84);border:1px solid rgba(255,210,74,.5);border-radius:12px;padding:8px 14px;font-size:14px;line-height:1.5;z-index:6;pointer-events:none;text-align:left}.stBub b{display:block;font-size:12px;letter-spacing:.14em;margin-bottom:1px}.stBub.go{animation:stb 5.2s ease both}@keyframes stb{0%{opacity:0;transform:translate(-50%,8px)}8%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.endQuote{margin:2px 0 8px;padding:7px 12px;border-left:3px solid var(--gold);background:rgba(255,255,255,.04);font-size:13px;line-height:1.5;font-style:italic}.endQuote b{font-style:normal;margin-right:6px;font-size:12px;letter-spacing:.1em}
 .banner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center;animation:bn 1.6s ease-out both}
 .banner b{font-family:var(--f-disp);font-weight:900;font-size:clamp(28px,7vw,64px);letter-spacing:.1em;text-shadow:0 3px 18px rgba(0,0,0,.7)}
 
@@ -1011,6 +1013,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="arena" id="arena">
     <canvas id="cv" width="960" height="540"></canvas>
     <div class="banner" id="banner" hidden></div>
+    <div class="stBub" id="stBub" hidden></div>
     <div class="cast" id="cast" hidden></div>
     <div class="remain" id="remain">剩餘 <b>0</b></div>
     <div class="evtTag" id="evtTag" hidden></div>
@@ -1451,6 +1454,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="sheet" style="max-width:560px">
     <div class="endBanner" id="endBanner"><div class="eb-rays"></div><div class="eb-in"><div class="eb-tag" id="endTag"></div><h2 id="endTitle"></h2><div class="endStars" id="endStars"></div></div><div class="eb-grade" id="endGrade"></div></div>
     <p class="sub" id="endSub"></p>
+    <p class="endQuote" id="endQuote" hidden></p>
     <div class="endRank" id="endRank"></div>
     <div class="endHi" id="endHi"></div>
     <div class="stats" id="endStats"></div>
@@ -4794,6 +4798,15 @@ function visHalf() {
   return half;
 }
 function evX(side) { return W / 2 + side * Math.max(150, visHalf() - 62); }
+const STORY_LN = [{"a": "旁白", "p": "河道上浮著無數蟹殼，像一條通往戰場的路。", "b": "旁白", "q": "水面平靜了。遠處的叢林，似乎有東西在看你。"}, {"a": "殘影", "p": "又一個握著鍵盤的人……我是被打散的第一位。叫我殘影就好。", "b": "殘影", "q": "別回頭。往叢林深處去，那裡有我留下的東西。"}, {"a": "你", "p": "塔頂有風雪。我握緊鍵盤，心想：它至少沒有笑我。", "b": "你", "q": "塔倒下的聲音，比我想像中安靜。"}, {"a": "旁白", "p": "迷霧中，有人在低聲數著你的腳步。", "b": "旁白", "q": "霧散去一半。你終於看清，那些腳步聲是自己的。"}, {"a": "殘影", "p": "前面就是巴爾卡的巢。我曾在這裡倒下一次。", "b": "殘影", "q": "很好。這道門檻，你比我當年早過了一天。"}, {"a": "殘影", "p": "我記得海。裂隙來之前，這裡的浪是藍的。", "b": "旁白", "q": "海灣的潮水退了，露出一座被遺忘的船塢。"}, {"a": "旁白", "p": "雲階之上，神殿的鐘聲遲了三百年才響起。", "b": "你", "q": "神殿安靜了。我分不清是勝利，還是祂們的默許。"}, {"a": "你", "p": "裂隙就在眼前。它在呼吸，像活的。", "b": "旁白", "q": "裂縫閉合，留下一圈細小的光點，像是在告別。"}, {"a": "旁白", "p": "島上的影子比人高，比夜深。", "b": "殘影", "q": "你看見了吧？影子裡，有我們每個人未走的路。"}, {"a": "殘影", "p": "王庭的水晶，曾映出整個王國的笑臉。", "b": "旁白", "q": "水晶碎了一地。每一片，都映出你自己。"}, {"a": "殘影", "p": "王城曾替我加冕。我已記不得是為了什麼。", "b": "旁白", "q": "城門再度打開，百姓遠遠望著你，沒有人說話。"}, {"a": "旁白", "p": "赤鐵的帝都沒有笑聲，只有鍛造聲。", "b": "你", "q": "這座城不是被打敗的，是被迫沉默的。"}, {"a": "你", "p": "櫻花落在刀鋒上，不沾血，也不凋。", "b": "旁白", "q": "山境重歸寧靜，只剩風鈴在遠處輕響。"}, {"a": "旁白", "p": "齒輪、蒸氣、金屬的低吼——這座港，已經不由人掌控。", "b": "你", "q": "我拆下一枚齒輪，放進口袋。總得留點紀念。"}, {"a": "殘影", "p": "毒霧不是敵人，是這座城最後的嘆息。", "b": "旁白", "q": "霧淡了。城中，傳來久違的孩子笑聲。"}, {"a": "殘影", "p": "冷嗎？我早就不冷了，這是……裂隙的好處。", "b": "旁白", "q": "雪停了。荒原的盡頭，亮起一盞烽火。"}, {"a": "旁白", "p": "古國的沙裡，埋著比沙更多的名字。", "b": "你", "q": "沙陵裂開，一陣風帶走了最後一聲嘆息。"}, {"a": "你", "p": "山頂只有風，和還沒說出口的話。", "b": "旁白", "q": "天穹峰的雲被撥開，露出久違的星空。"}, {"a": "旁白", "p": "暗潮之下，傳來船鐘，已有一百年沒人敲過。", "b": "你", "q": "潮水終於落下。海灣深處，有人悄悄放了一盞河燈。"}, {"a": "殘影", "p": "符印之地。我的名字，也許就刻在這裡的某塊碑上。", "b": "旁白", "q": "符印一一亮起，像是在確認：你，是被承認的人。"}, {"a": "殘影", "p": "這座小鎮的孩子，叫過我「鍵盤叔叔」。", "b": "旁白", "q": "絨球們圍了過來，爭著要幫你背劍。"}, {"a": "旁白", "p": "雲絮之塔高得看不見頂，只聽得見風在唱歌。", "b": "你", "q": "塔上的歌停了。我才發現，那是它在求救。"}, {"a": "旁白", "p": "潮汐海淵，沒有光，只有緩慢的鼓動。", "b": "你", "q": "深淵還在呼吸，但已經不再憤怒。"}, {"a": "你", "p": "枯骨之間，有人留下了一句「我沒有輸」。", "b": "旁白", "q": "荒原靜默，連風都放輕了腳步。"}, {"a": "旁白", "p": "黑色玫瑰的刺，每一根都刻著一個名字。", "b": "殘影", "q": "別看了，那些名字，也有我的一根。"}, {"a": "殘影", "p": "我在這裡學會了第一個符印。老師說我天分平平。", "b": "旁白", "q": "學院的燈一盞盞亮起，像在迎接遲歸的學生。"}, {"a": "旁白", "p": "熔岩煉獄，連空氣都帶著鐵的味道。", "b": "你", "q": "我的護腕燙得發紅，但它沒有裂。"}, {"a": "你", "p": "星界迷宮的牆壁會說話。它們說：「別回頭。」", "b": "旁白", "q": "迷宮的出口，竟是一道看不見的門。"}, {"a": "旁白", "p": "時間裂縫裡，昨天和明天互相追逐。", "b": "你", "q": "我看了一眼過去的自己。他在笑。"}, {"a": "殘影", "p": "終焉裂隙。再往前，就沒有地圖了。", "b": "旁白", "q": "裂隙發出一聲長長的嘆息，像是一座城市在入睡。"}, {"a": "殘影", "p": "英靈選中你，不是巧合。祂們曾選中過我。", "b": "旁白", "q": "祭壇亮起了新的星，第一次，不是為了哀悼。"}, {"a": "旁白", "p": "熔鑄深淵，連神也曾在這裡鍛過劍。", "b": "你", "q": "火焰逐漸熄滅，劍卻發出了清脆的鳴響。"}, {"a": "你", "p": "冰窟裡的回聲，比我的心跳還慢。", "b": "旁白", "q": "冰融了一道細縫，裡面有人抱著什麼，睡得很安詳。"}, {"a": "旁白", "p": "機械工坊裡，所有齒輪同時轉向了你。", "b": "你", "q": "機械停了。最後一個零件掉落，輕得像是一聲再見。"}, {"a": "殘影", "p": "空島的風，是這個世界最後的自由。", "b": "旁白", "q": "天空島微微下沉，雲海替你鋪出一條歸路。"}, {"a": "殘影", "p": "這裡有我的墓。別去看，那裡面沒有我。", "b": "旁白", "q": "血月褪成淡紅，墓園裡的白燭，一根根亮了起來。"}, {"a": "旁白", "p": "晶石迷宮的牆上，映出一個個陌生的你。", "b": "你", "q": "我選了一條路。牆上的另一個我，向我點頭。"}, {"a": "你", "p": "雷在遠處滾，我的鍵盤在手裡發燙。", "b": "旁白", "q": "雷聲停了，草原上的風，帶著雨後的味道。"}, {"a": "旁白", "p": "時光迴廊的畫，都是你曾打過的仗。", "b": "你", "q": "最後一幅畫，是空的。也許，它在等我補上。"}, {"a": "殘影", "p": "神之座。很久以前，我曾坐在這裡一次。", "b": "旁白", "q": "座椅冰冷，但你沒有坐。你只是看著它，然後走過。"}, {"a": "殘影", "p": "諸神不是敵人。他們只是……沉默太久了。", "b": "旁白", "q": "前庭的石像一尊尊低頭，像在向你致意。"}, {"a": "旁白", "p": "星河長橋，每一步都踩在無數星光上。", "b": "你", "q": "橋的另一端，傳來有人輕輕哼歌的聲音。"}, {"a": "你", "p": "命運織機上，我的線有一小段是金色的。", "b": "旁白", "q": "織機停了，一條斷線自行接上，沒有人知道是誰。"}, {"a": "旁白", "p": "世界樹的根，穿過了每一個世界的泥土。", "b": "你", "q": "樹根輕輕顫動，像是在說謝謝。"}, {"a": "殘影", "p": "深淵王座。我一直不敢走到這裡。", "b": "旁白", "q": "王座上的影子慢慢褪去，露出一張熟悉的臉。"}, {"a": "殘影", "p": "裂隙，是我打開的。我想救一個人，卻撕開了天。", "b": "旁白", "q": "熔爐裡，火焰換了顏色，像是在原諒什麼。"}, {"a": "旁白", "p": "符印聖殿，每一道符都在低聲念你的名字。", "b": "你", "q": "我的名字，原來比我想像的更長。"}, {"a": "你", "p": "虛無盡頭沒有東西，所以每一步都得自己決定。", "b": "旁白", "q": "你不確定自己是贏了，還是被允許走過去了。"}, {"a": "旁白", "p": "終末天幕裂開，星辰一顆接一顆墜落。", "b": "你", "q": "我接住了一顆。它是溫的。"}, {"a": "殘影", "p": "永恆王座。你已經不需要我帶路了。", "b": "旁白", "q": "王座靜靜地在那裡，這一次，沒有人想坐上去。"}, {"a": "殘影", "p": "我不求你原諒。我只求你，別重蹈我的覆轍。", "b": "旁白", "q": "荒原上的火漸漸熄滅，只留下一片還在發熱的星屑。"}, {"a": "旁白", "p": "逆流之河往上游走，每一滴水都記得來路。", "b": "你", "q": "我踏過去，水面映出一張疲憊但笑著的臉。"}, {"a": "你", "p": "鏡子裡的那個人，比我更猶豫。", "b": "旁白", "q": "鏡面破碎，每一塊碎片，都是一個「我沒選過的路」。"}, {"a": "旁白", "p": "白骨長廊兩側，每一具骨架都握著一把鍵盤。", "b": "你", "q": "我在最後一具骨架前停了一下，輕輕替他合上了手。"}, {"a": "殘影", "p": "殘響劇院的觀眾席是空的，但每一場，都有人在看。", "b": "旁白", "q": "帷幕緩緩落下。掌聲沒有響起，但你聽見了。"}, {"a": "殘影", "p": "第一個鍵，叫「願意」。我按下去的那刻，就沒有回頭路了。", "b": "旁白", "q": "鑄爐的火焰靜了下來，星鐵落地，發出一聲清響。"}, {"a": "旁白", "p": "靜默圖書館，書頁翻動的聲音比腳步聲更響。", "b": "你", "q": "最後一頁，寫著我的名字，後面是空白。"}, {"a": "你", "p": "潮汐之門每天開兩次。今天，我趕上了。", "b": "旁白", "q": "門後透出一線光，不是白色，也不是金色。"}, {"a": "旁白", "p": "破曉前最黑的一夜，所有人都沒睡。", "b": "你", "q": "東邊的天，終於亮了一線。"}, {"a": "殘影", "p": "起源之地。我曾在這裡，按下第一個鍵。", "b": "旁白", "q": "你站在原點，手裡的鍵盤，微微發燙。"}, {"a": "殘影", "p": "再往前，就是我當年停下來的地方。", "b": "旁白", "q": "回音散去，深淵裡，只剩你自己的心跳。"}, {"a": "旁白", "p": "星砂荒原，沙下埋著比星星更多的故事。", "b": "你", "q": "我抓起一把沙，它們從指縫流出，像在說：繼續走。"}, {"a": "你", "p": "熔核深井，熱得像是世界的心臟。", "b": "旁白", "q": "熔核慢慢冷卻，下方傳來緩慢而穩定的鼓動。"}, {"a": "旁白", "p": "時砂迴廊裡，過去與未來互相交換位置。", "b": "你", "q": "我知道了。時間不是河，是一張網。"}, {"a": "殘影", "p": "終焉前線。這一次，換我跟在你後面。", "b": "旁白", "q": "前線歸於寂靜，只剩下遠方還在燃燒的天空。"}, {"a": "殘影", "p": "你比我走得遠。謝謝你，讓我看到終點。", "b": "旁白", "q": "水晶王庭重新亮起，宛如從未被打破。"}, {"a": "旁白", "p": "裂隙在這裡最寬，像一張準備吞下世界的嘴。", "b": "你", "q": "我把鍵盤按在裂隙邊緣。它安靜了。"}, {"a": "你", "p": "奧術核心的光，和我鍵盤上的光，是同一種顏色。", "b": "旁白", "q": "核心緩緩跳動，像是認得你。"}, {"a": "旁白", "p": "符印王座上，一道透明的影子起身，向你點頭。", "b": "殘影", "q": "就快了。最後一關，我陪你走完。"}, {"a": "殘影", "p": "終點之前，我想告訴你：我不後悔按下那個鍵。", "b": "殘影", "q": "該結束了。我願意。——謝謝你，讓我再當一次神人。"}];
+const BOSS_TT = ["河道霸主", "深林先鋒", "孤塔守衛", "迷霧刺客", "巢穴之主", "潮汐魔將", "雲霄審判者", "虛空吞噬者", "暗影君主", "水晶女王", "曙光騎士長", "赤鐵將軍", "櫻靈劍姬", "港口機械王", "毒霧煉金師", "霜原巨人", "沙陵法老", "天穹守望者", "暗潮海盜王", "符印守護者", "絨球大王", "以絮塔爾之主", "海淵歌者", "枯骨王", "黑薔薇女爵", "奧術院長", "煉獄領主", "星界迷宮主", "時間裂縫守門人", "終焉裂隙之主", "星穹祭司", "深淵鑄魂者", "冰窟古龍", "機械大師", "蒼穹龍王", "血月伯爵", "晶石統領", "雷原之王", "時光畫師", "神座守護者", "前庭石像王", "星橋守夜者", "命運織女", "世界樹之靈", "深淵之王", "鍛神爐主", "符印大祭司", "虛無使者", "終末觀測者", "永恆君王", "墜星之王", "逆流河神", "鏡像君王", "白骨長廊守衛", "殘響導演", "熔星鑄王", "靜默館長", "潮門之主", "黎明前的巨影", "起源守護者", "深淵回音王", "星砂領主", "熔核主宰", "時砂守護者", "終焉前鋒", "水晶王", "裂隙之主", "核心守衛者", "符印王", "裂隙本身"];
+const STW = { '殘影': '#c9a0ff', '你': '#7affb0', '旁白': '#b9bfd6' };
+let stBubT = 0;
+function stBubShow() {
+  if (!G || G.endless || G.raid || G.cm || G.elite || G.wave !== 1) return; const L = STORY_LN[G.si]; if (!L) return;
+  const el = $('stBub'); el.innerHTML = `<b style="color:${STW[L.a] || '#fff'}">${L.a}</b>${L.p}`; el.hidden = false; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
+  clearTimeout(stBubT); stBubT = setTimeout(() => { el.hidden = true; }, 5200);
+}
 function startWave() {
   try { lgWave(); } catch (e) {}
   try { propsSpawn(); (G.bgScar || []).forEach(q => { if (!q.die) q.die = G.time; }); } catch (e) {}
@@ -4801,7 +4814,7 @@ function startWave() {
   if (G.raid) { raidWave(); return; }
   if (!G.endless && !G.raid && !G.cm && G.wave >= 2) { save.runCk = { kind: G.elite ? 'elite' : 'stage', si: G.si, aff: G.elite ? G.elite.aff : 0, w: G.wave, lv: Object.assign({}, G.lv), evo: Object.assign({}, G.evo), supM: G.supM || 1, supHp: G.supHp || 1, t: Date.now() }; persist(); }
   if (G.endless && G.wave >= 2) { save.endCk = { w: G.wave, lv: Object.assign({}, G.lv), evo: Object.assign({}, G.evo), supM: G.supM || 1, supHp: G.supHp || 1 }; persist(); }
-  G.state = 'intro'; G.introT = G.wave === 1 ? 3.6 : 1.8; SFX.wave(); if (G.wave === 1) poseSet('land', 2.2, .4);
+  G.state = 'intro'; G.introT = G.wave === 1 ? 3.6 : 1.8; SFX.wave(); if (G.wave === 1) { poseSet('land', 2.2, .4); try { stBubShow(); } catch (e) {} }
   if (G.endless) { G.dsi = Math.min(49, Math.floor((G.wave - 1) / 4)); const ts = endTheme(G.wave); if (ts !== G.si) { G.si = ts; G.st = STAGES[ts]; if (!bgCache[ts]) bgCache[ts] = makeBG(G.st, ts); G.bg = bgCache[ts]; $('hudStage').textContent = `無盡・${G.st.name}`; } }
   if (isRush(G.wave)) { setTimeout(() => guide('rush'), 1400); G.warn = { t: 0, dur: 2.2, txt: '怪潮來襲', sub: '大量小怪湧入，用大招清場吧！' }; try { BM.sting('alarm'); } catch (e) {} }
   else if (isBW(G.wave) || (G.wave % 5 === 0 && G.wave >= 5)) { G.warn = { t: 0, dur: 2.3, txt: isBW(G.wave) ? '魔王即將現身' : '強敵來襲', sub: isBW(G.wave) ? (G.endless && PRIN.some(p => !cmpHas(p.id)) ? 'BOSS WAVE・擊敗首領，或許能救出被囚禁的公主' : 'BOSS WAVE') : '精英與砲塔增援' }; try { BM.sting('alarm'); } catch (e) {} }
@@ -4990,6 +5003,13 @@ const SFX = (() => {
     hurt() { if (!ok('hu', .08)) return; osc('sawtooth', 170, 50, .26, .3); osc('sine', 85, 28, .34, .85); noise('lowpass', 1100, 120, .8, .26, .65); },
     block() { if (!ok('bl', .1)) return; osc('triangle', 1100, 1700, .18, .22); noise('highpass', 5000, 4000, .8, .1, .25); },
     skill() { if (!ok('sk', .1)) return; osc('sine', 300, 900, .28, .28); osc('triangle', 600, 1500, .3, .15, .03); noise('bandpass', 800, 3500, 1.5, .3, .3, 0, .02); },
+    kof(ph) { /* 格鬥天王式大招：金屬撞擊「鏘」＋餘韻；ph 1＝解凍瞬間的利刃出鞘聲 */
+      if (!ok('kof' + ph, .2)) return;
+      if (ph === 1) { noise('highpass', 3000, 9000, 1.3, .18, .5, 0, .01); osc('sine', 2400, 5200, .16, .12); osc('triangle', 1200, 2600, .14, .08); return; }
+      noise('highpass', 7000, 3200, .9, .07, 1, 0, .002); noise('bandpass', 4200, 2400, 2, .18, .55);
+      [1, 2.32, 3.71, 5.43, 7.1].forEach((m, i) => { const f = 1180 * m; osc('sine', f, f * .995, 1.1 - i * .12, .3 / (1 + i * .55)); osc('triangle', f * 1.012, f * 1.006, .7 - i * .08, .1 / (1 + i * .6)); });
+      osc('sine', 3520, 3480, 1.5, .08, .01); osc('sine', 150, 55, .42, .8); noise('lowpass', 1400, 120, .8, .3, .5);
+    },
     cutin(ph) {
       if (ph === 0) { /* 時間定格：吸入感 + 低頻心跳 */ noise('bandpass', 300, 7000, 1.4, .95, .5, 0, .6); osc('sine', 520, 38, .55, .9); osc('sawtooth', 70, 140, .9, .16, .05); noise('highpass', 6000, 3000, .8, .08, .6); osc('sine', 60, 40, .25, .9, .45); osc('sine', 60, 40, .25, .8, .7); }
       else { /* 奧義名號：重擊 + 金屬迴響 + 上行和弦 */ osc('sine', 150, 28, .8, 1); noise('lowpass', 3000, 120, .8, .8, .9); noise('highpass', 5000, 1500, .8, .3, .5); osc('square', 1760, 880, .3, .1, .02); [392, 523, 659, 784].forEach((f, i) => osc('triangle', f, f * 1.005, .6, .16, .05 + i * .07)); osc('sawtooth', 110, 220, .6, .12, .1); }
@@ -5890,7 +5910,7 @@ function onSpawn(e) {
   if (e.boss && !(e.rIdx > 0)) {
     later(5.2, () => cmpReact('boss'));
     SFX.boss(); const bl = BOSSL[G.si] || BOSSL[0]; say(e, bl[0], { force: true, boss: true, life: 3 });
-    G.bi = { t: 0, dur: 2.9, name: e.name || 'BOSS', quote: bl[0], side: e.side }; setTimeout(() => guide('boss'), 3300); try { BM.sting('boss'); } catch (er) {}
+    G.bi = { t: 0, dur: 2.9, name: e.name || 'BOSS', quote: bl[0], side: e.side, title: BOSS_TT[G.si] || '魔王降臨' }; setTimeout(() => guide('boss'), 3300); try { BM.sting('boss'); } catch (er) {}
     later(1.6, () => { const b = bossOf(); if (b && G.state === 'fight') say('p', pick1(Math.random() < .5 && cxp('boss') ? cxp('boss') : LN.boss), { force: true, life: 1.8 }); });
     if (G.cmp && PRIN_BY[G.cmp.id] && PRIN_BY[G.cmp.id].bs && Math.random() < .7) later(3.4, () => { if (G.cmp && G.state === 'fight') say('c', pick1(PRIN_BY[G.cmp.id].bs), { force: true, tag: PRIN_BY[G.cmp.id].name, tc: PRIN_BY[G.cmp.id].c, life: 2.2 }); });
     G.bossT = 6; G.bossHalf = G.bossRage = false;
@@ -6323,8 +6343,8 @@ function maybeUlt(manual) {
     try { ultVfx(c.id); } catch (e) {} G.srcCtx = 'ult'; try { ULT[c.id](); } finally { G.srcCtx = null; } };
   /* 奧義演出：畫面定格 → 英靈頭像特寫與「奧義・名號」→ 再施放大招 */
   /* 優化：不再定格全螢幕，戰鬥持續進行；改在角落顯示輕量提示條 */
-  try { SFX.cutin(0); } catch (e) {}
-  G.kof = { t: 0, dur: REDUCE_FX ? .55 : 1.0, c, go: () => { (G.cutin = G.cutin || []).push({ t: 0, dur: 2.4, c, kind: 'ult' }); fire(); } };
+  try { SFX.cutin(0); SFX.kof(0); } catch (e) {}
+  G.kof = { t: 0, dur: REDUCE_FX ? .55 : 1.0, c, go: () => { try { SFX.kof(1); } catch (e) {} (G.cutin = G.cutin || []).push({ t: 0, dur: 2.4, c, kind: 'ult' }); fire(); } };
 }
 const CUT_LINES = ['—— 此刻，裂隙為我顫抖 ——', '—— 吾之真名，將刻入天穹 ——', '—— 見證吧，命運的終焉 ——', '—— 封印解除，宿命覺醒 ——', '—— 以此身，斬斷一切因果 ——', '—— 凡塵之力，豈能阻我 ——'];
 function renderWho() {
@@ -6968,6 +6988,7 @@ function finishEndless() {
   $('ovEnd').hidden = false;
 }
 function finish(win) {
+  try { $('endQuote').hidden = true; $('stBub').hidden = true; } catch (e) {}
   if (G.state === 'end') return;
   if (G.cm) { cmEnd(win); return; }
   G.state = 'end'; clearInput(); SFX.result(win);
@@ -6983,6 +7004,7 @@ function finish(win) {
   const newC = [];
   const st = G.st;
   endBannerReset(); $('endTitle').textContent = win ? `${st.name}・通關` : '力戰不敵';
+  try { const L = win && STORY_LN[G.si]; if (L) { const q = $('endQuote'); q.innerHTML = `<b style="color:${STW[L.b] || '#fff'}">${L.b}</b>「${L.q}」`; q.hidden = false; } } catch (e) {}
   $('endSub').textContent = (win ? `${st.boss.name}倒下了，二十波全數擊退。` : `在第 ${G.wave} 波倒下。`) + (newC.length ? `　解鎖新英靈：${newC.join('、')}` : '') + (first && curStage < STAGES.length - 1 ? `　第 ${curStage + 2} 關已開啟` : '');
   { const tk = G.dmgTaken / Math.max(1, G.p.maxHp), score = (win ? 60 : (G.wave - 1) / MAXW * 45) + Math.min(20, (G.maxKc || 0) / 10) + (1 - Math.min(1, tk / 8)) * 20, gr = score >= 88 ? 'S' : score >= 72 ? 'A' : score >= 55 ? 'B' : 'C';
     $('endRank').innerHTML = `<b class="rk rk${gr}">${gr}</b><span>綜合評價　最高連殺 ${G.maxKc || 0}・承受傷害 ${Math.round(tk * 10) / 10} 倍生命</span>`;
@@ -9092,7 +9114,7 @@ function draw() {
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,' + (.5 * e) + ')'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 50 * e); ctx.fillRect(0, H - 50 * e, W, 50 * e);
     ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.globalAlpha = e; const sl = (1 - e) * 40;
     { const lw = 260 * e; ctx.fillStyle = 'rgba(228,99,124,' + .9 * e + ')'; ctx.fillRect(W / 2 - lw, H / 2 - 82, lw * 2, 2); ctx.fillRect(W / 2 - lw, H / 2 + 74, lw * 2, 2); }
-    ctx.fillStyle = '#e4637c'; ctx.font = '700 16px "Noto Sans TC",sans-serif'; ctx.fillText('— 魔王降臨 —', W / 2, H / 2 - 54 - sl);
+    ctx.fillStyle = '#e4637c'; ctx.font = '700 16px "Noto Sans TC",sans-serif'; ctx.fillText('— ' + (b.title || '魔王降臨') + ' —', W / 2, H / 2 - 54 - sl);
     ctx.font = '900 64px "Noto Serif TC",serif'; ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(8,8,16,.95)'; ctx.strokeText(b.name, W / 2, H / 2 + 6 + sl); ctx.shadowColor = '#e4637c'; ctx.shadowBlur = 24; ctx.fillStyle = '#fff'; ctx.fillText(b.name, W / 2, H / 2 + 6 + sl);
     ctx.shadowBlur = 0; ctx.font = '500 18px "Noto Sans TC",sans-serif'; ctx.fillStyle = '#efe8d6'; ctx.fillText('「' + b.quote + '」', W / 2, H / 2 + 52 + sl); ctx.restore(); }
   { const goal = G.kills * 3 + (G.wave - 1) * 10 * (G.si + 1); G.trayG = (G.trayG == null ? goal : G.trayG + (goal - G.trayG) * .12); if (G.trayBump > 0) G.trayBump -= 1 / 60;
@@ -10478,6 +10500,8 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a21', d: '2026-12-12', tag: '優化', t: '大招金屬撞擊音效', ls: ['英靈施放大招、畫面定格的瞬間，加入類似格鬥遊戲的金屬撞擊音；解凍時再加一聲利刃出鞘音。'] },
+  { id: 'a20', d: '2026-12-12', tag: '新增', t: '主線劇情強化', ls: ['每關開場出現一句劇情對白，通關畫面也有一句收尾（70 關各自不同）。', '「殘影」在各章反覆登場，串起一條貫穿 14 章的伏筆。', 'BOSS 登場畫面新增專屬頭銜。'] },
   { id: 'a19', d: '2026-12-12', tag: '新增', t: '每個關卡都有戰場奇遇', ls: ['70 個關卡各有一則專屬戰場奇遇，每關只觸發一次，波數隨關卡位置不同（第 5／8／11／14／17 波）。', '每則二選一，可獲得回血、護盾、金幣或怒氣。'] },
   { id: 'a18', d: '2026-12-12', tag: '優化', t: '同部位裝備圖示差異化', ls: ['同一部位的裝備現在依套裝有不同色調，並有不同造型（角、翼、尖刺、寶石等），高稀有度另有星芒與火焰裝飾。'] },
   { id: 'a17', d: '2026-12-12', tag: '新增', t: '隨機詞條・傳奇效果・裝備卡改版', ls: ['史詩以上裝備的詞條改為首次取得時隨機抽出（舊存檔裝備維持原詞條，直到重複取得）。', '重複取得史詩以上裝備會升 1 級並重擲詞條品質（取較高）。', '12 件傳說／神話裝備新增專屬傳奇效果，穿戴後於戰鬥中生效（副本與英靈試煉不適用）。', '裝備卡改為精簡版面：數值與詞條用標籤呈現，來歷文字改為點開才顯示。'] },
@@ -10529,7 +10553,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v278', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v280', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
