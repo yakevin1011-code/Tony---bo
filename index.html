@@ -361,6 +361,18 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .gcard img{width:64px;height:64px;flex:none}.gbt{display:flex;flex-direction:column;gap:4px;flex:none}.gcard .gi{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
 .gcard .rar{font-size:11px;color:var(--rc);font-weight:700;letter-spacing:.1em}.gcard b{font-size:13px;color:var(--mute);font-weight:500}.gcard .gi>span:not(.rar){font-weight:700;font-size:15px}
 .gcard em{font-style:normal;font-size:12px;color:var(--jade)}.gcard small{font-size:11.5px;color:var(--mute)}
+.gh1{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.gh1 .gnm{font-weight:700;font-size:15px}.gh1 b{font-size:11px}
+.gpl{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;align-items:center}.gpl i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid transparent;color:var(--fg)}.gpl i.mn{color:var(--mute)}.gpl u{text-decoration:none;font-size:11px}
+.gcard .glg,.glg{color:#ffd24a!important}.glg{display:block;font-size:11.5px;line-height:1.5;color:#ffd24a;margin-top:4px}.glg b{margin-right:6px;color:#ffd24a;font-weight:800}
+.gdt{margin-top:3px}.gdt summary{font-size:11px;color:var(--mute);cursor:pointer;list-style:none}.gdt summary::before{content:'▸ '}.gdt[open] summary::before{content:'▾ '}
+.glore{display:block;font-style:italic;font-size:11px;line-height:1.5;color:var(--mute);margin-top:3px}
+.loot{width:100%;display:flex;flex-direction:column;gap:6px}.loot .lh{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.12em}
+.lrow{display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--rc);background:rgba(255,255,255,.04);border-radius:6px;padding:6px 8px;min-width:0}
+.lrow img{width:44px;height:44px;flex:none}.lrow .lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.lrow .ln{font-size:14px;font-weight:700;color:var(--rc)}.lrow .ln i{font-style:normal;font-size:11px;color:var(--mute);font-weight:500;margin-left:6px}
+.lrow .lf{font-size:11px;color:var(--mute);font-style:italic}
+.ltag{display:inline-block;font-size:10px;font-weight:900;padding:1px 6px;border-radius:8px;margin-left:6px;color:#1a1200;background:#ffd24a;vertical-align:1px}.ltag.n2{background:#7aff9a}.ltag.n3{background:#7ad0ff}
+.lcm{flex:none;text-align:right;font-size:12px;font-weight:900;white-space:nowrap}.lcm.up{color:#7aff9a}.lcm.dn{color:#ff8a8a}.lcm.eq{color:var(--mute);font-weight:500}
 .edrops{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.edrops img{width:44px;height:44px}.edrops .muted{font-size:13px}
 .stars5{font-size:15px;color:#5a5a6a;letter-spacing:3px;margin:-2px 0 0}.stars5 u{text-decoration:none;color:var(--gold);text-shadow:0 0 6px rgba(234,170,60,.7)}
 .cardbar{position:relative;height:20px;background:var(--ink-2);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;padding:0 10px;font-size:12px}
@@ -607,7 +619,7 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
 }
 .sheet{width:100%;max-width:880px;margin:auto 0}
-.overlay:not(#ovPick):not(#ovPause):not(#ovEnd):not(#ovEndRes):not(#ovSkip):not(#ovTip):not(#ovStat):not(#ovRescue):not(#ovAwake):not(#ovName){background:rgba(8,9,15,.96)}
+.overlay:not(#ovPick):not(#ovPause):not(#ovEnd):not(#ovEndRes):not(#ovSkip):not(#ovTip):not(#ovStat):not(#ovRescue):not(#ovEvt):not(#ovAwake):not(#ovName){background:rgba(8,9,15,.96)}
 .trialM #remain,.trialM #sets{display:none!important}
 .trh{font-weight:900;font-size:13px;color:var(--gold);margin:10px 0 5px}
 .trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
@@ -1225,6 +1237,14 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <p class="sub">上次紀錄到第 <b id="erW" style="color:var(--gold)"></b> 波，神技進度已保留：<br><span id="erBuild"></span></p>
     <div class="btnrow" style="flex-direction:column;gap:8px"><button class="btn primary" id="erResume" style="min-height:48px;font-size:16px">從上次的波數繼續（保留神技）</button><button class="btn" id="erNew">全新開始（從第 1 波，會覆蓋存檔）</button><button class="btn small" id="erCancel">取消</button></div>
     <p class="muted" style="font-size:12px">續玩時金幣獎勵只計算新打的波數；歷史最高紀錄仍會更新。兩種開始方式都消耗 10 體力。</p>
+  </div>
+</div>
+<div class="overlay" id="ovEvt" hidden style="background:rgba(6,6,14,.92)">
+  <div class="sheet" style="max-width:440px;text-align:center">
+    <div class="rs-t" style="font-size:22px">戰場奇遇</div><div class="muted" id="evCh" style="font-size:12px;letter-spacing:.1em"></div>
+    <h2 id="evName" style="margin:10px 0 6px"></h2>
+    <div id="evLines" class="rs-line" style="text-align:left;display:flex;flex-direction:column;gap:6px;margin:8px 0 14px"></div>
+    <div id="evBtns" style="display:flex;flex-direction:column;gap:8px"></div>
   </div>
 </div>
 <div class="overlay" id="ovRescue" hidden style="background:rgba(6,6,14,.94)">
@@ -1873,7 +1893,7 @@ if (!CHAMP_BY[save.champ]) save.champ = 'garen';
 if (!store.get('cany.fdr', false)) save.cown.garen = save.cown.garen || 1;
 if (!save.cown[save.champ]) { const o0 = CHAMPS.find(c => save.cown[c.id]); if (o0) save.champ = o0.id; else { save.cown.garen = 1; save.champ = 'garen'; } }
 if (!save.evoN || typeof save.evoN !== 'object') save.evoN = {};
-['skMax', 'rz', 'gearQ', 'gearQp'].forEach(k => { const v = store.get('cany.' + k, {}); save[k] = v && typeof v === 'object' ? v : {}; }); save.gEss = +store.get('cany.gEss', 0) || 0;
+['skMax', 'rz', 'gearQ', 'gearAx', 'gearLk', 'gearQp'].forEach(k => { const v = store.get('cany.' + k, {}); save[k] = v && typeof v === 'object' ? v : {}; }); save.gEss = +store.get('cany.gEss', 0) || 0;
 save.elite = store.get('cany.elite', null); if (!save.elite || typeof save.elite !== 'object') save.elite = {};
 if (!save.co || typeof save.co !== 'object') save.co = { own: {}, act: null }; if (!save.co.own) save.co.own = {};
 if (!save.cp || typeof save.cp !== 'object') save.cp = { own: {}, act: null }; if (!save.cp.own) save.cp.own = {};
@@ -1958,6 +1978,8 @@ function cmpB() {
 function persist() {
   try { if (window.cloudDirty) window.cloudDirty(); } catch (e) {}
   try { if (save.ss) store.set('cany.ss', save.ss); } catch (e) {}
+  try { if (save.se) store.set('cany.se', save.se); } catch (e) {}
+  try { if (save.gearAx) store.set('cany.gearAx', save.gearAx); if (save.gearLk) store.set('cany.gearLk', save.gearLk); } catch (e) {}
   try { if (typeof refreshDots === 'function' && !$('scr-home').hidden) setTimeout(refreshDots, 0); } catch (e) {}
   store.set('cany.gold', save.gold); store.set('cany.assist', save.assist); store.set('cany.idleT', save.idleT); store.set('cany.champ', save.champ);
   store.set('cany.elite', save.elite); store.set('cany.cl', save.cl); store.set('cany.pl', save.pl); store.set('cany.en', save.en); store.set('cany.claimed', save.claimed); store.set('cany.sel', save.sel); store.set('cany.gear', save.gear); store.set('cany.gearEq', save.gearEq); store.set('cany.gearT', save.gearT); store.set('cany.gearSh', save.gearSh); store.set('cany.own', save.own); store.set('cany.pc', save.pc); store.set('cany.ps', save.ps); store.set('cany.pity', save.pity); store.set('cany.tal', save.tal); store.set('cany.awk', save.awk); store.set('cany.stat', save.stat); store.set('cany.dq', save.dq); store.set('cany.ach', save.ach); store.set('cany.cown', save.cown); store.set('cany.ccd', save.ccd); store.set('cany.tower', save.tower); store.set('cany.cp', save.cp); store.set('cany.evoN', save.evoN); store.set('cany.skMax', save.skMax); store.set('cany.rz', save.rz); store.set('cany.gearQ', save.gearQ); store.set('cany.gearQp', save.gearQp); store.set('cany.gEss', save.gEss); store.set('cany.co', save.co); store.set('cany.endBest', save.endBest); store.set('cany.endCk', save.endCk); store.set('cany.runCk', save.runCk); store.set('cany.dia', save.dia); store.set('cany.spdU', save.spdU); store.set('cany.spdP', save.spdP); store.set('cany.tk', save.tk); store.set('cany.ci', save.ci); store.set('cany.sk', save.sk);
@@ -2016,7 +2038,7 @@ const BGM = (() => {
 /* ---------- SCREENS ---------- */
 let A = null;
 const SCREENS = ['login', 'home', 'battle', 'arena'];
-const OVERLAYS = ['ovTrial', 'ovDia', 'ovRedeem', 'ovShp', 'ovCoach', 'ovTwH', 'ovCmp', 'ovRescue', 'ovMap', 'ovTower', 'ovArena', 'ovAwake', 'rvO', 'ovTask', 'ovSign', 'ovPool', 'ovTalent', 'ovPick', 'ovPause', 'ovEnd', 'ovChamps', 'ovHeroes', 'ovCodex', 'ovHelp', 'ovSet', 'ovAvatar', 'ovGear', 'ovRecruit', 'ovGrow', 'ovRaid', 'ovRdPick', 'ovDuel'];
+const OVERLAYS = ['ovEvt', 'ovTrial', 'ovDia', 'ovRedeem', 'ovShp', 'ovCoach', 'ovTwH', 'ovCmp', 'ovRescue', 'ovMap', 'ovTower', 'ovArena', 'ovAwake', 'rvO', 'ovTask', 'ovSign', 'ovPool', 'ovTalent', 'ovPick', 'ovPause', 'ovEnd', 'ovChamps', 'ovHeroes', 'ovCodex', 'ovHelp', 'ovSet', 'ovAvatar', 'ovGear', 'ovRecruit', 'ovGrow', 'ovRaid', 'ovRdPick', 'ovDuel'];
 function show(n) {
   SCREENS.forEach(s => { $('scr-' + s).hidden = s !== n; });
   document.body.classList.toggle('inbattle', n === 'battle' || n === 'arena');
@@ -2083,8 +2105,19 @@ const AXP = [{ k: 'cm', n: '暴擊傷害', u: .15 }, { k: 'dmg', n: '傷害', u:
 GEARS.forEach((g, i) => { const nA = [0, 0, 1, 2, 3][g.r], mu = [0, 0, 1, 1.7, 2.6][g.r]; g.ax = []; for (let j = 0; j < nA; j++) { const a = AXP[(i * 2 + j * 4 + g.r) % 9]; g.ax.push({ k: a.k, n: a.n, v: a.u * mu }); } });
 const gearQ = id => { const q = save.gearQ && save.gearQ[id]; return q > 0 ? q : 1; }, gearRollQ = () => .8 + .4 * (Math.random() + Math.random()) / 2;
 const GESS = [3, 8], GRR = [0, 0, 20, 45, 100], gearEssCost = g => [2, 3, 4, 6, 9][g.r] * gearLv(g.id);
-const gearAxTxt = g => (g.ax || []).map(a => { const v = a.v * gearQ(g.id); return a.k === 'rng' ? `${a.n} +${Math.round(v * 150)}` : `${a.n} +${Math.round(v * 1000) / 10}%`; });
-const gearAxH = g => (g.ax && g.ax.length) ? `<em class="gax" style="color:${GRAR[g.r].c}">詞條　${gearAxTxt(g).join('　・　')}　<span class="gqv" style="color:${gearQ(g.id) >= 1.05 ? '#7aff9a' : gearQ(g.id) < .95 ? '#ff8a8a' : 'var(--mute)'}">品質 ${Math.round(gearQ(g.id) * 100)}%</span></em>` : '';
+const gAx = g => (save.gearAx && save.gearAx[g.id]) || g.ax || [];
+const gearAxTxt = g => gAx(g).map(a => { const v = a.v * gearQ(g.id); return a.k === 'rng' ? `${a.n} +${Math.round(v * 150)}` : `${a.n} +${Math.round(v * 1000) / 10}%`; });
+const GEAR_LORE = {"h0": "河道漁村的孩子們用曬乾的獸皮縫成頭巾，說這樣「蟹鉗夾不到」。其實夾得到。", "h1": "獵人從第一隻被他放走的野獸身上拔下一顆牙，嵌在盔前——紀念，也是警告。", "h2": "據說戴上它，夜裡能聽見星辰運轉的聲音。鋼脈工匠只留下一句：「別讀它的刻文。」", "h3": "裂隙之前，神人王座上的冠冕。王座空了，冠冕卻一直保持溫熱。", "h4": "玄武騎士團的斥候盔，三角翼是為了在高空逆風中仍能辨認方向。", "h5": "龍皇最後一次低頭時，盔上落了一滴血。那滴血至今未乾。", "m0": "神人學院發給新生的第一副護手，內側刻著上一任主人的名字，被劃掉了三次。", "m1": "爪套的毒牙來自一條自願交出牙的蛇——牠說，這世道比牠的毒更毒。", "m2": "裂界匠人為了追上自己的影子而打造，影子至今沒被追上。", "m3": "輕得像沒有重量，因為真正的重量，在每一個敲下的符印裡。", "m4": "炎獄火匠一夜只鍛得三副，其餘全因過熱而熔成一灘金紅。", "m5": "鷹隼從不低頭，這副護手也是——戴上它，連彎腰都顯得多餘。", "m6": "風洞護腕的縫隙會吹出口哨聲，老兵說，那是風在替死去的同伴報數。", "m7": "弒神拳套的指節上有七道凹痕，每一道，都是一位「神」的最後一個字。", "c0": "火象護符在寒夜裡會微微發燙，村人拿它暖手，卻從不敢問它在燒什麼。", "c1": "雪原行者掛在頸上的吊墜，裡面封著一片永不融化的雪花——來自他故鄉。", "c2": "嘯王墜飾被敲響時，能讓整片戰場安靜三秒。有人說那是敬畏，有人說是恐懼。", "c3": "靜音玉珮把周遭的雜音都吸了進去，所以戴著它的人，總是特別孤單。", "c4": "海獸骨鏈是漁夫送給戰士的謝禮：「你殺了牠，我們才能出海。」", "c5": "神鷹號角吹響時，天上的鷹會盤旋三圈才散去，彷彿在確認主人是否安好。", "c6": "沒有人知道這枚戒指的來歷，只知道每個戴過它的人，都沒再提起過名字。", "c7": "霜原護符上結著薄冰，據說是某位母親在風雪中，一夜一夜呵氣捂出來的。", "c8": "永夜之心每跳一下，世界就暗一分。傳說它還在等待，一個願意讓它亮起來的人。", "n0": "最普通的鐵劍。它不傳奇，但每一位傳奇的第一場戰鬥，大多握的是它。", "n1": "玄武鐵匠把風鍛進刃裡，所以揮劍時，總慢半拍才聽見聲音。", "n2": "異境商隊從裂縫另一側帶回的彎刃，刃上的紋路，沒有任何已知文字能對上。", "n3": "疾風破陣刀曾在一夜之間，撕開過三道敵陣。持刀的人，隔天便消失在風裡。", "n4": "艦隊短劍是水手的飯後刀、護身刀，偶爾也是最後一把刀。", "n5": "猛禽刃的柄纏著一根羽毛，據說拔掉它，劍就會變得安靜得令人害怕。", "n6": "裂界重劍太沉，傳說只有承載過兩個世界重量的人，才揮得動。", "n7": "滅世神劍並不渴望毀滅，只是從沒有人，向它證明過世界值得被留下。", "b0": "粗布縫的護胸，擋不住刀，卻擋得住清晨的寒風。有時候，這樣就夠了。", "b1": "玄武皮甲取自年老的河獸，臨終前，牠自己走到了獵人的門前。", "b2": "蛇鱗胸甲每一片都是蛻下的舊殼——它們說，捨棄，也是一種防禦。", "b3": "裂界戰甲的胸口有一道細縫，那是裂隙留下的紀念，也是裡面那人，沒有說出口的傷。", "b4": "極曜聖鎧在正午時分亮得叫人睜不開眼，連敵人都忘了舉刀。", "b5": "終焉龍鱗甲的每一片鱗，都曾屬於一頭自願赴死的龍。牠們說：「換你守著。」", "f0": "麻布草鞋走過七十里河道，鞋底薄得能感覺到每一顆石頭的名字。", "f1": "獵風長靴的鞋跟釘著鐵片，奔跑時會踩出鼓點，獵物還沒回頭就知道輸了。", "f2": "蛇鱗軟靴不發出一點聲音，連自己的腳步，都要學會隱瞞。", "f3": "疾影戰靴踏過之處，地上會留下半秒的殘像，彷彿時間也追不上它。", "f4": "雲步行靴的鞋底縫了一小片雲，據說走久了，會忘記自己是在地面上行走。", "f5": "踏界之靴走過的每一步，都比上一步更接近世界的邊緣——以及更接近回家的路。"};
+const gearAxH0 = g => (gAx(g).length) ? `<span class="gpl">${gearAxTxt(g).map(t => `<i class="ax" style="border-color:${GRAR[g.r].c}66">${t}</i>`).join('')}<u style="color:${gearQ(g.id) >= 1.05 ? '#7aff9a' : gearQ(g.id) < .95 ? '#ff8a8a' : 'var(--mute)'}">品質 ${Math.round(gearQ(g.id) * 100)}%</u></span>` : '';
+const gearAxH = g => gearAxH0(g) + (GEAR_LG[g.id] ? `<em class="glg"><b>✦ ${GEAR_LG[g.id].n}</b>${GEAR_LG[g.id].d}</em>` : '') + (GEAR_LORE[g.id] ? `<details class="gdt"><summary>來歷</summary><em class="glore">「${GEAR_LORE[g.id]}」</em></details>` : '');
+/* 隨機詞條：首次取得時抽出（每件裝備各自獨立）；重複取得史詩以上時，未鎖定的詞條重擲，總值較高才採用 */
+function gearRollAx(g, old, lk) {
+  const nA = [0, 0, 1, 2, 3][g.r], mu = [0, 0, 1, 1.7, 2.6][g.r], out = [], used = {}; lk = lk || [];
+  for (let j = 0; j < nA; j++) if (old && old[j] && lk.includes(j)) { out[j] = old[j]; used[old[j].k] = 1; }
+  for (let j = 0; j < nA; j++) { if (out[j]) continue; const pool = AXP.filter(a => !used[a.k]), a = pool[Math.floor(Math.random() * pool.length)]; used[a.k] = 1; out[j] = { k: a.k, n: a.n, v: a.u * mu * (.7 + .6 * Math.random()) }; }
+  return out;
+}
+const axVal = (arr, skip) => arr.reduce((t, a, i) => t + (skip && skip.includes(i) ? 0 : a.v / (AXP.find(x => x.k === a.k) || { u: 1 }).u), 0);
 const GEAR_BY = Object.fromEntries(GEARS.map(g => [g.id, g]));
 const GBASE = [2, 3.5, 5.5, 8, 12], GMAX = 30, GOVF = [200, 600, 1500, 4000, 10000], GSH = [5, 12, 25], GTMAX = 3;
 const gearLv = id => Math.min(GMAX, (save.gear && save.gear[id]) || 0);
@@ -2113,7 +2146,7 @@ function gearB(eq) {
     const g = GEAR_BY[id]; if (!g || !gearLv(id)) return; const v = gearV(g) / 100;
     if (g.cat === 'head') { b.hp += v; b.red += v / 3; } else if (g.cat === 'mouse') { b.spd += v; b.crit += v / 2; }
     else if (g.cat === 'mic') { b.cd += v * 1.2; b.rage += v * 2; } else if (g.cat === 'body') { b.hp += v * .5; b.red += v / 3; } else if (g.cat === 'foot') { b.mv += v * 1.2; b.dg += v / 3; } else { b.dmg += v; b.rng += v * 150; }
-    (g.ax || []).forEach(a => { b[a.k] += (a.k === 'rng' ? a.v * 150 : a.v) * gearQ(g.id); });
+    gAx(g).forEach(a => { b[a.k] += (a.k === 'rng' ? a.v * 150 : a.v) * gearQ(g.id); });
   });
   const st = gearSet(eq);
   if (st.n >= 2) Object.keys(b).forEach(k => { b[k] *= 1.15; });
@@ -2124,6 +2157,29 @@ function gearB(eq) {
 }
 const gearScore = b => b.hp + b.red * 2 + b.spd + b.crit * 1.5 + b.cd + b.rage * .3 + b.dmg * 1.2 + b.rng / 200 + b.cm * .4 + b.mv * .3 + b.dg * 2;
 const GICON = {};
+const BRC = { '炎獄': '#ff6a3c', '玄武': '#3fa7a0', '蛇鱗': '#7fcf5a', '裂界': '#a06cff', '極曜': '#ffd24a', '終焉': '#ff3b3b', '鋼脈': '#8fa3bf', '蒼瀾': '#4aa8ff', '嘯鋒': '#ff9ad0', '澄心': '#6ee7c8', '異境': '#d27aff' };
+/* 同部位裝備差異化：套裝色調 + 依序變體造型 + 稀有度裝飾 */
+function gearDeco(x, g, col) {
+  const bc = BRC[g.brand] || col, v = GEARS.filter(o => o.cat === g.cat).findIndex(o => o.id === g.id) % 4;
+  x.save(); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .32; x.fillStyle = bc; x.fillRect(0, 0, 96, 96); x.restore();
+  x.save(); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#efe8d6'; x.lineWidth = 3; x.fillStyle = bc;
+  const tri = (a, b, c2, d, e, f) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.lineTo(e, f); x.closePath(); x.fill(); x.stroke(); }, dot = (a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); x.stroke(); };
+  const C = g.cat;
+  if (C === 'head') { if (v === 0) { tri(26, 44, 12, 16, 38, 34); tri(70, 44, 84, 16, 58, 34); } else if (v === 1) { tri(24, 56, 4, 40, 22, 70); tri(72, 56, 92, 40, 74, 70); } else if (v === 2) { x.fillRect(44, 4, 8, 16); x.strokeRect(44, 4, 8, 16); } else { tri(22, 60, 10, 80, 30, 74); tri(74, 60, 86, 80, 66, 74); } }
+  else if (C === 'mouse') { if (v === 0) { for (let i = 0; i < 4; i++) tri(30 + i * 10, 24, 33 + i * 10, 12, 36 + i * 10, 24); } else if (v === 1) { tri(40, 28, 48, 2, 56, 28); } else if (v === 2) dot(48, 58, 6); else { x.fillRect(26, 62, 44, 5); x.strokeRect(26, 62, 44, 5); } }
+  else if (C === 'mic') { if (v === 0) { x.beginPath(); x.arc(48, 64, 18, 0, 7); x.stroke(); } else if (v === 1) { dot(26, 52, 4); dot(70, 52, 4); dot(22, 66, 3); dot(74, 66, 3); } else if (v === 2) { for (let i = 0; i < 6; i++) { const a = i * 1.047 + .3; tri(48 + Math.cos(a) * 18, 64 + Math.sin(a) * 18, 48 + Math.cos(a - .15) * 26, 64 + Math.sin(a - .15) * 26, 48 + Math.cos(a + .15) * 26, 64 + Math.sin(a + .15) * 26); } } else { x.fillRect(45, 84, 6, 10); x.strokeRect(45, 84, 6, 10); } }
+  else if (C === 'body') { if (v === 0) { tri(22, 26, 8, 14, 30, 18); tri(74, 26, 88, 14, 66, 18); } else if (v === 1) { x.fillRect(34, 82, 10, 10); x.strokeRect(34, 82, 10, 10); x.fillRect(52, 82, 10, 10); x.strokeRect(52, 82, 10, 10); } else if (v === 2) dot(48, 44, 7); else { x.beginPath(); x.moveTo(38, 34); x.lineTo(58, 58); x.moveTo(58, 34); x.lineTo(38, 58); x.stroke(); } }
+  else if (C === 'foot') { if (v === 0) { tri(34, 40, 12, 28, 30, 54); tri(34, 52, 14, 48, 30, 64); } else if (v === 1) tri(30, 80, 14, 90, 24, 70); else if (v === 2) tri(78, 66, 94, 70, 80, 80); else { x.fillRect(32, 50, 28, 6); x.strokeRect(32, 50, 28, 6); dot(46, 53, 3); } }
+  else { if (v === 0) { tri(26, 52, 10, 40, 22, 62); tri(40, 70, 52, 86, 34, 78); } else if (v === 1) { x.beginPath(); x.moveTo(60, 20); x.lineTo(84, 40); x.lineTo(80, 46); x.lineTo(56, 28); x.closePath(); x.fillStyle = '#d8def0'; x.fill(); x.stroke(); } else if (v === 2) { for (let i = 0; i < 4; i++) tri(44 + i * 8, 40 - i * 8, 38 + i * 8, 40 - i * 8, 42 + i * 8, 46 - i * 8); } else dot(32, 62, 5); }
+  x.restore();
+  /* 稀有度裝飾 */
+  x.save(); x.fillStyle = col; x.strokeStyle = '#fff'; x.lineWidth = 1.5;
+  const star = (a, b, r) => { x.beginPath(); x.moveTo(a, b - r); x.lineTo(a + r * .3, b - r * .3); x.lineTo(a + r, b); x.lineTo(a + r * .3, b + r * .3); x.lineTo(a, b + r); x.lineTo(a - r * .3, b + r * .3); x.lineTo(a - r, b); x.lineTo(a - r * .3, b - r * .3); x.closePath(); x.fill(); };
+  if (g.r >= 2) star(80, 14, 7);
+  if (g.r >= 3) { star(14, 22, 6); star(84, 80, 5); }
+  if (g.r >= 4) { x.fillStyle = '#ff7a3a'; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(26 + i * 11, 94); x.quadraticCurveTo(22 + i * 11, 84, 26 + i * 11, 78); x.quadraticCurveTo(32 + i * 11, 86, 26 + i * 11, 94); x.fill(); } }
+  x.restore();
+}
 function gearIcon(g) {
   if (GICON[g.id]) return GICON[g.id];
   const c = document.createElement('canvas'); c.width = c.height = 96; const x = c.getContext('2d'), col = GRAR[g.r].c;
@@ -2153,6 +2209,7 @@ function gearIcon(g) {
     x.fillStyle = col; x.beginPath(); x.moveTo(24, 52); x.lineTo(46, 74); x.lineTo(42, 78); x.lineTo(20, 56); x.closePath(); x.fill(); x.stroke();
     x.beginPath(); x.moveTo(30, 66); x.lineTo(18, 80); x.stroke(); x.fillStyle = '#efe8d6'; x.beginPath(); x.arc(16, 82, 4, 0, 7); x.fill();
   }
+  gearDeco(x, g, col);
   x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.arc(48, 48, 44, 0, 7); x.stroke();
   return GICON[g.id] = c;
 }
@@ -2165,7 +2222,7 @@ function gearGrant(g) {
   save.gear = save.gear || {}; save.gearEq = save.gearEq || {}; save.gearQ = save.gearQ || {};
   const had = gearLv(g.id);
   if (had >= GMAX) return { k: 'ovf', note: `（${gearOverflow(g)}）` };
-  if (!had) { save.gear[g.id] = 1; if (g.r >= 2) save.gearQ[g.id] = gearRollQ(); if (!save.gearEq[g.cat]) save.gearEq[g.cat] = g.id; return { k: 'new', note: ' 新！' }; }
+  if (!had) { save.gear[g.id] = 1; if (g.r >= 2) { save.gearQ[g.id] = gearRollQ(); (save.gearAx = save.gearAx || {})[g.id] = gearRollAx(g); } if (!save.gearEq[g.cat]) save.gearEq[g.cat] = g.id; return { k: 'new', note: ' 新！' }; }
   if (g.r <= 1) { const n = GESS[g.r]; save.gEss = (save.gEss | 0) + n; return { k: 'ess', n, note: `分解 +${n} 精華` }; }
   save.gear[g.id] = had + 1; let note = ` Lv${had + 1}`;
   const q = gearRollQ(), old = gearQ(g.id); if (q > old + .005) { save.gearQ[g.id] = q; note += `・詞條品質 ${Math.round(old * 100)}→${Math.round(q * 100)}%`; }
@@ -2177,19 +2234,64 @@ function gearRoll(boss, si0) {
   const pool = GEARS.filter(g => g.r === rar); return pool[Math.floor(Math.random() * pool.length)];
 }
 const trayRX = () => Math.min(W, W / 2 + visHalf()), TRY = 92; /* 金幣／裝備收集條：上移到右上，避開底部的軍師頭像 */
+/* 戰利品比對：與目前該欄位穿著的裝備比戰力（以升級後的目前狀態計） */
+const GEAR_LG = {"h3": {"n": "王者庇護", "d": "每波開始獲得 18% 最大生命的護盾"}, "h5": {"n": "龍威", "d": "每波開始怒氣 +25"}, "m3": {"n": "羽步", "d": "每擊殺一名敵人，回復 1% 最大生命"}, "m7": {"n": "弒神", "d": "擊殺菁英或首領時，怒氣 +40"}, "c3": {"n": "靜心", "d": "每波開始，神人技能冷卻縮短一半"}, "c8": {"n": "永夜", "d": "每擊殺一名敵人，額外獲得怒氣"}, "n3": {"n": "破陣", "d": "擊殺時 12% 機率引發範圍裂斬（1.5 倍攻擊，冷卻 0.5 秒）"}, "n7": {"n": "滅世", "d": "每擊殺 10 名敵人，對全場敵人造成 3 倍攻擊傷害"}, "b4": {"n": "聖光", "d": "受擊時 8% 機率觸發 1.2 秒無敵（冷卻 8 秒）"}, "b5": {"n": "龍魂不滅", "d": "生命低於 30% 時，一次戰鬥內回復 35% 最大生命"}, "f4": {"n": "雲步", "d": "每波開始獲得 5 秒攻速提升"}, "f5": {"n": "踏界", "d": "受擊時 10% 機率反擊周圍敵人（2 倍攻擊，冷卻 3 秒）"}};
+const lgEq = id => { const eq = save.gearEq || {}; return Object.keys(eq).some(c => eq[c] === id) && gearLv(id) > 0; };
+const lgOk = () => G && !G.cm && !G.raid && G.state !== 'end';
+function lgNear(r, mul) { const a = G.p.atk * mul; G.enemies.forEach(e => { if (!e.dead && !e.dummy && Math.abs(e.x - PX) <= r + e.r) dealDamage(e, a, { canCrit: true, melee: true }); }); shockAt(PX, GY + 2, r, '#ffd24a', .35); }
+function lgWave() {
+  if (!lgOk()) return; const p = G.p;
+  if (lgEq('h3')) { p.shield = (p.shield || 0) + p.maxHp * .18; fxText(PX, GY - 190, '王者庇護', '#ffb03c', 20); }
+  if (lgEq('h5')) { G.rage = Math.min(100, G.rage + 25); fxText(PX, GY - 215, '龍威 怒氣+25', '#ff5a4a', 20); }
+  if (lgEq('c3')) G.heroCd = G.heroCd.map(c => c * .5);
+  if (lgEq('f4')) G.buff.fast = Math.max(G.buff.fast || 0, 5);
+}
+function lgKill(e) {
+  if (!lgOk()) return; const p = G.p;
+  if (lgEq('m3')) healHp(p.maxHp * .01);
+  if (lgEq('c8')) addRage(4);
+  if (lgEq('m7') && (e.boss || e.elite)) { G.rage = Math.min(100, G.rage + 40); fxText(e.x, GY - 150, '弒神 怒氣+40', '#ff5a4a', 22); }
+  if (lgEq('n3') && Math.random() < .12 && G.time > (G.lgN || 0)) { G.lgN = G.time + .5; lgNear(150, 1.5); fxText(e.x, GY - 170, '破陣', '#ffb03c', 20); }
+  if (lgEq('n7')) { G.lgK = (G.lgK || 0) + 1; if (G.lgK % 10 === 0) { G.enemies.forEach(o => { if (!o.dead && o !== e && !o.dummy) dealDamage(o, p.atk * 3, { canCrit: true }); }); shockAt(PX, GY + 2, 260, '#ff3b3b', .5); fxText(PX, GY - 200, '滅世', '#ff3b3b', 26); } }
+}
+function lgHurt() {
+  if (!lgOk()) return; const p = G.p;
+  if (lgEq('b5') && p.hp < p.maxHp * .3 && !G.lgRev) { G.lgRev = 1; healHp(p.maxHp * .35); fxText(PX, GY - 200, '龍魂不滅', '#ff3b3b', 28); }
+  if (lgEq('b4') && Math.random() < .08 && G.time > (G.lgB || 0)) { G.lgB = G.time + 8; G.invuln = Math.max(G.invuln || 0, 1.2); fxText(PX, GY - 200, '聖光', '#fff6c0', 26); }
+  if (lgEq('f5') && Math.random() < .1 && G.time > (G.lgF || 0)) { G.lgF = G.time + 3; lgNear(170, 2); fxText(PX, GY - 180, '踏界', '#ffd24a', 22); }
+}
+function lootCmp(g) {
+  const eq = save.gearEq || {}, cur = eq[g.cat];
+  if (cur === g.id) return { t: 'eq' };
+  const cg = GEAR_BY[cur]; if (!cur || !cg || !gearLv(cur)) return { t: 'eq' };
+  const a = gearScore(gearB(eq)), b = gearScore(gearB(Object.assign({}, eq, { [g.cat]: g.id })));
+  return { t: b > a + 1e-4 ? 'up' : b < a - 1e-4 ? 'dn' : 'same', d: Math.round((b - a) * 100), vs: cg.name };
+}
+function lootHTML() {
+  const L = G.loot || []; if (!L.length) return '';
+  const m = {}; L.forEach(o => { const q = m[o.id + o.k] = m[o.id + o.k] || Object.assign({ c: 0 }, o); q.c++; q.cmp = o.cmp; q.note = o.note; });
+  const rows = Object.values(m).sort((a, b) => GEAR_BY[b.id].r - GEAR_BY[a.id].r || (a.k === 'new' ? -1 : 1));
+  return '<div class="loot"><div class="lh">戰利品結算</div>' + rows.map(o => {
+    const g = GEAR_BY[o.id], tag = o.k === 'new' ? '<span class="ltag">新品</span>' : o.k === 'lvl' ? '<span class="ltag n2">升級</span>' : o.k === 'ess' ? '<span class="ltag n3">分解</span>' : '';
+    let cm = '';
+    if (o.cmp) { const c = o.cmp; cm = c.t === 'up' ? `<div class="lcm up">▲ 戰力 +${c.d}<br><small>勝過「${c.vs}」</small></div>` : c.t === 'dn' ? `<div class="lcm dn">▼ 戰力 ${c.d}<br><small>不及「${c.vs}」</small></div>` : c.t === 'same' ? `<div class="lcm eq">— 與「${c.vs}」相當</div>` : `<div class="lcm eq">已裝備</div>`; }
+    return `<div class="lrow" style="--rc:${GRAR[g.r].c}"><img src="${gearUrl(g)}" alt=""><div class="lt"><span class="ln">${GRAR[g.r].n}・${g.name}${o.c > 1 ? ' ×' + o.c : ''}${tag}<i>${g.brand}${o.k === 'ess' ? '・' + o.note : o.note && o.k !== 'new' ? '・' + o.note.trim() : ''}</i></span>${o.k === 'ess' ? '' : (gAx(g).length ? `<span class="lf" style="font-style:normal">詞條　${gearAxTxt(g).join('・')}</span>` : '')}${GEAR_LG[g.id] ? `<span class="lf" style="font-style:normal;color:#ffd24a">✦ ${GEAR_LG[g.id].n}：${GEAR_LG[g.id].d}</span>` : ''}<span class="lf">「${GEAR_LORE[g.id] || ''}」</span></div>${cm}</div>`;
+  }).join('') + '</div>';
+}
 function dropGear(e) {
   if (G && G.cm && G.cm.c.trial) return; // 試用模式不掉落
   guide('gear');
   const g = gearRoll(e.boss || e.brkOn); if (!g) return;
   save.gear = save.gear || {}; save.gearEq = save.gearEq || {};
   const gr = gearGrant(g), note = gr.note;
+  (G.loot = G.loot || []).push({ id: g.id, k: gr.k, n: gr.n, note: gr.note, cmp: gr.k === 'ess' ? null : lootCmp(g) });
   if (gr.k === 'ess') { persist(); G.ess = (G.ess || 0) + gr.n; fxText(e.x, GY - 100, `🔷 精華 +${gr.n}`, '#7ad0ff', 18); return; }
   persist(); G.gb = fullB(); recalc();
   G.drops.push(g.id);
   { const slot = Math.min(G.drops.length - 1, 5); G.fx.push({ k: 'gear', x: e.x, y: GY - 40, id: g.id, t: 0, life: 1.7, tx: trayRX() - 190 - slot * 34, ty: TRY }); (G.tray = G.tray || []).push({ id: g.id, at: G.time + 1.5 });
     G.fx.push({ k: 'lootbeam', x: e.x, t: 0, life: g.r >= 2 ? 2.8 : 1.1, c: GRAR[g.r].c, r: g.r });
     if (g.r >= 2) { shockAt(e.x, GY + 2, g.r >= 3 ? 220 : 140, GRAR[g.r].c, .5); G.shake = Math.max(G.shake, g.r >= 3 ? .3 : .12); } if (g.r >= 3) { G.flash = Math.max(G.flash, g.r >= 4 ? .5 : .35); G.flashColor = g.r >= 4 ? '#ff5a4a' : '#ffd24a'; } }
-  fxText(e.x, GY - 120, `${g.brand} ${g.name}${note}`, GRAR[g.r].c, g.r >= 2 ? 24 : 20, g.ax && g.ax.length ? { sub: gearAxTxt(g).join('・'), life: 1.6 } : {});
+  fxText(e.x, GY - 120, `${g.brand} ${g.name}${note}`, GRAR[g.r].c, g.r >= 2 ? 24 : 20, gAx(g).length ? { sub: gearAxTxt(g).join('・'), life: 1.6 } : {});
   SFX.drop(g.r);
 }
 function gearChance(e) { return e.boss ? .08 : e.elite ? .01 : .0006 + .00003 * G.si; }
@@ -2200,7 +2302,7 @@ function renderGear() {
   { const EQ = {}; Object.keys(GCAT).forEach(c => { const g = GEAR_BY[eq[c]]; EQ[c] = g && gearLv(g.id) ? g : null; });
     const col = x => EQ[x] ? GRAR[EQ[x].r].c : null, gs0 = gearSet(eq), gl = c => c ? `filter:drop-shadow(0 0 5px ${c})` : '', sk = c => c || '#4a4f6a', fl = c => c || 'none', dsh = c => c ? '' : 'stroke-dasharray="3 4"';
     const svg = `<div class="gdsv${gs0.n >= 2 ? ' sett' : ''}" aria-hidden="true"><img src="${KNIGHT_IMG}" alt="" draggable="false"></div>`;
-    const slot = (cat, c, r) => { const g = EQ[cat]; return `<button class="gds ${g ? '' : 'empty'}" data-gs="${cat}" style="grid-column:${c};grid-row:${r};${g ? `--rc:${GRAR[g.r].c}` : ''}"><span class="gdi">${g ? `<img src="${gearUrl(g)}" alt="">` : '＋'}</span><small>${GCAT[cat].n}</small><b>${g ? g.name : '未裝備'}</b><em>${g ? `Lv${gearLv(g.id)}${gearTier(g.id) ? '★'.repeat(gearTier(g.id)) : ''}` : GCAT[cat].e.split('、')[0]}</em>${g ? `<span class="gdx">${gearEff(g).split('、').map(t => `<i class="mn">${t}</i>`).join('')}${(g.ax && g.ax.length) ? gearAxTxt(g).map(t => `<i>${t}</i>`).join('') + `<u style="color:${gearQ(g.id) >= 1.05 ? '#7aff9a' : gearQ(g.id) < .95 ? '#ff8a8a' : 'var(--mute)'}">品質 ${Math.round(gearQ(g.id) * 100)}%</u>` : '<u>無詞條</u>'}</span>` : ''}</button>`; };
+    const slot = (cat, c, r) => { const g = EQ[cat]; return `<button class="gds ${g ? '' : 'empty'}" data-gs="${cat}" style="grid-column:${c};grid-row:${r};${g ? `--rc:${GRAR[g.r].c}` : ''}"><span class="gdi">${g ? `<img src="${gearUrl(g)}" alt="">` : '＋'}</span><small>${GCAT[cat].n}</small><b>${g ? g.name : '未裝備'}</b><em>${g ? `Lv${gearLv(g.id)}${gearTier(g.id) ? '★'.repeat(gearTier(g.id)) : ''}` : GCAT[cat].e.split('、')[0]}</em>${g ? `<span class="gdx">${gearEff(g).split('、').map(t => `<i class="mn">${t}</i>`).join('')}${(gAx(g).length) ? gearAxTxt(g).map(t => `<i>${t}</i>`).join('') + `<u style="color:${gearQ(g.id) >= 1.05 ? '#7aff9a' : gearQ(g.id) < .95 ? '#ff8a8a' : 'var(--mute)'}">品質 ${Math.round(gearQ(g.id) * 100)}%</u>` : '<u>無詞條</u>'}</span>` : ''}</button>`; };
     $('gearSlots').innerHTML = `<div class="gdoll">${slot('head', 1, 1)}${slot('body', 1, 2)}${slot('foot', 1, 3)}${svg}${slot('mouse', 3, 1)}${slot('mic', 3, 2)}${slot('mon', 3, 3)}</div>`; }
   const gs = gearSet(eq);
   $('gearSet').innerHTML = Object.keys(gs.cnt).sort((a, c) => gs.cnt[c] - gs.cnt[a]).map(k => `<span class="chip set ${gs.cnt[k] >= 2 ? 'on' : ''}">${k}<i>${gs.cnt[k]}/6</i></span>`).join('') +
@@ -2210,7 +2312,7 @@ function renderGear() {
   $('gearSum').innerHTML = `<span class="gess">🔷 精華 ${save.gEss | 0}</span>　` + `目前加成：生命 +${Math.round(b.hp * 100)}%　減傷 +${(b.red * 100).toFixed(1)}%　攻速 +${(b.spd * 100).toFixed(1)}%　暴擊 +${(b.crit * 100).toFixed(1)}%　暴傷 +${Math.round(b.cm * 100)}%　冷卻 -${(b.cd * 100).toFixed(1)}%　傷害 +${(b.dmg * 100).toFixed(1)}%　移速 +${Math.round(b.mv * 100)}%　閃避 +${(b.dg * 100).toFixed(1)}%`;
   $('gearList').innerHTML = Object.keys(GCAT).map(cat => `<h3 class="gh">${GCAT[cat].n}<small>${GCAT[cat].e}</small></h3><div class="ggrid">` + GEARS.filter(g => g.cat === cat).map(g => {
     const n = gearLv(g.id), on = eq[cat] === g.id;
-    return n ? `<div class="gcard ${on ? 'on' : ''}" style="--rc:${GRAR[g.r].c}"><img src="${gearUrl(g)}" alt=""><div class="gi"><span class="rar">${GRAR[g.r].n}</span><b>${g.brand}</b><span>${g.name}</span><em>${gearEff(g)}</em>${gearAxH(g)}<small>Lv${n}/${GMAX}${gearTier(g.id) ? `　${'★'.repeat(gearTier(g.id))}${'☆'.repeat(GTMAX - gearTier(g.id))}進階` : ''}${n < GMAX ? (g.r <= 1 ? '　重複獲得會分解成精華（Lv1–5 每級 +25%、Lv6–10 每級 +20%、Lv11+ 每級 +8%）' : '　再獲得 +1 級並重擲詞條品質（Lv1–5 每級 +25%、Lv6–10 每級 +20%、Lv11+ 每級 +8%）') : `　已滿級・再掉落換 ${GOVF[g.r]} 金幣${gearTier(g.id) < GTMAX ? `＋進階碎片（${gearSh(g.id)}/${GSH[gearTier(g.id)]}）` : ''}`}</small></div><div class="gbt"><button class="btn small ${on ? '' : 'primary'}" data-g="${g.id}" ${on ? 'disabled' : ''}>${on ? '裝備中' : '裝備'}</button>${n < 10 ? `<button class="btn small" data-gup="${g.id}" ${(save.gEss | 0) < gearEssCost(g) ? 'disabled' : ''}>強化 🔷${gearEssCost(g)}</button>` : n < GMAX ? `<button class="btn small" data-gup="${g.id}" ${save.gold < gearUpCost(g) ? 'disabled' : ''}>強化 ${gearUpCost(g).toLocaleString()}</button>` : ''}${g.r >= 2 ? `<button class="btn small" data-grr="${g.id}" ${(save.gEss | 0) < GRR[g.r] ? 'disabled' : ''}>重鑄 🔷${GRR[g.r]}</button>${save.gearQp && save.gearQp[g.id] ? `<button class="btn small" data-gundo="${g.id}">換回 ${Math.round(save.gearQp[g.id] * 100)}%</button>` : ''}` : ''}${n >= GMAX && gearTier(g.id) < GTMAX ? `<button class="btn small primary" data-gadv="${g.id}" ${gearSh(g.id) < GSH[gearTier(g.id)] || save.gold < gearAdvCost(g) ? 'disabled' : ''}>進階 ${gearAdvCost(g).toLocaleString()}</button>` : ''}</div></div>`
+    return n ? `<div class="gcard ${on ? 'on' : ''}" style="--rc:${GRAR[g.r].c}"><img src="${gearUrl(g)}" alt=""><div class="gi"><div class="gh1"><span class="rar">${GRAR[g.r].n}</span><span class="gnm">${g.name}</span><b>${g.brand}</b></div><span class="gpl">${gearEff(g).split('、').map(t => `<i class="mn">${t}</i>`).join('')}</span>${gearAxH(g)}<small>Lv${n}/${GMAX}${gearTier(g.id) ? `　${'★'.repeat(gearTier(g.id))}${'☆'.repeat(GTMAX - gearTier(g.id))}進階` : ''}${n < GMAX ? (g.r <= 1 ? '　重複獲得→精華' : '　重複獲得→升 1 級') : `　已滿級・再掉落換 ${GOVF[g.r]} 金幣${gearTier(g.id) < GTMAX ? `＋進階碎片（${gearSh(g.id)}/${GSH[gearTier(g.id)]}）` : ''}`}</small></div><div class="gbt"><button class="btn small ${on ? '' : 'primary'}" data-g="${g.id}" ${on ? 'disabled' : ''}>${on ? '裝備中' : '裝備'}</button>${n < 10 ? `<button class="btn small" data-gup="${g.id}" ${(save.gEss | 0) < gearEssCost(g) ? 'disabled' : ''}>強化 🔷${gearEssCost(g)}</button>` : n < GMAX ? `<button class="btn small" data-gup="${g.id}" ${save.gold < gearUpCost(g) ? 'disabled' : ''}>強化 ${gearUpCost(g).toLocaleString()}</button>` : ''}${g.r >= 2 ? `<button class="btn small" data-grr="${g.id}" ${(save.gEss | 0) < GRR[g.r] ? 'disabled' : ''}>重鑄 🔷${GRR[g.r]}</button>${save.gearQp && save.gearQp[g.id] ? `<button class="btn small" data-gundo="${g.id}">換回 ${Math.round(save.gearQp[g.id] * 100)}%</button>` : ''}` : ''}${n >= GMAX && gearTier(g.id) < GTMAX ? `<button class="btn small primary" data-gadv="${g.id}" ${gearSh(g.id) < GSH[gearTier(g.id)] || save.gold < gearAdvCost(g) ? 'disabled' : ''}>進階 ${gearAdvCost(g).toLocaleString()}</button>` : ''}</div></div>`
       : `<div class="gcard lock" style="--rc:${GRAR[g.r].c}"><div class="gq big">？</div><div class="gi"><span class="rar">${GRAR[g.r].n}</span><b>尚未獲得</b><small>戰鬥中擊殺敵人有機會掉落</small></div></div>`;
   }).join('') + '</div>').join('');
 }
@@ -2982,6 +3084,23 @@ function rescueShow(pr) {
   requestAnimationFrame(loop);
 }
 $('rsOk').onclick = () => { $('ovRescue').hidden = true; if (G && G.state !== 'end') { G.paused = false; SFX.click(); openPick(); } };
+const STORY_EVT = [{"w": "蟹農老伯", "c": "#e0805a", "l": ["「小子，別打了，歇口氣。」老伯從蟹籠後探出頭。", "「這條河，以前只有蟹和魚。那天裂隙一開，連蟹都變得不太對勁。」", "他遞來半碗熱湯：「你要去的地方，比這更深。」"], "a": ["喝下熱湯", "heal", "恢復 35% 生命"], "b": ["收下蟹殼護符", "shield", "獲得護盾"]}, {"w": "迷霧中的獵人", "c": "#4fb0a0", "l": ["霧裡傳來弓弦輕響，一個人影無聲落在你身旁。", "「別動。前面不是敵人——是被裂隙扭曲的『舊同伴』。」", "「我分不出來了。你呢？」"], "a": ["跟著獵人潛行", "gold", "金幣 +400"], "b": ["持續戒備", "rage", "怒氣 +50"]}, {"w": "列國使者", "c": "#ffd24a", "l": ["戰場中央，一名使者高舉白旗，滿身灰塵。", "「七國已無旗幟，只剩下被打散的人。」", "「請替我們，把這場戰爭打完。」"], "a": ["接下使者的軍資", "gold", "金幣 +500"], "b": ["接下使者的軍糧", "heal", "恢復 40% 生命"]}, {"w": "符印守墓人", "c": "#c07aff", "l": ["符印之地的碑林間，一位老者正在擦拭石碑。", "「每一塊碑，都是一位倒下的神人。」", "「你的名字，也許有天會刻在這裡——但我希望不會。」"], "a": ["向碑獻上敬意", "rage", "怒氣 +60"], "b": ["拾起碑前的遺劍", "shield", "獲得護盾"]}, {"w": "異界旅人", "c": "#5cb8ff", "l": ["天空裂開一小道縫，一個與你相似的火柴人跌了出來。", "「這裡是……第幾個世界？」他苦笑，「我已經數不清了。」", "「聽著：終點不是勝利。是回家。」"], "a": ["與他交換情報", "gold", "金幣 +600"], "b": ["借他的旅行斗篷", "shield", "獲得護盾"]}, {"w": "終焉預言者", "c": "#ff5a4a", "l": ["一名盲眼女子坐在殘垣上，卻準確地朝你轉過頭。", "「我看見七十個戰場，七十次你倒下，又七十次站起來。」", "「別怕。倒下的次數，從來不是重點。」"], "a": ["請她祝福", "heal", "恢復 45% 生命"], "b": ["聆聽預言", "rage", "怒氣 +70"]}, {"w": "星穹鍛匠", "c": "#ffb03c", "l": ["熔爐邊，一名鍛匠敲打著一塊正在發光的隕鐵。", "「想活著走出去，就別空手。」", "他把剛成形的零件，塞進你手裡。"], "a": ["收下熱鐵零件", "gold", "金幣 +700"], "b": ["請他磨一磨護具", "shield", "獲得護盾"]}, {"w": "神之試煉官", "c": "#9ab0d0", "l": ["半空中浮出一道光幕：「試煉第二十題。」", "「你為何而戰？為力量？為王座？還是為了誰？」", "你沒有回答，但光幕似乎滿意地暗了下去。"], "a": ["堅定向前", "rage", "怒氣 +80"], "b": ["平靜迎接", "heal", "恢復 50% 生命"]}, {"w": "迷途的英靈", "c": "#7affb0", "l": ["一縷殘魂在你身邊盤旋，像在尋找什麼。", "「我記得……我曾在這裡等一個人。」", "「能不能，借我一點你的力量？我想再看看他。」"], "a": ["借出一些力量", "heal", "恢復 30% 生命（並獲得祝福）"], "b": ["婉拒並繼續", "gold", "金幣 +800"]}, {"w": "邊境哨兵", "c": "#8791b8", "l": ["永恆邊境的瞭望塔上，哨兵朝你揮手。", "「別擔心，我值了三百年的班，還沒見過比你更吵的。」", "「後面那些，是不是你帶來的朋友？」"], "a": ["舉手回禮", "rage", "怒氣 +60"], "b": ["請他補給", "gold", "金幣 +900"]}, {"w": "時間的拾荒者", "c": "#7ad0ff", "l": ["一個老人在逆流的時空裡撿拾著散落的鐘表齒輪。", "「昨天、今天、明天，全混在一起了。」", "「小子，你剛剛才打倒的敵人，也許下一秒還會再站起來。」"], "a": ["跟老人換一枚齒輪", "shield", "獲得護盾"], "b": ["提醒他往前走", "heal", "恢復 40% 生命"]}, {"w": "起源之聲", "c": "#ff7aa8", "l": ["沒有人在說話，但你聽見了。", "「最初，只有一個人握著鍵盤。」", "「他按下的第一個鍵，叫做『願意』。」"], "a": ["回應那個聲音", "rage", "怒氣 +80"], "b": ["靜靜聆聽", "heal", "恢復 50% 生命"]}, {"w": "前夜的老兵", "c": "#e0503a", "l": ["營火旁，老兵獨自磨著一把缺口的劍。", "「明天就是最後一戰了。你睡不著？我也是。」", "「來，坐下，聽我講講第一次上戰場的蠢事。」"], "a": ["陪老兵坐一會", "heal", "恢復 60% 生命"], "b": ["向他借劍氣", "rage", "怒氣 +90"]}, {"w": "傳說終點的守望者", "c": "#ffd24a", "l": ["盡頭沒有王座，只有一座小小的鍵盤，擺在空曠的石臺上。", "「你走了很遠。」守望者說，「遠到足以決定它的名字。」", "「繼續吧。你不是無名者了。」"], "a": ["敲下第一個鍵", "gold", "金幣 +1200"], "b": ["握緊它向前", "rage", "怒氣 +100"]}];
+const seGet = () => save.se || (save.se = store.get('cany.se', {}));
+function evtTry() {
+  if (!G || G.endless || G.raid || G.cm || G.elite || G.wave !== 8 || G.si % 5 !== 2) return false;
+  const ch = Math.floor(G.si / 5), E = STORY_EVT[ch]; if (!E || seGet()[ch]) return false;
+  seGet()[ch] = 1; persist(); G.paused = true; clearInput();
+  $('evName').textContent = E.w; $('evName').style.color = E.c; $('evCh').textContent = `第 ${ch + 1} 章・${MAP_CH[ch]}　戰場奇遇`;
+  $('evLines').innerHTML = E.l.map(t => `<p>${t}</p>`).join('');
+  $('evBtns').innerHTML = [E.a, E.b].map((o, i) => `<button class="btn ${i ? '' : 'primary'}" data-i="${i}">${o[0]}<small style="display:block;font-weight:400;opacity:.8">${o[2]}</small></button>`).join('');
+  $('ovEvt').hidden = false; try { SFX.win(); } catch (e) {} return true;
+}
+$('evBtns').onclick = ev => {
+  const b = ev.target.closest('button'); if (!b || !G) return; const ch = Math.floor(G.si / 5), E = STORY_EVT[ch], o = b.dataset.i === '1' ? E.b : E.a, p = G.p;
+  if (o[1] === 'heal') { const m = +(o[2].match(/(\d+)%/) || [0, 35])[1] / 100; healHp(p.maxHp * m); } else if (o[1] === 'shield') p.shield = (p.shield || 0) + p.maxHp * .3;
+  else if (o[1] === 'gold') { const g = +(o[2].match(/\+(\d+)/) || [0, 400])[1]; G.bonusGold = (G.bonusGold || 0) + g; } else if (o[1] === 'rage') { const r = +(o[2].match(/\+(\d+)/) || [0, 50])[1]; G.rage = Math.min(100, G.rage + r); }
+  fxText(PX, GY - 150, o[2], E.c, 24); SFX.click(); $('ovEvt').hidden = true; G.paused = false; openPick();
+};
 function rescueRoll() {
   const left = PRIN.filter(p => !cmpHas(p.id)); if (!left.length) return false;
   let ch = Math.min(.55, .3 + .04 * (G.wave / 10 - 1)); if (!Object.keys(save.cp.own).length && G.wave >= 20) ch = Math.max(ch, .65);
@@ -3198,7 +3317,7 @@ function finishElite(win) {
   endBanner(win, gr, win ? (first ? 'ELITE FIRST CLEAR' : 'ELITE CLEAR') : 'DEFEATED', [['最高連殺', G.maxKc || 0], ['戰鬥時間', fmtMS(G.time)], ['詞綴', a.n], ['英靈', G.champ.name]]);
   $('endSrc').innerHTML = '';
   $('endStats').innerHTML = `<div><b>${win ? MAXW : G.wave}</b><span>抵達波數</span></div><div><b>${G.kills}</b><span>擊殺</span></div><div><b>${Object.keys(G.lv).length}</b><span>學得神技</span></div><div><b>+${gain.toLocaleString()}</b><span>金幣</span></div>`;
-  $('endDrops').innerHTML = (G.drops.length ? '<span class="muted">獲得裝備</span>' + G.drops.map(id => { const g = GEAR_BY[id]; return `<img src="${gearUrl(g)}" title="${GRAR[g.r].n} ${g.brand} ${g.name}" alt="">`; }).join('') : '') + (got.length ? '<span class="muted" style="margin-left:8px">精英獎勵</span>' + got.map(o => `<img src="${gearUrl(o.g)}" title="${GRAR[o.g.r].n} ${o.g.brand} ${o.g.name}・${o.note}" alt="">`).join('') : '') + (G.heart ? `<span class="muted" style="margin-left:10px">💗 真心 +${G.heart}</span>` : '');
+  $('endDrops').innerHTML = ((G.loot && G.loot.length) ? lootHTML() : '') + (got.length ? '<span class="muted" style="margin-left:8px">精英獎勵</span>' + got.map(o => `<img src="${gearUrl(o.g)}" title="${GRAR[o.g.r].n} ${o.g.brand} ${o.g.name}・${o.note}" alt="">`).join('') : '') + (G.heart ? `<span class="muted" style="margin-left:10px">💗 真心 +${G.heart}</span>` : '');
   $('endLearned').innerHTML = renderChips();
   const next = win && si < STAGES.length - 1 && elOpen(si + 1);
   $('endBtns').innerHTML = (next ? '<button class="btn primary" id="eNext">下一關</button>' : '') + `<button class="btn ${next ? '' : 'primary'}" id="eAgain">${win ? '再挑戰一次' : '重新挑戰'}</button><button class="btn" id="eBack">回主畫面</button>`;
@@ -4674,6 +4793,7 @@ function visHalf() {
 }
 function evX(side) { return W / 2 + side * Math.max(150, visHalf() - 62); }
 function startWave() {
+  try { lgWave(); } catch (e) {}
   try { propsSpawn(); (G.bgScar || []).forEach(q => { if (!q.die) q.die = G.time; }); } catch (e) {}
   if (G.cm && G.cm.c.trial) { trialWave(); return; }
   if (G.raid) { raidWave(); return; }
@@ -5072,7 +5192,7 @@ function dealDamage(e, raw, o = {}) {
 function killEnemy(e) {
   if (e.dummy) { e.hp = e.maxHp; e.dead = false; fxText(e.x, GY - 200, '木人回滿', '#7be07b', 22); return; }
   if (e.dead) return;
-  e.dead = true; G.kills++; SFX.kill(e.boss, e.elite, G.kc);
+  e.dead = true; G.kills++; SFX.kill(e.boss, e.elite, G.kc); try { lgKill(e); } catch (er) {}
   G.kcN = (G.time - (G.kcL == null ? -9 : G.kcL) < .6) ? (G.kcN || 0) + 1 : 1; G.kcL = G.time;
   if (G.kcN >= 3) SFX.combo(G.kcN);
   if (G.kcN >= 4 && G.kcN % 3 === 1) { fxText(PX, GY - 200, `${G.kcN} 連殺！`, G.kcN >= 10 ? '#ff6a8a' : '#ffd24a', Math.min(40, 26 + G.kcN), { sub: G.kcN >= 10 ? '割草模式' : '' }); G.shake = Math.max(G.shake, .12); G.fx.push({ k: 'ring', x: PX, y: GY - 60, r0: 20, r1: 220, t: 0, life: .3, c: '#fff' }); }
@@ -5345,6 +5465,7 @@ function hurt(raw, melee, src) {
   const p = G.p;
   if (G.state === 'end' || G.state === 'pick') return;
   if (G.raid && G.raid.allies && sqHurt(raw, src)) return;
+  try { lgHurt(); } catch (er) {}
   if (G.invuln > 0) return;
   if (cpGuard(raw, melee, src)) return;
   if (src && src.boss && melee && p.swingT > 0 && !p.ranged && G.time > (G.clT || 0)) { G.clT = G.time + .6; raw *= .5; const cx = PX + (p.face || 1) * 56; sparkAt(cx, GY - 70, p.face || 1, '#fff', 12, 90); sparkAt(cx, GY - 70, -(p.face || 1), '#ffd24a', 12, 90); shockAt(cx, GY - 66, 120, '#fff', .3); G.fx.push({ k: 'rift', x: cx, y: GY - 70, t: 0, life: .35, c: '#ffd24a', seed: rand(0, 99) }); G.hitstop = Math.max(G.hitstop, .07); G.shake = Math.max(G.shake, .25); fxText(cx, GY - 140, '拼刀！', '#ffe08a', 28, { sub: '傷害減半' }); try { SFX.block(); } catch (er) {} }
@@ -6677,6 +6798,7 @@ function waveClear() {
   if (p.hp < p.maxHp * .75) tip('b6', '注意：過波後生命不會自動回滿！靠「回春術」神技、輔助神人的治療技能、護盾與英靈被動撐住。');
   G.proj.length = 0; G.conq = 0; G.tempo = 0; G.evt = null;
   if (G.endless && G.wave % 10 === 0) { const bg = 800 * (G.wave / 10); G.bonusGold = (G.bonusGold || 0) + bg; fxText(W / 2, GY - 230, '首領獎勵 +' + bg, '#ffd24a', 30, { sub: '無盡模式' }); if (rescueRoll()) return; }
+  if (evtTry()) return;
   openPick();
 }
 
@@ -6837,7 +6959,7 @@ function finishEndless() {
   const SN = { atk: '普通攻擊', pass: '神技被動', ult: '英靈大招', hero: '神人技能' }, tot = Object.values(G.dmgSrc).reduce((a, b) => a + b, 0) || 1, top = Object.keys(G.dmgSrc).sort((a, b) => G.dmgSrc[b] - G.dmgSrc[a])[0];
   $('endSrc').innerHTML = '<span class="muted" style="font-size:12px">傷害來源（貢獻最高：' + SN[top] + '）</span>' + Object.keys(SN).map(k => `<div class="${k === top ? 'top' : ''}"><span>${SN[k]}</span><i><u style="width:${(G.dmgSrc[k] / tot * 100).toFixed(1)}%"></u></i><span>${Math.round(G.dmgSrc[k] / tot * 100)}%</span></div>`).join(''); renderWho();
   $('endStats').innerHTML = `<div><b>${w}</b><span>抵達波數</span></div><div><b>${G.kills}</b><span>擊殺</span></div><div><b>${Object.keys(G.lv).length}</b><span>學得神技</span></div><div><b>+${gain}</b><span>金幣</span></div>`;
-  $('endDrops').innerHTML = G.drops.length ? '<span class="muted">獲得裝備</span>' + G.drops.map(id => { const g = GEAR_BY[id]; return `<img src="${gearUrl(g)}" title="${GRAR[g.r].n} ${g.brand} ${g.name}" alt="">`; }).join('') : '';
+  $('endDrops').innerHTML = (G.loot && G.loot.length) ? lootHTML() : '';
   $('endLearned').innerHTML = renderChips(); if (G.ess) $('endDrops').innerHTML += `<span class="muted" style="margin-left:10px">🔷 精華 +${G.ess}</span>`; if (G.heart) $('endDrops').innerHTML += `<span class="muted" style="margin-left:10px">💗 真心 +${G.heart}</span>`;
   $('endBtns').innerHTML = '<button class="btn primary" id="eAgain">再挑戰無盡</button><button class="btn" id="eBack">回主畫面</button>';
   $('eAgain').onclick = tryEndless; $('eBack').onclick = () => show('home');
@@ -6867,7 +6989,7 @@ function finish(win) {
     $('endSrc').innerHTML = '<span class="muted" style="font-size:12px">傷害來源（貢獻最高：' + SN[top] + '）</span>' + Object.keys(SN).map(k => `<div class="${k === top ? 'top' : ''}"><span>${SN[k]}</span><i><u style="width:${(G.dmgSrc[k] / tot * 100).toFixed(1)}%"></u></i><span>${Math.round(G.dmgSrc[k] / tot * 100)}%</span></div>`).join(''); renderWho(); }
   $('endStats').innerHTML = `<div><b data-n="${win ? MAXW : G.wave}">${win ? MAXW : G.wave}</b><span>抵達波數</span></div><div><b data-n="${G.kills}">${G.kills}</b><span>擊殺</span></div><div><b>${Object.keys(G.lv).length}</b><span>學得神技</span></div><div><b data-n="${gain}" data-p="+">+${gain}</b><span>金幣</span></div>`;
   { const els = [...$('endStats').querySelectorAll('b[data-n]')], t0 = performance.now(); const tick = now => { const k = Math.min(1, (now - t0) / 1000), e3 = 1 - Math.pow(1 - k, 3); els.forEach(b => { b.textContent = (b.dataset.p || '') + Math.round(+b.dataset.n * e3); }); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); setTimeout(() => els.forEach(b => { b.textContent = (b.dataset.p || '') + b.dataset.n; }), 1300); }
-  $('endDrops').innerHTML = G.drops.length ? '<span class="muted">獲得裝備</span>' + G.drops.map(id => { const g = GEAR_BY[id]; return `<img src="${gearUrl(g)}" title="${GRAR[g.r].n} ${g.brand} ${g.name}" alt="">`; }).join('') : '';
+  $('endDrops').innerHTML = (G.loot && G.loot.length) ? lootHTML() : '';
   $('endLearned').innerHTML = renderChips(); if (G.ess) $('endDrops').innerHTML += `<span class="muted" style="margin-left:10px">🔷 精華 +${G.ess}</span>`; if (G.heart) $('endDrops').innerHTML += `<span class="muted" style="margin-left:10px">💗 真心 +${G.heart}</span>`;
   const next = win && curStage < STAGES.length - 1;
   $('endBtns').innerHTML = (next ? '<button class="btn primary" id="eNext">下一關</button>' : '') +
@@ -6997,7 +7119,7 @@ $('setReset').onclick = () => {
   Object.keys(progress).forEach(k => delete progress[k]); Object.keys(DST).forEach(k => delete DST[k]);
   try { Object.keys(mchDone).forEach(k => delete mchDone[k]); } catch (e) {}
   lineup.length = 0; lineup.push('zeus');
-  Object.assign(save, { gold: 0, idleT: Date.now(), champ: 'garen', cl: {}, pl: {}, en: { v: EN_MAX, t: Date.now() }, claimed: {}, elite: {}, sel: 0, gear: {}, gearEq: {}, gearT: {}, gearSh: {}, own: { zeus: 1 }, pc: {}, ps: {}, pity: {}, tal: {}, awk: {}, assist: [], stat: {}, dq: {}, ach: {}, cown: { garen: 1 }, ccd: {}, tower: 0, cp: { own: {}, act: null }, evoN: {}, skMax: {}, rz: {}, gearQ: {}, gearQp: {}, gEss: 0, co: { own: {}, act: null }, endBest: 0, endCk: null, runCk: null, dia: 0, spdU: 0, spdP: false }); save.tk = { h: 0, c: 0, s: 0 }; save.sk = { adv: {}, sh: {}, pity: 0 }; spd2 = false; speed = 1; CMP_LOG.length = 0;
+  Object.assign(save, { gold: 0, idleT: Date.now(), champ: 'garen', cl: {}, pl: {}, en: { v: EN_MAX, t: Date.now() }, claimed: {}, elite: {}, sel: 0, gear: {}, gearEq: {}, gearT: {}, gearSh: {}, own: { zeus: 1 }, pc: {}, ps: {}, pity: {}, tal: {}, awk: {}, assist: [], stat: {}, dq: {}, ach: {}, cown: { garen: 1 }, ccd: {}, tower: 0, cp: { own: {}, act: null }, evoN: {}, skMax: {}, rz: {}, gearQ: {}, gearQp: {}, gearAx: {}, gearLk: {}, gEss: 0, co: { own: {}, act: null }, endBest: 0, endCk: null, runCk: null, dia: 0, spdU: 0, spdP: false }); save.tk = { h: 0, c: 0, s: 0 }; save.sk = { adv: {}, sh: {}, pity: 0 }; spd2 = false; speed = 1; CMP_LOG.length = 0;
   sel = 0; G = null; avatar = 'stick';
   Object.assign(DS, { setup: {}, clr: {}, best: {}, day: null }); pname = ''; Object.assign(RS, { best: {}, clr: {}, buff: {}, team: [], pair: {}, day: null }); renderName();
   store.set('cany.progress', progress); store.set('cany.lineup', lineup); persist();
@@ -10354,6 +10476,9 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a18', d: '2026-12-12', tag: '優化', t: '同部位裝備圖示差異化', ls: ['同一部位的裝備現在依套裝有不同色調，並有不同造型（角、翼、尖刺、寶石等），高稀有度另有星芒與火焰裝飾。'] },
+  { id: 'a17', d: '2026-12-12', tag: '新增', t: '隨機詞條・傳奇效果・裝備卡改版', ls: ['史詩以上裝備的詞條改為首次取得時隨機抽出（舊存檔裝備維持原詞條，直到重複取得）。', '重複取得史詩以上裝備會升 1 級並重擲詞條品質（取較高）。', '12 件傳說／神話裝備新增專屬傳奇效果，穿戴後於戰鬥中生效（副本與英靈試煉不適用）。', '裝備卡改為精簡版面：數值與詞條用標籤呈現，來歷文字改為點開才顯示。'] },
+  { id: 'a16', d: '2026-12-12', tag: '新增', t: '戰利品結算・裝備風味文字・戰場奇遇', ls: ['戰鬥結算畫面新增「戰利品結算」：依稀有度排序，標示新品／升級／分解，並與該欄位目前穿著的裝備比對戰力（▲／▼）。', '全部裝備新增一段來歷風味文字，顯示在裝備卡與結算畫面。', '每一章第 3 關第 8 波會觸發一次「戰場奇遇」劇情，二選一取得小獎勵（每章只觸發一次）。'] },
   { id: 'a15', d: '2026-12-12', tag: '新增', t: '賽季戰令・週常任務・活動商店', ls: ['「商店」頁新增「賽季戰令・活動商店」：30 級戰令分免費軌與進階軌，用賽季點數升級。', '賽季點數來自簽到、關卡戰鬥、通關、BOSS 副本等日常行為；每週還有 6 項週常任務，完成可得賽季點數與賽季幣。', '賽季幣可在活動商店兌換招募券、體力、金幣、鑽石與限定外觀，每項本賽季有購買上限。進階軌目前以 💎 解鎖。'] },
   { id: 'a14', d: '2026-12-11', tag: '更新', t: '奧義定格演出・英靈新技能', ls: ['英靈施放大招時，畫面會定格變暗約 1 秒，只有英靈本身發亮，之後才釋放大招。', '乞丐大劍、快樂風男、太陽盾后、星空聖女、機械球女、忍風護衛、幽冥鎖鏈、殺手之刃、沙漠鱷魚，各自新增戰鬥中機率觸發的專屬技能（跳斬、風牆、魔法陣、鎖鏈、刀扇、突襲等）。'] },
   { id: 'a13', d: '2026-12-11', tag: '修正', t: '修正擊殺殘影', ls: ['修正擊倒敵人後，原地留下一個大尺寸半透明人形的問題；現在敵人會被打飛出去，並且同時飛行的數量有上限，畫面更乾淨。'] },
@@ -10401,7 +10526,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v273', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v277', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
