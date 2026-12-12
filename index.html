@@ -734,6 +734,7 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
 .cmp .emb{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cc);color:#10131f;font-weight:900;display:grid;place-items:center}
 .cmp b{display:block;font-size:14px}.cmp small{display:block;font-size:11px;color:var(--mute)}.cmp em{font-style:normal;font-size:12px;color:#6ff0a8}.cmp em.loan{color:#ffc46a}
 .cmft{display:flex;align-items:center;justify-content:space-between;gap:8px}.cmft small{color:var(--mute);font-size:12px}
+#ssBody .btn{white-space:nowrap}#ssBody .fxc small{display:block}
 .fxc{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .fxc.on{border-color:var(--fc);box-shadow:0 0 14px rgba(255,255,255,.08)}
 .fxc .fxdot{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--fc) 45%,transparent 75%);box-shadow:0 0 14px var(--fc)}
@@ -965,6 +966,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
       <h3 class="pgh">商店</h3>
       <div class="shopbal"><span>🪙 金幣 <b id="shG">0</b></span><span>💎 鑽石 <b id="shS">0</b></span><span>💗 真心 <b id="shT">0</b></span><span>📘 前輩經驗 <b id="shR">0</b></span></div>
       <button class="raidcard" id="btnFx" style="border-color:#c9a0ff"><span class="rc-ico">✨</span><span class="rc-t"><b>特效商店</b><small id="shFxSub">氣場・刀光・擊殺特效</small></span><span class="rc-go">兌換 ›</span></button>
+      <button class="raidcard" id="btnSeason" style="border-color:#ffd24a"><span class="rc-ico">🏆</span><span class="rc-t"><b>賽季戰令・活動商店</b><small id="ssSub">戰令・週常・活動商店</small></span><span class="rc-go">前往 ›</span></button>
       <button class="raidcard" id="btnDia" style="border-color:#6ad8ff"><span class="rc-ico">💎</span><span class="rc-t"><b>鑽石商店</b><small id="diaSub">×2 加速・體力・抽獎券</small></span><span class="rc-go">購買 ›</span></button>
       <button class="raidcard" id="btnLook" style="border-color:#6ff0a8"><span class="rc-ico">👤</span><span class="rc-t"><b>我的外觀</b><small>查看並切換已裝備的特效</small></span><span class="rc-go">配置 ›</span></button>
       <button class="raidcard" id="btnShpCmp" style="border-color:#ff9ac0"><span class="rc-ico">💗</span><span class="rc-t"><b>伴侶商店</b><small>花束・甜點・寶石，使用「真心」購買</small></span><span class="rc-go">選購 ›</span></button>
@@ -1093,6 +1095,14 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <p class="sub">持有鑽石：<b id="diaHave" style="color:#6ad8ff">0</b>　鑽石可由兌換序號取得。</p>
     <div id="diaList" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="kmsg" id="diaMsg"></div>
+  </div>
+</div>
+<div class="overlay" id="ovSeason" hidden style="z-index:80">
+  <div class="sheet" style="max-width:560px">
+    <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">賽季戰令</h2><span class="pill">🎫 賽季幣 <b id="ssTok">0</b></span></div>
+    <div class="seg" id="ssTabs" style="display:flex;gap:6px;margin:8px 0"><button class="btn small primary" data-t="p">戰令</button><button class="btn small" data-t="w">週常任務</button><button class="btn small" data-t="s">活動商店</button></div>
+    <div id="ssBody"></div>
+    <div class="kmsg" id="ssMsg"></div>
   </div>
 </div>
 <div class="overlay" id="ovRedeem" hidden style="z-index:80">
@@ -1947,6 +1957,7 @@ function cmpB() {
 }
 function persist() {
   try { if (window.cloudDirty) window.cloudDirty(); } catch (e) {}
+  try { if (save.ss) store.set('cany.ss', save.ss); } catch (e) {}
   try { if (typeof refreshDots === 'function' && !$('scr-home').hidden) setTimeout(refreshDots, 0); } catch (e) {}
   store.set('cany.gold', save.gold); store.set('cany.assist', save.assist); store.set('cany.idleT', save.idleT); store.set('cany.champ', save.champ);
   store.set('cany.elite', save.elite); store.set('cany.cl', save.cl); store.set('cany.pl', save.pl); store.set('cany.en', save.en); store.set('cany.claimed', save.claimed); store.set('cany.sel', save.sel); store.set('cany.gear', save.gear); store.set('cany.gearEq', save.gearEq); store.set('cany.gearT', save.gearT); store.set('cany.gearSh', save.gearSh); store.set('cany.own', save.own); store.set('cany.pc', save.pc); store.set('cany.ps', save.ps); store.set('cany.pity', save.pity); store.set('cany.tal', save.tal); store.set('cany.awk', save.awk); store.set('cany.stat', save.stat); store.set('cany.dq', save.dq); store.set('cany.ach', save.ach); store.set('cany.cown', save.cown); store.set('cany.ccd', save.ccd); store.set('cany.tower', save.tower); store.set('cany.cp', save.cp); store.set('cany.evoN', save.evoN); store.set('cany.skMax', save.skMax); store.set('cany.rz', save.rz); store.set('cany.gearQ', save.gearQ); store.set('cany.gearQp', save.gearQp); store.set('cany.gEss', save.gEss); store.set('cany.co', save.co); store.set('cany.endBest', save.endBest); store.set('cany.endCk', save.endCk); store.set('cany.runCk', save.runCk); store.set('cany.dia', save.dia); store.set('cany.spdU', save.spdU); store.set('cany.spdP', save.spdP); store.set('cany.tk', save.tk); store.set('cany.ci', save.ci); store.set('cany.sk', save.sk);
@@ -2382,7 +2393,7 @@ function dqEnsure() {
   while (q.length < 4) { h = (h * 1664525 + 1013904223) >>> 0; const id = pool[h % pool.length]; if (!q.includes(id)) q.push(id); }
   save.dq = { d, q, p: {}, c: {}, all: 0 }; persist();
 }
-function bump(k, n = 1) { try { dqEnsure(); save.stat[k] = (+save.stat[k] || 0) + n; save.dq.p[k] = (+save.dq.p[k] || 0) + n; persist(); taskDot(); } catch (e) {} }
+function bump(k, n = 1) { try { dqEnsure(); save.stat[k] = (+save.stat[k] || 0) + n; save.dq.p[k] = (+save.dq.p[k] || 0) + n; try { ssBump(k, n); } catch (e) {} persist(); taskDot(); } catch (e) {} }
 const ACH = [
   { id: 'k1', n: '百戰新手', d: '累計擊殺 1,000 名敵人', f: () => +save.stat.kills || 0, goal: 1000, r: 1500 },
   { id: 'k2', n: '千軍辟易', d: '累計擊殺 10,000 名敵人', f: () => +save.stat.kills || 0, goal: 10000, r: 8000 },
@@ -9838,6 +9849,9 @@ $('diaList').onclick = e => { const b = e.target.closest('button[data-i]'); if (
   if ((save.dia || 0) < x.p) { $('diaMsg').textContent = '鑽石不足'; $('diaMsg').style.color = '#ff8a8a'; return; }
   save.dia -= x.p; x.fn(); persist(); SFX.drop && SFX.drop(2); $('diaMsg').textContent = `已購買「${x.n}」`; $('diaMsg').style.color = 'var(--gold)'; renderDia(); try { renderHome(); renderSpeed(); } catch (e) {} };
 $('btnDia').onclick = openDia; $('pillDia').onclick = openDia;
+$('btnSeason').onclick = () => { ssTab = 'p'; $('ssMsg').textContent = ''; ssRender(); $('ovSeason').hidden = false; };
+$('ssTabs').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) { ssTab = b.dataset.t; $('ssMsg').textContent = ''; ssRender(); } });
+$('ssBody').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (b && !b.disabled) ssAct(b); });
 /* ---- 序號兌換：新增序號只要在 RD_CODES 加一行（rep:1 = 可重複使用） ---- */
 const RD_CODES = {
   'WELCOME2026': { n: '新手見面禮', g: 20000, th: 5, tc: 5 },
@@ -10034,7 +10048,7 @@ function renderShp(kind) {
 $('shpList').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return; const kind = $('shpList').dataset.kind, it = SHP_ITEMS[kind].find(x => x.k === b.dataset.k), cur = kind === 'cmp' ? 'tr' : 'sr', n = +b.dataset.n, cost = it.p * n; if (SHP[cur] < cost) return; SHP[cur] -= cost; SHP.inv[it.k] = shpN(it.k) + n; shpSave(); SFX.drop && SFX.drop(1); toast(`${it.n} ×${n}`); renderShp(kind); });
 $('btnShpCmp').onclick = () => { renderShp('cmp'); $('ovShp').hidden = false; };
 $('btnShpCo').onclick = () => { renderShp('co'); $('ovShp').hidden = false; };
-function shopSync() { try { $('shT').textContent = SHP.tr.toLocaleString(); $('shR').textContent = SHP.sr.toLocaleString(); $('shG').textContent = save.gold.toLocaleString(); $('shS').textContent = (save.dia || 0).toLocaleString(); const eqN = Object.keys(FX_SLOTS).filter(k => CM.eq[k]).length; $('shFxSub').textContent = `已擁有 ${FX_ITEMS.filter(x => CM.own[x.id]).length}/${FX_ITEMS.length} 款・裝備 ${eqN}/3`; } catch (e) {} }
+function shopSync() { try { ssSync(); } catch (e) {} try { $('shT').textContent = SHP.tr.toLocaleString(); $('shR').textContent = SHP.sr.toLocaleString(); $('shG').textContent = save.gold.toLocaleString(); $('shS').textContent = (save.dia || 0).toLocaleString(); const eqN = Object.keys(FX_SLOTS).filter(k => CM.eq[k]).length; $('shFxSub').textContent = `已擁有 ${FX_ITEMS.filter(x => CM.own[x.id]).length}/${FX_ITEMS.length} 款・裝備 ${eqN}/3`; } catch (e) {} }
 setInterval(shopSync, 800); shopSync();
 $('fxBack').onclick = () => { $('ovFx').hidden = true; };
 
@@ -10340,6 +10354,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a15', d: '2026-12-12', tag: '新增', t: '賽季戰令・週常任務・活動商店', ls: ['「商店」頁新增「賽季戰令・活動商店」：30 級戰令分免費軌與進階軌，用賽季點數升級。', '賽季點數來自簽到、關卡戰鬥、通關、BOSS 副本等日常行為；每週還有 6 項週常任務，完成可得賽季點數與賽季幣。', '賽季幣可在活動商店兌換招募券、體力、金幣、鑽石與限定外觀，每項本賽季有購買上限。進階軌目前以 💎 解鎖。'] },
   { id: 'a14', d: '2026-12-11', tag: '更新', t: '奧義定格演出・英靈新技能', ls: ['英靈施放大招時，畫面會定格變暗約 1 秒，只有英靈本身發亮，之後才釋放大招。', '乞丐大劍、快樂風男、太陽盾后、星空聖女、機械球女、忍風護衛、幽冥鎖鏈、殺手之刃、沙漠鱷魚，各自新增戰鬥中機率觸發的專屬技能（跳斬、風牆、魔法陣、鎖鏈、刀扇、突襲等）。'] },
   { id: 'a13', d: '2026-12-11', tag: '修正', t: '修正擊殺殘影', ls: ['修正擊倒敵人後，原地留下一個大尺寸半透明人形的問題；現在敵人會被打飛出去，並且同時飛行的數量有上限，畫面更乾淨。'] },
   { id: 'a12', d: '2026-12-10', tag: '更新', t: '可用帳號名稱註冊', ls: ['註冊時可選擇「用帳號名稱」（英數字或底線，3–20 字）加密碼，不必填電子郵件。', '用帳號名稱註冊的帳號無法使用「忘記密碼」，請記好密碼；想保有找回功能請改用電子郵件註冊。', '登入畫面改以「帳號登入／註冊」為主；「紀錄碼」備份仍可在「設定」使用。'] },
@@ -10386,7 +10401,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v272', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v273', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -10683,6 +10698,97 @@ function kofFront() {
   const u = G.kof, a = clamp(u.t / .1, 0, 1) * (u.t > u.dur - .14 ? clamp((u.dur - u.t) / .14, 0, 1) : 1);
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .5 * a; try { drawPlayer(); } catch (e) {} ctx.restore();
   ctx.save(); ctx.globalAlpha = .7 * a * (u.t < .12 ? 1 - u.t / .12 : 0); ctx.fillStyle = '#fff'; ctx.fillRect(-W, -H, W * 3, H * 3); ctx.restore();
+}
+/* ---------- 賽季戰令・週常・活動商店 v273 ---------- */
+const SEASONS = [{ id: 's1', n: '裂隙初章', t0: '2026-12-11', t1: '2027-01-21', sub: '裂隙初開，沉睡的英靈陸續甦醒。' }];
+const SS_LV = 30, SS_PER = 180, SS_PREM = 200, SS_GRACE = 7;
+const ssDay = s => new Date(s + 'T00:00:00').getTime();
+function ssCur() { const now = Date.now(); for (const s of SEASONS) { const a = ssDay(s.t0), b = ssDay(s.t1) + 86400e3; if (now >= a && now < b + SS_GRACE * 86400e3) return Object.assign({}, s, { over: now >= b, end: b }); } return null; }
+const weekKey = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const WK_POOL = [
+  { id: 'k', n: '擊殺 2,500 名敵人', k: 'kills', goal: 2500, sp: 80, tok: 10, g: 8000 }, { id: 'c', n: '通關 6 個關卡', k: 'clears', goal: 6, sp: 80, tok: 10, g: 8000 },
+  { id: 'f', n: '進行 40 場關卡戰鬥', k: 'fights', goal: 40, sp: 100, tok: 15, g: 10000 }, { id: 'w', n: '累計擊退 150 波', k: 'waves', goal: 150, sp: 80, tok: 10, g: 8000 },
+  { id: 'u', n: '升級英靈或神人 10 次', k: 'ups', goal: 10, sp: 60, tok: 10, g: 6000 }, { id: 's', n: '每日簽到 5 天', k: 'sign', goal: 5, sp: 60, tok: 10, g: 6000 }
+];
+const SS_SP = { fights: [3, 20], clears: [8, 5], raid: [12, 1], duel: [12, 1], endl: [10, 1], tw: [10, 1], sign: [20, 1], idle: [5, 1], ups: [2, 5], pulls: [2, 5] };
+const SS_SHOP = [
+  { id: 'th', n: '神人券 ×1', ic: '🎫', p: 30, lim: 3, r: { h: 1 } }, { id: 'tc', n: '英靈券 ×1', ic: '🎟️', p: 30, lim: 3, r: { c: 1 } }, { id: 'ts', n: '神技招募券 ×1', ic: '📜', p: 30, lim: 3, r: { s: 1 } },
+  { id: 'en', n: '體力補給 +100', ic: '🔋', p: 15, lim: 5, r: { en: 100 } }, { id: 'gd', n: '金幣袋 20,000', ic: '🪙', p: 10, lim: 10, r: { g: 20000 } }, { id: 'dm', n: '鑽石 ×20', ic: '💎', p: 40, lim: 5, r: { d: 20 } },
+  { id: 'f1', n: '虹彩刀光（外觀）', ic: '✨', p: 120, lim: 1, fx: 's_rain' }, { id: 'f2', n: '虛空暗影（外觀）', ic: '🌀', p: 100, lim: 1, fx: 'a_void' }, { id: 'f3', n: '花瓣散落（外觀）', ic: '🌸', p: 80, lim: 1, fx: 'k_petal' }
+];
+function ssEns() {
+  const s = ssCur(); if (!s) return null; let o = save.ss; if (!o) o = save.ss = store.get('cany.ss', null);
+  if (!o || o.id !== s.id) o = save.ss = { id: s.id, sp: 0, f: {}, p: {}, prem: 0, tok: 0, buy: {}, wk: null, dc: null };
+  const wk = weekKey(); if (!o.wk || o.wk.k !== wk) o.wk = { k: wk, p: {}, c: {} };
+  if (!o.dc || o.dc.d !== dayKey()) o.dc = { d: dayKey(), c: {} };
+  return o;
+}
+const ssLv = o => Math.min(SS_LV, Math.floor((o.sp || 0) / SS_PER));
+function ssBump(k, n) {
+  const s = ssCur(); if (!s || s.over) return; const o = ssEns(); if (!o) return;
+  if (WK_POOL.some(w => w.k === k)) o.wk.p[k] = (o.wk.p[k] || 0) + n;
+  const r = SS_SP[k]; if (r) { const c = o.dc.c[k] || 0; if (c < r[1]) { o.dc.c[k] = c + 1; o.sp += r[0]; } }
+}
+function ssRew(L, pr) {
+  const r = {};
+  if (!pr) { r.g = 1500 + 250 * L; if (L % 5 === 0) r[['h', 'c', 's'][(L / 5 - 1) % 3]] = 1; if (L % 6 === 0) r.d = 30; if (L % 3 === 0) r.tok = 8; }
+  else { r.g = 4000 + 600 * L; if (L % 2 === 0) r.en = 40; if (L % 3 === 0) r.tok = 12; if (L % 5 === 0) { r.h = 1; r.c = 1; } if (L % 10 === 0) { r.s = 2; r.d = 40; } if (L === 15) r.fx = 'a_void'; if (L === 30) r.fx = 's_rain'; }
+  return r;
+}
+function ssTxt(r) {
+  const p = []; if (r.g) p.push(`金幣 ${r.g.toLocaleString()}`); if (r.d) p.push(`💎${r.d}`); if (r.h) p.push(`神人券×${r.h}`); if (r.c) p.push(`英靈券×${r.c}`); if (r.s) p.push(`神技券×${r.s}`);
+  if (r.en) p.push(`體力+${r.en}`); if (r.tok) p.push(`賽季幣×${r.tok}`); if (r.sp) p.push(`賽季點數+${r.sp}`); if (r.fx && FX_BY[r.fx]) p.push(`外觀「${FX_BY[r.fx].n}」`); return p.join('、');
+}
+function ssGrant(r) {
+  const o = save.ss; if (r.g) save.gold += r.g; if (r.d) save.dia = (save.dia || 0) + r.d; if (r.h) save.tk.h += r.h; if (r.c) save.tk.c += r.c; if (r.s) save.tk.s += r.s;
+  if (r.en) save.en.v = Math.min(EN_MAX * 2, save.en.v + r.en); if (r.tok) o.tok += r.tok; if (r.sp) o.sp += r.sp;
+  if (r.fx) { if (CM.own[r.fx]) save.dia = (save.dia || 0) + 60; else { CM.own[r.fx] = 1; cmSave(); } }
+}
+function ssClaimN() {
+  const s = ssCur(); if (!s) return 0; const o = ssEns(), lv = ssLv(o); let n = 0;
+  for (let L = 1; L <= lv; L++) { if (!o.f[L]) n++; if (o.prem && !o.p[L]) n++; }
+  WK_POOL.forEach(w => { if ((o.wk.p[w.k] || 0) >= w.goal && !o.wk.c[w.id]) n++; }); return n;
+}
+function ssSync() {
+  const el = $('ssSub'); if (!el) return; const s = ssCur(); if (!s) { el.textContent = '賽季準備中'; return; }
+  const o = ssEns(), n = ssClaimN(); el.textContent = `${s.n}・Lv ${ssLv(o)}・${n ? n + ' 項可領取' : '戰令・週常・活動商店'}`;
+}
+let ssTab = 'p';
+function ssRender() {
+  const box = $('ssBody'), s = ssCur(); if (!box) return;
+  if (!s) { box.innerHTML = '<p class="muted" style="margin:14px 0">賽季準備中，敬請期待下一季。</p>'; $('ssTok').textContent = '0'; return; }
+  const o = ssEns(), lv = ssLv(o), left = Math.max(0, Math.ceil((s.end - Date.now()) / 86400e3)); $('ssTok').textContent = (o.tok || 0).toLocaleString();
+  [...$('ssTabs').children].forEach(b => b.classList.toggle('primary', b.dataset.t === ssTab));
+  let h = `<div class="fxc" style="--fc:#ffd24a"><div class="grow"><b>${s.n}</b><small>${s.sub}<br>${s.over ? '賽季已結束：可領取未領獎勵、使用剩餘賽季幣' : '賽季剩餘 ' + left + ' 天'}</small></div></div>`;
+  if (ssTab === 'p') {
+    const pct = lv >= SS_LV ? 100 : ((o.sp % SS_PER) / SS_PER * 100);
+    h += `<div style="margin:6px 2px 10px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>等級 ${lv} / ${SS_LV}</b><span class="muted">賽季點數 ${o.sp.toLocaleString()}${lv >= SS_LV ? '（已滿級）' : '　距下一級 ' + (SS_PER - o.sp % SS_PER)}</span></div><div style="height:8px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:5px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#ffb04a,#ffd24a)"></i></div></div>`;
+    h += `<div style="display:flex;gap:8px;margin-bottom:10px">${o.prem ? '<span class="muted" style="align-self:center">✅ 已解鎖進階軌</span>' : `<button class="btn small primary" data-a="prem">解鎖進階軌（${SS_PREM} 💎）</button>`}<button class="btn small" data-a="all">一鍵領取</button></div>`;
+    for (let L = 1; L <= SS_LV; L++) {
+      const fr = ssRew(L, 0), pr = ssRew(L, 1), ok = L <= lv, bf = o.f[L] ? '<button class="btn small" disabled>已領</button>' : ok ? `<button class="btn small primary" data-a="f" data-l="${L}">領取</button>` : '<button class="btn small" disabled>未達成</button>',
+        bp = o.p[L] ? '<button class="btn small" disabled>已領</button>' : !o.prem ? '<button class="btn small" disabled>🔒進階</button>' : ok ? `<button class="btn small primary" data-a="p" data-l="${L}">領取</button>` : '<button class="btn small" disabled>未達成</button>';
+      h += `<div class="fxc" style="--fc:${ok ? '#ffd24a' : '#6a7390'}"><b style="min-width:42px">Lv ${L}</b><div class="grow"><small>免費：${ssTxt(fr)}</small><small style="color:#ffd9a0">進階：${ssTxt(pr)}</small></div><div style="display:flex;flex-direction:column;gap:4px;min-width:76px">${bf}${bp}</div></div>`;
+    }
+  } else if (ssTab === 'w') {
+    h += `<p class="muted" style="font-size:12px;margin:8px 2px">每週一凌晨重置。完成後領取賽季點數、賽季幣與金幣。</p>`;
+    WK_POOL.forEach(w => { const pv = Math.min(w.goal, o.wk.p[w.k] || 0), done = pv >= w.goal, got = o.wk.c[w.id];
+      h += `<div class="fxc" style="--fc:${done ? '#6ff0a8' : '#6a7390'}"><div class="grow"><b>${w.n}</b><small>進度 ${pv.toLocaleString()} / ${w.goal.toLocaleString()}　獎勵：賽季點數+${w.sp}、賽季幣×${w.tok}、金幣 ${w.g.toLocaleString()}</small></div>${got ? '<button class="btn small" disabled>已領</button>' : done ? `<button class="btn small primary" data-a="wk" data-id="${w.id}">領取</button>` : '<button class="btn small" disabled>進行中</button>'}</div>`; });
+  } else {
+    h += `<p class="muted" style="font-size:12px;margin:8px 2px">賽季幣來自週常任務與戰令獎勵。每項商品本賽季有購買上限。</p>`;
+    SS_SHOP.forEach(x => { const bought = o.buy[x.id] || 0, left2 = x.lim - bought, own = x.fx && CM.own[x.fx], dis = own || left2 <= 0 || (o.tok || 0) < x.p;
+      h += `<div class="fxc" style="--fc:#ffd24a"><span style="font-size:22px">${x.ic}</span><div class="grow"><b>${x.n}</b><small>${own ? '已擁有' : '本賽季剩餘 ' + left2 + ' / ' + x.lim}</small></div><button class="btn small ${dis ? '' : 'primary'}" data-a="buy" data-id="${x.id}" ${dis ? 'disabled' : ''}>${x.p} 🎫</button></div>`; });
+  }
+  box.innerHTML = h;
+}
+function ssMsg(t, bad) { const m = $('ssMsg'); m.textContent = t; m.style.color = bad ? '#ff8a8a' : 'var(--gold)'; }
+function ssAct(b) {
+  const s = ssCur(); if (!s) return; const o = ssEns(), lv = ssLv(o), a = b.dataset.a;
+  if (a === 'f' || a === 'p') { const L = +b.dataset.l, k = a === 'f' ? o.f : o.p; if (L > lv || k[L] || (a === 'p' && !o.prem)) return; k[L] = 1; const r = ssRew(L, a === 'p' ? 1 : 0); ssGrant(r); ssMsg('已領取：' + ssTxt(r)); }
+  else if (a === 'all') { let n = 0; const sum = {}; for (let L = 1; L <= lv; L++) { [[o.f, 0], [o.p, 1]].forEach(([k, pr]) => { if (k[L] || (pr && !o.prem)) return; k[L] = 1; n++; const r = ssRew(L, pr); ssGrant(r); for (const q in r) if (q !== 'fx') sum[q] = (sum[q] || 0) + r[q]; }); } if (!n) { ssMsg('目前沒有可領取的獎勵', 1); return; } ssMsg(`已領取 ${n} 項：` + ssTxt(sum)); }
+  else if (a === 'prem') { if (o.prem) return; if ((save.dia || 0) < SS_PREM) { ssMsg('鑽石不足', 1); return; } save.dia -= SS_PREM; o.prem = 1; ssMsg('已解鎖進階軌，已達成的等級可立即領取'); }
+  else if (a === 'wk') { const w = WK_POOL.find(x => x.id === b.dataset.id); if (!w || o.wk.c[w.id] || (o.wk.p[w.k] || 0) < w.goal) return; o.wk.c[w.id] = 1; const r = { sp: w.sp, tok: w.tok, g: w.g }; ssGrant(r); ssMsg('已領取：' + ssTxt(r)); }
+  else if (a === 'buy') { const x = SS_SHOP.find(q => q.id === b.dataset.id); if (!x) return; if ((o.buy[x.id] || 0) >= x.lim || (x.fx && CM.own[x.fx])) return; if ((o.tok || 0) < x.p) { ssMsg('賽季幣不足', 1); return; } o.tok -= x.p; o.buy[x.id] = (o.buy[x.id] || 0) + 1; if (x.fx) { CM.own[x.fx] = 1; cmSave(); ssMsg(`已兌換「${FX_BY[x.fx].n}」，可到「我的外觀」裝備`); } else { ssGrant(x.r); ssMsg('已兌換：' + x.n); } }
+  persist(); try { SFX.drop(2); } catch (e) {} ssRender(); ssSync(); try { shopSync(); } catch (e) {}
 }
 
 })();
