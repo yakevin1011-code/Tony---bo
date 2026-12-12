@@ -5257,9 +5257,9 @@ function dealDamage(e, raw, o = {}) {
       const v = e.dAcc, yy = GY - 56 * escale(e) - 4, dir = (Math.sign(e.x - PX) || 1) * (Math.random() < .75 ? 1 : -1);
       const fin = e.hp <= 0 && G.state === 'fight' && !G.queue.length && G.enemies.every(o => o.dead || o === e), exec = e.hp <= 0 && (fin || e.elite || e.boss); e.dAcc = 0; e.dLast = G.time;
       if (exec) fxText(e.x, yy - 10, Math.round(v), '#ff5a4a', clamp(30 + Math.sqrt(v) * 1.6, 36, 62), { sub: '處決', life: 1.1, rise: 80 });
-      else if (crit) fxText(e.x, yy - 6, Math.round(v), '#ffd24a', clamp(24 + Math.sqrt(v) * 1.5, 28, 52), { sub: '暴擊', life: 1, rise: 72 });
-      else if (e.boss || e.elite) fxText(e.x, yy, Math.round(v), '#ffffff', clamp(14 + Math.sqrt(v) * .8, 15, 26), { dx: dir * rand(18, 38), rise: 54, life: .6, sm: 1 });
-      else fxText(e.x, yy, Math.round(v), '#dfe8f6', clamp(10 + Math.sqrt(v) * .45, 11, 17), { dx: dir * rand(22, 46), rise: 46, life: .45, sm: 1 }); } }
+      else if (crit) fxText(e.x, yy - 6, Math.round(v), '#ffd24a', clamp(34 + Math.sqrt(v) * 1.7, 38, 66), { sub: '暴擊！', life: 1.2, rise: 84 });
+      else if (e.boss || e.elite) fxText(e.x, yy, Math.round(v), '#ffffff', clamp(11 + Math.sqrt(v) * .5, 12, 19), { dx: dir * rand(18, 38), rise: 50, life: .55, sm: 1 });
+      else fxText(e.x, yy, Math.round(v), '#dfe8f6', clamp(8 + Math.sqrt(v) * .3, 9, 13), { dx: dir * rand(22, 46), rise: 42, life: .4, sm: 1 }); } }
   if (e.hp <= 0) killEnemy(e);
 }
 function killEnemy(e) {
@@ -7771,7 +7771,6 @@ function skCue(id, x, y) {
   if (!G || !PASSIVE_BY[id]) return; const m = G.skCue || (G.skCue = {});
   if (G.time - (m[id] == null ? -9 : m[id]) < .9) return; m[id] = G.time;
   const p = PASSIVE_BY[id], ev = evo(EVO_OF[id]);
-  fxText(x, y, `${ev ? '★' : ''}${p.name}`, ev ? '#ffd24a' : SK_CC[p.cat], 32, { sub: SQN[p.q], life: 1.2 });
   const rc = ev ? '#ffd24a' : SK_CC[p.cat]; G.fx.push({ k: 'ring', x: PX, y: GY - 50, r0: 20, r1: 170, t: 0, life: .5, c: rc }); G.fx.push({ k: 'ring', x: PX, y: GY - 50, r0: 8, r1: 100, t: 0, life: .35, c: '#fff' });
 }
 function drawSkAuras() { if (!G || G.state === 'end') return; const m0 = LWM; ctx.save(); ctx.translate(PX, GY); ctx.scale(1.35, 1.35); ctx.translate(-PX, -GY); LWM = 1.5; try { drawSkAuras0(); } finally { LWM = m0; ctx.restore(); } }
@@ -10553,6 +10552,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a23', d: '2026-12-13', tag: '優化', t: '戰鬥畫面精簡', ls: ['戰鬥中不再浮出神技名稱文字（神技的光環與擴散特效保留）。', '普通傷害數字縮小、停留更短；暴擊數字加大、停留更久，更醒目。'] },
   { id: 'a22', d: '2026-12-12', tag: '新增', t: '劇情反應・章節開場・戰場環境事件', ls: ['每關開場後，出戰英靈會依章節與定位說出一句反應台詞；殘影登場的關卡，出戰的公主或神人會接話。', '每章第一次進入第 1 關時，播放章節開場過場畫面。', '約 20 個關卡新增環境事件（落雷、熔岩噴發、隕石、寒潮、毒霧）：先出現預警圈，之後落下，會同時波及敵人與你。'] },
   { id: 'a21', d: '2026-12-12', tag: '優化', t: '大招金屬撞擊音效', ls: ['英靈施放大招、畫面定格的瞬間，加入類似格鬥遊戲的金屬撞擊音；解凍時再加一聲利刃出鞘音。'] },
   { id: 'a20', d: '2026-12-12', tag: '新增', t: '主線劇情強化', ls: ['每關開場出現一句劇情對白，通關畫面也有一句收尾（70 關各自不同）。', '「殘影」在各章反覆登場，串起一條貫穿 14 章的伏筆。', 'BOSS 登場畫面新增專屬頭銜。'] },
@@ -10607,7 +10607,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v281', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v282', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
