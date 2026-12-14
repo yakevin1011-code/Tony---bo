@@ -941,6 +941,41 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   html:not(.bm) #scr-battle>.strip2{gap:12px}
   html:not(.bm) #scr-battle>.strip2 .rbtn.big{height:54px;border-radius:27px}
 }
+
+/* ===== 說明收進「!」按鈕（v289）===== */
+[data-info]{display:none!important}
+.ibtn{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(234,170,60,.14);color:var(--gold);font:900 15px/1 var(--f-disp,inherit);cursor:pointer;display:inline-grid;place-items:center;padding:0;margin:0 6px 0 2px}
+.ibtn:hover{background:rgba(234,170,60,.3)}
+#ovInfo{background:rgba(6,8,16,.88)!important;align-items:center}#ovInfo .sheet{background:#12162b;border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;max-width:480px;margin:auto}#ovInfo .sheet h2{font-size:20px;letter-spacing:.04em;margin:0}#ovInfo .panelhead{position:static;padding:0;margin-bottom:12px;background:none}
+.ifbody p{margin:0 0 10px;line-height:1.75;font-size:14px;color:#e8eaf6}
+.ifbody p:last-child{margin-bottom:0}
+#rdBody .rdsec>span,#dlBody .rdsec>span{display:none}
+
+/* ===== 名人堂：前三名主視覺（v289）===== */
+.hlpod{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end;margin:8px 0 12px}
+.pdc{position:relative;text-align:center;padding:12px 6px 10px;border-radius:12px;border:1.5px solid var(--bc,#8a8fa8);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(8,10,22,.9));box-shadow:0 0 18px -6px var(--cc);overflow:hidden}
+.pdc.p1{--bc:#ffd24a;padding-top:22px;background:linear-gradient(180deg,rgba(255,210,74,.22),rgba(8,10,22,.92));box-shadow:0 0 28px -4px #ffd24a}
+.pdc.p2{--bc:#cfd6e4}.pdc.p3{--bc:#d99a62}
+.pdc.me{outline:2px solid #6ff0a8}
+.pdc .crown{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:26px;font-style:normal;filter:drop-shadow(0 2px 6px rgba(255,210,74,.8));animation:crw 2s ease-in-out infinite alternate}
+@keyframes crw{to{transform:translateX(-50%) translateY(-3px) rotate(4deg)}}
+.pdm{font-size:20px;line-height:1}.p1 .pdm{font-size:26px}
+.pde{display:grid;place-items:center;margin:6px 0 4px}
+.pde .emb{width:54px;height:54px;font-size:26px;box-shadow:0 0 0 2px var(--bc),0 0 16px var(--cc)}
+.p1 .pde .emb{width:72px;height:72px;font-size:34px}
+.pdn{display:block;font-size:14px;margin:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p1 .pdn{font-size:16px;color:#ffd24a}
+.pdt{min-height:18px;margin:2px 0}
+.pdv{font-weight:900;font-size:16px;color:var(--gold);font-variant-numeric:tabular-nums}.p1 .pdv{font-size:19px}
+.pdv small{display:block;font-size:10px;font-weight:400;color:var(--mute);letter-spacing:.1em}
+.pdw{margin-top:8px;width:calc(100% - 8px);flex-direction:column;gap:3px;white-space:nowrap;border:1px solid var(--gold);background:rgba(234,170,60,.16);color:var(--gold);border-radius:99px;padding:6px 4px;font:800 13px/1 inherit;cursor:pointer;display:inline-flex;justify-content:center;align-items:center}
+.pdw em{font-style:normal;font-weight:700;color:#fff;font-size:12px}
+.pdw:active{transform:scale(.96)}.pdw.done{opacity:.55;border-color:var(--line);color:var(--mute)}
+.pdw.self{display:block;background:none;border-color:#6ff0a8;color:#6ff0a8;cursor:default}
+.pdc.wflash{animation:wfl .7s}
+@keyframes wfl{30%{box-shadow:0 0 40px 6px #ffd24a;transform:scale(1.04)}}
+.wfly{position:absolute;left:50%;top:40%;font-weight:900;font-size:20px;color:#ffd24a;text-shadow:0 2px 8px #000;animation:wfy 1.1s ease-out forwards;pointer-events:none}
+@keyframes wfy{to{transform:translate(-50%,-70px);opacity:0}}
+@media (max-width:420px){.pde .emb{width:44px;height:44px;font-size:21px}.p1 .pde .emb{width:58px;height:58px;font-size:28px}.pdv{font-size:13px}.p1 .pdv{font-size:15px}.pdn{font-size:12px}.p1 .pdn{font-size:14px}}
 </style>
 
 <div class="shell">
@@ -1111,7 +1146,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovChamps" hidden>
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">英靈</h2><span class="pill"><svg class="ic"><use href="#ic-coin"/></svg><span id="chGold">0</span></span></div>
-    <p class="sub">選一位英靈出戰。每位有被動和大招，戰鬥中怒氣集滿會自動放大招。通關關卡可解鎖新英靈，用金幣可升級（最高 60 級）。英靈的位置若和上陣神人相同，該神人技能冷卻 -15%。</p>
+    <p data-info class="sub">選一位英靈出戰。每位有被動和大招，戰鬥中怒氣集滿會自動放大招。通關關卡可解鎖新英靈，用金幣可升級（最高 60 級）。英靈的位置若和上陣神人相同，該神人技能冷卻 -15%。</p>
     <div id="chColBar" class="colBar"></div>
     <div class="btnrow" id="chBulk" style="flex-wrap:wrap;margin:6px 0"><button class="btn small primary" data-bulk="up">全員一鍵升級</button><button class="btn small primary" data-bulk="awk">全員一鍵覺醒</button><button class="btn small primary" data-bulk="tal">全員一鍵天賦</button><small id="chBulkMsg" class="muted" style="flex-basis:100%;font-size:12px"></small></div>
     <div class="fbar" id="chFilter"></div>
@@ -1121,7 +1156,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovHeroes" hidden>
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">神人</h2><span class="muted" id="heroCount"></span></div>
-    <p class="sub">每次只能派一位神人上陣，提供一招主動技能，戰鬥中自動施放。用金幣升級可提高威力並縮短冷卻；用同名卡片進階（最高 ★5）可提高威力、縮短冷卻與等級上限（基礎 20 級，每顆星 +2，最高 30 級）。</p>
+    <p data-info class="sub">每次只能派一位神人上陣，提供一招主動技能，戰鬥中自動施放。用金幣升級可提高威力並縮短冷卻；用同名卡片進階（最高 ★5）可提高威力、縮短冷卻與等級上限（基礎 20 級，每顆星 +2，最高 30 級）。</p>
     <div id="colBar" class="colBar"></div>
     <div class="btnrow" id="heroBulk" style="flex-wrap:wrap;margin:6px 0"><button class="btn small primary" data-bulk="star">全員一鍵進階</button><button class="btn small primary" data-bulk="up">全員一鍵升級</button><small id="heroBulkMsg" class="muted" style="flex-basis:100%;font-size:12px"></small></div>
     <div class="fbar" id="heroFilter"></div>
@@ -1131,7 +1166,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovCodex" hidden>
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">神技圖鑑</h2></div>
-    <p class="sub">神技分為符印、術式、神器三類，各 8 種。每波結束三選一，重複選會升級，最高 5 級。同一類的神技等級合計達 3 / 6 / 10 級會觸發共鳴加成。　神技分「普通／稀有／史詩」三種品質，品質越高效果與傷害越強；用「神技招募券」到招募頁招募神技碎片，再升級進階強化（★1～5）進一步提高威力。另有 25 種「神技突破」：單一神技升到 5 級後，三選一會出現金色突破卡，突破後該神技成為超神技並獲得額外強化。</p>
+    <p data-info class="sub">神技分為符印、術式、神器三類，各 8 種。每波結束三選一，重複選會升級，最高 5 級。同一類的神技等級合計達 3 / 6 / 10 級會觸發共鳴加成。　神技分「普通／稀有／史詩」三種品質，品質越高效果與傷害越強；用「神技招募券」到招募頁招募神技碎片，再升級進階強化（★1～5）進一步提高威力。另有 25 種「神技突破」：單一神技升到 5 級後，三選一會出現金色突破卡，突破後該神技成為超神技並獲得額外強化。</p>
     <div id="cdxBody"></div>
   </div>
 </div>
@@ -1227,7 +1262,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovGear" hidden>
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">傳奇裝備</h2></div>
-    <p class="sub">掉落來源：首領約 8%、精英約 1%、一般小怪極低（第 10、20 波的破防菁英必掉）。史詩以上的裝備帶有詞條，每件有「品質」（80%～120%），重複獲得會升 1 級並重擲品質（取較高）；普通、稀有重複掉落會分解成 🔷 精華。精華可強化（Lv1–9）或重鑄詞條品質；Lv10 起用金幣強化，滿級 Lv30 後累積進階碎片，最多進階 ★3（每★ 效果 +10%）。同品牌裝備湊 2／3／4 件（最多 6 件）可啟用套裝加成。</p>
+    <p data-info class="sub">掉落來源：首領約 8%、精英約 1%、一般小怪極低（第 10、20 波的破防菁英必掉）。史詩以上的裝備帶有詞條，每件有「品質」（80%～120%），重複獲得會升 1 級並重擲品質（取較高）；普通、稀有重複掉落會分解成 🔷 精華。精華可強化（Lv1–9）或重鑄詞條品質；Lv10 起用金幣強化，滿級 Lv30 後累積進階碎片，最多進階 ★3（每★ 效果 +10%）。同品牌裝備湊 2／3／4 件（最多 6 件）可啟用套裝加成。</p>
     <div class="btnrow" style="margin:0 0 12px"><button class="btn primary" id="gearBest">一鍵裝備最強</button><button class="btn" id="gearAll">一鍵強化／進階</button><span class="muted" id="gearBestMsg" style="align-self:center;font-size:13px"></span></div>
     <div id="gearCol" class="colBar"></div>
     <div class="gslots" id="gearSlots"></div>
@@ -1266,7 +1301,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovTwH" hidden style="background:#0b0d16">
   <div class="sheet" style="max-width:520px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow" id="thTitle">選擇神人</h2></div>
-    <p class="sub" id="thSub"></p>
+    <p class="sub" data-info id="thSub"></p>
     <div id="thList" class="plgrid"></div>
     <button class="btn" id="thClear" style="margin-top:10px">取消搭配</button>
   </div>
@@ -1290,23 +1325,23 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovCmp" hidden style="background:#0b0d16">
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">公主伴侶</h2><span class="pill"><svg class="ic"><use href="#ic-coin"/></svg><span id="cmGold">0</span></span></div>
-    <p class="sub" id="cmSub"></p>
+    <p class="sub" data-info id="cmSub"></p>
     <div id="cmList"></div>
   </div>
 </div>
 <div class="overlay" id="ovShp" hidden style="background:#0b0d16">
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow" id="shpTitle">商店</h2><span class="pill" id="shpBal"></span></div>
-    <p class="sub" id="shpSub"></p>
+    <p class="sub" data-info id="shpSub"></p>
     <div id="shpList"></div>
   </div>
 </div>
 <div class="overlay" id="ovCoach" hidden style="background:#0b0d16">
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">軍師團</h2><span class="pill"><svg class="ic"><use href="#ic-coin"/></svg><span id="coGold">0</span></span></div>
-    <p class="sub" id="coSub"></p>
+    <p class="sub" data-info id="coSub"></p>
     <div id="coList"></div>
-    <p class="sub" style="font-size:12px;margin-top:6px">軍師的戰績取自公開資料；加成與戰術為遊戲設定，與真人無關。</p>
+    <p data-info class="sub" style="font-size:12px;margin-top:6px">軍師的戰績取自公開資料；加成與戰術為遊戲設定，與真人無關。</p>
   </div>
 </div>
 <div class="overlay" id="ovEndRes" hidden style="background:rgba(6,6,14,.92)">
@@ -1362,18 +1397,19 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div id="hlBody"></div>
   </div>
 </div>
+<div class="overlay" id="ovInfo" hidden style="z-index:75;background:rgba(8,9,15,.78)"><div class="sheet" style="max-width:480px"><div class="panelhead"><h2 class="grow" id="ifTitle">說明</h2><button class="btn small" id="ifOk">知道了</button></div><div id="ifBody" class="ifbody"></div></div></div>
 <div class="overlay" id="ovSkip" hidden style="z-index:70"><div class="sheet" style="max-width:420px;text-align:center"><h2 id="skTitle">略過戰鬥</h2><div id="skBody" style="margin:10px 0 16px;line-height:1.7"></div><button class="btn primary" id="skOk">確定</button></div></div>
 <div class="overlay" id="ovCm" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">委託任務</h2><button class="btn small" id="cmLook">我的外觀</button><button class="btn small primary" id="cmShop">特效商店</button></div>
-    <p class="sub" id="cmSub2" style="margin:4px 0"></p>
+    <p class="sub" data-info id="cmSub2" style="margin:4px 0"></p>
     <div id="cmqList"></div>
   </div>
 </div>
 <div class="overlay" id="ovTrial" hidden>
   <div class="sheet" style="max-width:600px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">英靈試用副本</h2></div>
-    <p class="sub" style="margin:4px 0">場上只有<b>一個木人</b>：不會死（血條扣完自動回滿）、不反擊、沒有波數、不用選神技。未擁有的英靈也能試，<b>無獎勵、不改動存檔</b>；未擁有者以 Lv30 出借、神人以 3★ 借調。</p>
+    <p data-info class="sub" style="margin:4px 0">場上只有<b>一個木人</b>：不會死（血條扣完自動回滿）、不反擊、沒有波數、不用選神技。未擁有的英靈也能試，<b>無獎勵、不改動存檔</b>；未擁有者以 Lv30 出借、神人以 3★ 借調。</p>
     <div class="trh">① 選英靈</div><div id="trChamps" class="trgrid"></div>
     <div class="trh">② 選神人</div><div id="trHeroes" class="trgrid trh2"></div>
         <div class="trgo"><span id="trSel" class="muted"></span><button class="btn primary" id="trGo">開始試用</button></div>
@@ -1382,14 +1418,14 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovLook" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">我的外觀</h2><button class="btn small primary" id="lkShop">特效商店</button></div>
-    <p class="sub" style="margin:4px 0" id="lkSub"></p>
+    <p class="sub" data-info style="margin:4px 0" id="lkSub"></p>
     <div id="lkBody"></div>
   </div>
 </div>
 <div class="overlay" id="ovFx" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small" id="fxBack">← 返回</button><h2 class="grow">特效商店</h2><button class="btn small" id="fxLook">我的外觀</button><span class="pill">💎 <span id="fxShard">0</span></span></div>
-    <p class="sub" style="margin:4px 0">用「鑽石」購買戰鬥特效。每個欄位可各裝備一款，只改外觀、不影響戰力。</p>
+    <p data-info class="sub" style="margin:4px 0">用「鑽石」購買戰鬥特效。每個欄位可各裝備一款，只改外觀、不影響戰力。</p>
     <div id="fxTabs" style="display:flex;gap:8px;margin:6px 0"></div>
     <div id="fxList"></div>
   </div>
@@ -1397,7 +1433,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovRaid" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">BOSS 副本</h2><button class="btn small kitOpen primary">神技配置</button><span class="muted" id="rdGold"></span></div>
-    <p class="sub" style="margin:4px 0">限時團戰：最多 5 名英靈同場，第 1 位由你操控、其餘 AI 自動輸出（BOSS 的攻擊會隨機落在隊員身上）；操控者倒下後可改控下一位。<b style="color:var(--gold)">完成尾刀的英靈</b>可獲得 60 分鐘強力祝福（一般關卡出戰時生效）。</p>
+    <p data-info class="sub">【出戰隊伍】最多 5 名英靈；第 1 位由你操控，其餘 AI 同場輸出；操控者倒下可改控下一位。</p><p data-info class="sub">【神人搭配】每位英靈可指定專屬神人；與英靈同路線冷卻 -12%，未指定則用主畫面出戰神人。</p><p data-info class="sub">【略過戰鬥】已討伐過的 Boss，<b>每日只能略過 1 次</b>：消耗 1 次挑戰次數，領一般獎勵（金幣）並取得祝福（授予隊伍第 1 位英靈）。其餘次數需親自挑戰。</p><p data-info class="sub" style="margin:4px 0">限時團戰：最多 5 名英靈同場，第 1 位由你操控、其餘 AI 自動輸出（BOSS 的攻擊會隨機落在隊員身上）；操控者倒下後可改控下一位。<b style="color:var(--gold)">完成尾刀的英靈</b>可獲得 60 分鐘強力祝福（一般關卡出戰時生效）。</p>
     <div id="rdTabs"></div>
     <div id="rdBody"></div>
   </div>
@@ -1405,7 +1441,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovKit" hidden style="z-index:80">
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">副本神技配置</h2></div>
-    <p class="sub" style="margin:4px 0">BOSS 副本與冠軍挑戰共用這一組神技，開戰前先配好，會套用在每一位上場的英靈身上。點數有限，請自行取捨。</p>
+    <p data-info class="sub" style="margin:4px 0">BOSS 副本與冠軍挑戰共用這一組神技，開戰前先配好，會套用在每一位上場的英靈身上。點數有限，請自行取捨。</p>
     <div class="kithead" id="kitHead"></div>
     <div class="btnrow" style="margin:6px 0"><button class="btn small" id="kitDef">重置為預設</button><button class="btn small" id="kitClr">全部清空</button></div>
     <div class="btnrow" style="margin:6px 0;flex-wrap:wrap"><span class="muted" style="align-self:center;font-size:12px">新手推薦配置：</span><button class="btn small primary" data-kp="bal">均衡</button><button class="btn small primary" data-kp="atk">高輸出</button><button class="btn small primary" data-kp="def">高生存</button><span class="muted" id="kitPMsg" style="align-self:center;font-size:12px"></span></div>
@@ -1415,7 +1451,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovDuel" hidden>
   <div class="sheet" style="max-width:600px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">冠軍挑戰</h2><button class="btn small kitOpen primary">神技配置</button><span class="muted" id="dlGold"></span></div>
-    <p class="sub" style="margin:4px 0">挑戰歷屆天穹盃冠軍戰隊：五個位置各派一位英靈與神人，依序單挑，先拿 3 勝者獲勝。需依序擊敗 拂曉軍團 → 白星軍團 → 赤焰王朝 → 銀鋒戰隊 → 絕對王座 才會解鎖下一隊。</p>
+    <p data-info class="sub">【對戰組合】每位置各派 1 位英靈＋1 位神人（英靈★＝符合該位置；神人★＝與所選英靈同路線，冷卻 -12%）。</p><p data-info class="sub">【略過戰鬥】已擊敗的戰隊，<b>每日只能略過 1 次</b>：消耗 1 次挑戰次數，領重複挑戰獎勵（40%）。其餘次數需親自挑戰。</p><p data-info class="sub" style="margin:4px 0">挑戰歷屆天穹盃冠軍戰隊：五個位置各派一位英靈與神人，依序單挑，先拿 3 勝者獲勝。需依序擊敗 拂曉軍團 → 白星軍團 → 赤焰王朝 → 銀鋒戰隊 → 絕對王座 才會解鎖下一隊。</p>
     <div id="dlTabs"></div>
     <div id="dlBody"></div>
   </div>
@@ -1430,16 +1466,17 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovGrow" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">養成建議</h2><span class="muted" id="grGold"></span></div>
+    <p data-info class="sub">排序規則：出戰中的對象優先，成本越低效益越高（效益＝重要度 ÷ 每千金幣），前三名最划算。「免費可做」會列出天賦、進階、裝備、委託與副本略過等不需金幣的事項。</p>
     <div id="grBody"></div>
   </div>
 </div>
 <div class="overlay" id="ovSign" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">每日簽到</h2><span class="muted" id="sgTk"></span></div>
-    <p class="sub" id="sgSub"></p>
+    <p class="sub" data-info id="sgSub"></p>
     <div class="sgg" id="sgGrid"></div>
     <div class="btnrow"><button class="btn primary" id="sgBtn">今日簽到</button></div>
-    <p class="muted" style="font-size:12px;margin:10px 0 0">每天簽到 1 次，7 天一輪；中斷不會重置進度。招募券也可從每日任務、成就與掛機寶箱（低機率）取得。</p>
+    <p data-info class="muted" style="font-size:12px;margin:10px 0 0">每天簽到 1 次，7 天一輪；中斷不會重置進度。招募券也可從每日任務、成就與掛機寶箱（低機率）取得。</p>
   </div>
 </div>
 <div class="overlay" id="ovTask" hidden>
@@ -1452,7 +1489,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovAwake" hidden>
   <div class="sheet" style="max-width:560px;background:#0e0f1e;min-height:100%">
     <div class="panelhead"><button class="btn small js-closeA">← 返回</button><h2 class="grow" id="awTitle">覺醒</h2><span class="muted" id="awGold"></span></div>
-    <p class="sub" id="awSub"></p>
+    <p class="sub" data-info id="awSub"></p>
     <div id="awList"></div>
     <div class="btnrow"><button class="btn primary" id="awGo" style="min-height:48px;font-size:16px;width:100%"></button></div>
     <div class="btnrow"><button class="btn small" id="awAll" style="width:100%">一鍵覺醒（連續覺醒到條件不足為止）</button></div>
@@ -1461,7 +1498,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovTalent" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-closeT">← 返回</button><h2 class="grow" id="tlTitle">天賦</h2><span class="muted" id="tlGold"></span></div>
-    <p class="sub" id="tlSub"></p>
+    <p class="sub" data-info id="tlSub"></p>
     <div id="tlList"></div>
     <div class="seg" id="tlPre" style="margin:8px 0 4px;display:flex;flex-wrap:wrap"></div>
     <div class="btnrow"><button class="btn small primary" id="tlRec">分配剩餘點數</button><button class="btn small" id="tlRedo"></button><button class="btn small danger" id="tlReset"></button></div>
@@ -2734,6 +2771,15 @@ function growItems() {
   const as = assistIds(); if (HEROES.some(h => save.own[h.id] && h.id !== hs) && as.some((x, i) => asOpen(i) && !x)) free.push({ t: '還有助陣神人欄位空著', d: '一鍵自動配置助陣', b: '配置', run0: () => { assistAuto(); persist(); } });
   PASSIVES.filter(p => skAdv(p.id) < 5 && (+save.sk.sh[p.id] || 0) >= skCost(p.id)).sort((x, y) => y.q - x.q).slice(0, 6).forEach(p => { const st = skAdv(p.id); free.push({ t: `神技 ${p.name} 可進階 ★${st + 1}`, d: `${SQN[p.q]}・碎片已足夠（${+save.sk.sh[p.id] || 0}/${skCost(p.id)}）${SK_AB[st + 1] > SK_AB[st] ? '，等效等級 +1' : ''}，免費進階`, b: '進階', run0: () => skUpgrade(p.id) }); });
   if (save.tk.s > 0) free.push({ t: `有 ${save.tk.s} 張神技招募券未使用`, d: '招募神技碎片，用來進階強化神技', b: '前往', go: () => { rcMode = 'skill'; openPanel('ovRecruit'); } });
+  /* ---- 近期調整相關建議 ---- */
+  try {
+    Object.keys(GEAR_LG).forEach(id => { const g = GEAR_BY[id]; if (g && gearLv(id) > 0 && !lgEq(id)) free.push({ t: `傳說裝備「${g.name}」尚未裝備`, d: `帶有傳說能力【${GEAR_LG[id].n}】：${GEAR_LG[id].d}（副本與委託中不生效）`, b: '前往', go: () => openPanel('ovGear') }); });
+    if (gateOpen('cm')) { cmRoll(); const ok = CM.list.filter(x => !x.done && save.cown[x.champ] && save.own[x.hero]).length, lack = CM.list.filter(x => !x.done && !(save.cown[x.champ] && save.own[x.hero])).length;
+      if (ok) free.push({ t: `${ok} 張委託可以接受`, d: '已擁有指定的英靈與神人，完成可得金幣；全部完成再加碼 5,000', b: '前往', go: () => openCm() });
+      if (lack) free.push({ t: `${lack} 張委託缺少指定英靈或神人`, d: '委託不再借調，需自行擁有；到招募抽取後即可接受', b: '招募', go: () => { openPanel('ovRecruit'); } }); }
+    if (gateOpen('raid')) { const R = RAIDS.find(r => RS.clr[r.id] > 0 && raidLeft(r.id) > 0 && raidSkLeft(r.id) > 0); if (R) free.push({ t: `${R.short} 今日可略過 1 次`, d: '已討伐的 Boss 每日只能略過一次（領金幣與尾刀祝福），其餘次數需親自挑戰', b: '前往', go: () => { rdTab = R.id; renderRaid(); $('ovRaid').hidden = false; } }); }
+    if (gateOpen('duel')) { const T = DUEL_TEAMS.find(t => DS.clr[t.id] && dlOpen(t.id) && dlLeft(t.id) > 0 && dlSkLeft(t.id) > 0); if (T) free.push({ t: `${T.name} 今日可略過 1 次`, d: '已擊敗的戰隊每日只能略過一次（40% 獎勵），其餘次數需親自挑戰', b: '前往', go: () => { dlTab = T.id; renderDuel(); $('ovDuel').hidden = false; } }); }
+  } catch (e) {}
   gold.forEach(x => { x.sc = x.cost > 0 ? x.w / (x.cost / 1000) : 0; });
   gold.sort((a, b) => b.sc - a.sc);
   return { free, gold };
@@ -2746,7 +2792,7 @@ function renderGrow() {
   const frH = free.length ? free.map((x, i) => `<div class="grow-row"><span class="rk fr">免</span><div class="grow"><b>${x.t}</b><small>${x.d}</small></div><button class="btn small primary" data-f="${i}">${x.b}</button></div>`).join('') : '<p class="muted" style="font-size:13px">目前沒有免費可領的項目，做得很好。</p>';
   const row = (x, i, af) => `<div class="grow-row ${i < 3 && af ? 'top' : ''}"><span class="rk">${af ? i + 1 : '…'}</span><div class="grow"><b>${x.t}</b><small>${x.d}・${x.cost.toLocaleString()} 金幣${af ? '' : `（還差 ${(x.cost - save.gold).toLocaleString()}）`}</small></div>` + (af ? `<button class="btn small primary" data-g="${gold.indexOf(x)}">${x.b}</button>` : x.go ? `<button class="btn small" data-g="${gold.indexOf(x)}">${x.b}</button>` : '') + '</div>';
   $('grBody').innerHTML = `<div class="gsum"><span>可用金幣<b>${save.gold.toLocaleString()}</b></span><span>免費項目<b>${free.length}</b></span><span>現在買得起的升級<b>${can.length}</b></span></div>
-    <p class="muted" style="font-size:12px;margin:0">排序規則：出戰中的對象優先，成本越低效益越高（效益＝重要度 ÷ 每千金幣）。前三名為最划算。</p>
+    
     <div class="gsec">① 免費可做</div>${frH}
     <div class="gsec">② 現在就能花（依划算度排序）</div>${can.length ? can.slice(0, 10).map((x, i) => row(x, i, true)).join('') : '<p class="muted" style="font-size:13px">金幣不足以升級任何項目，先去關卡刷金幣吧。</p>'}
     ${need.length ? `<div class="gsec">③ 存錢目標</div>` + need.slice(0, 5).map((x, i) => row(x, i, false)).join('') : ''}
@@ -4154,6 +4200,7 @@ function raidSay(kind, who) {
 }
 function raidDayKey() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 function raidLeft(id) { if (!RS.day || RS.day.d !== raidDayKey()) RS.day = { d: raidDayKey(), n: {} }; return Math.max(0, RAID_DAILY - (RS.day.n[id] || 0)); }
+function raidSkLeft(id) { raidLeft(id); return Math.max(0, 1 - ((RS.day.s || {})[id] || 0)); }
 function raidUse(id) { bump('raid', 1); raidLeft(id); RS.day.n[id] = (RS.day.n[id] || 0) + 1; rsSave(); }
 const heroPowOf = id => HERO_BY[id] && save.own[id] ? plv(id) * 120 + hstar(id) * 300 : 0;
 let DUEL_CUR = null;
@@ -4529,7 +4576,7 @@ function renderRaid() {
     <div class="rdsec"><b>英靈名單</b><span>點選加入／取消（依戰力排序）</span></div>
     <div class="rdpool2">${own.map(c => { const k = tm.indexOf(c.id), b = raidBuffOf(c.id); return `<button class="rdcp ${k >= 0 ? 'on' : ''}" data-c="${c.id}" style="--cc:${c.color}">${k >= 0 ? `<u>${k + 1}</u>` : ''}<span class="emb ${chK(c)}">${chL(c)}</span><b>${c.name}</b><small>Lv${champLv(c.id)}・戰力 ${champPow(c.id).toLocaleString()}</small>${b ? '<i class="bl">祝福中</i>' : ''}</button>`; }).join('')}</div>
     ${bf.length ? `<div class="rdsec"><b>目前生效的尾刀祝福</b></div>` + bf.map(x => `<div class="grow-row"><span class="rk">★</span><div class="grow"><b>${CHAMP_BY[x.id].name}・${x.b.R.buff.n}</b><small>${x.b.R.buff.d}　剩餘 ${Math.ceil((x.b.until - Date.now()) / 60000)} 分鐘</small></div></div>`).join('') : ''}
-    <div class="rdbar"><button class="btn primary" id="rdGo" ${tm.length && left ? '' : 'disabled'}>${left ? `⚔ 開始挑戰 ${R.short}（今日剩 ${left} 次）` : '今日次數已用完・明日重置'}</button>${RS.clr[R.id] ? `<button class="btn" id="rdSkip" ${left ? '' : 'disabled'}>⏭ 略過戰鬥</button><button class="btn" id="rdSkipAll" ${left > 1 ? '' : 'disabled'}>⏭ 略過全部 ×${left}</button>` : ''}</div>${RS.clr[R.id] ? '<p class="muted" style="font-size:12px;margin:6px 2px">已討伐過的 Boss 可直接略過戰鬥：消耗次數、領一般獎勵（金幣）並取得 Buff（授予隊伍第一位英靈）。</p>' : ''}`;
+    <div class="rdbar"><button class="btn primary" id="rdGo" ${tm.length && left ? '' : 'disabled'}>${left ? `⚔ 開始挑戰 ${R.short}（今日剩 ${left} 次）` : '今日次數已用完・明日重置'}</button>${RS.clr[R.id] ? `<button class="btn" id="rdSkip" ${left && raidSkLeft(R.id) ? '' : 'disabled'}>⏭ 略過戰鬥（今日 ${raidSkLeft(R.id)}/1）</button>` : ''}</div>`;
 }
 $('rdTabs').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (!b) return; rdTab = b.dataset.r; SFX.click(); renderRaid(); });
 $('rdBody').addEventListener('click', e => {
@@ -4539,7 +4586,7 @@ $('rdBody').addEventListener('click', e => {
   else if (b.id === 'rdAuto') { raidAutoTeam(); SFX.click(); toast('已自動配置 5 名英靈與神人'); }
   else if (b.id === 'rdClr') { RS.team = []; SFX.click(); }
   else if (b.id === 'rdGo') { rsSave(); startRaid(rdTab); return; }
-  else if (b.id === 'rdSkip' || b.id === 'rdSkipAll') { raidSkip(rdTab, b.id === 'rdSkipAll'); return; }
+  else if (b.id === 'rdSkip') { raidSkip(rdTab); return; }
   rsSave(); renderRaid();
 });
 $('rdBody').addEventListener('change', e => { const sel = e.target.closest('select[data-p]'); if (!sel) return; RS.pair[sel.dataset.p] = sel.value || null; rsSave(); SFX.click(); renderRaid(); });
@@ -4581,6 +4628,7 @@ RAID_LN.duel = { intro: ['讓我看看你的實力。'], idle: ['就這樣？', 
 const DS = Object.assign({ setup: {}, clr: {}, best: {}, day: null }, store.get('cany.duel', {}) || {});
 const dsSave = () => store.set('cany.duel', DS);
 function dlLeft(id) { if (!DS.day || DS.day.d !== raidDayKey()) DS.day = { d: raidDayKey(), n: {} }; return Math.max(0, DUEL_DAILY - (DS.day.n[id] || 0)); }
+function dlSkLeft(id) { dlLeft(id); return Math.max(0, 1 - ((DS.day.s || {})[id] || 0)); }
 function dlUse(id) { bump('duel', 1); dlLeft(id); DS.day.n[id] = (DS.day.n[id] || 0) + 1; dsSave(); }
 const dlOpen = id => { const i = DUEL_TEAMS.findIndex(t => t.id === id); return i <= 0 || !!DS.clr[DUEL_TEAMS[i - 1].id]; };
 function dlSetup() { return [0, 1, 2, 3, 4].map(i => DS.setup[i] || {}); }
@@ -4677,7 +4725,7 @@ function renderDuel() {
     <div class="dlrows">${rows}</div>
     <div class="btnrow" style="margin:8px 0"><button class="btn small" id="dlAuto">⚡ 自動配置</button></div>
     <details class="dlroster"><summary>冠軍名冊（全部選手與英靈）</summary>${roster}<p class="muted" style="margin:6px 0 0;font-size:12px">標示「未開放」者為冠軍戰隊專屬，暫不開放招募。</p></details>
-    <div class="rdbar"><button class="btn primary" id="dlGo" ${open && left ? '' : 'disabled'}>${!open ? `🔒 需先擊敗 ${prev.name}` : left ? `⚔ 挑戰 ${T.name}（今日剩 ${left} 次）` : '今日次數已用完・明日重置'}</button>${DS.clr[T.id] ? `<button class="btn" id="dlSkip" ${open && left ? '' : 'disabled'}>⏭ 略過戰鬥</button><button class="btn" id="dlSkipAll" ${open && left > 1 ? '' : 'disabled'}>⏭ 略過全部 ×${left}</button>` : ''}</div>${DS.clr[T.id] ? '<p class="muted" style="font-size:12px;margin:6px 2px">已擊敗的戰隊可略過戰鬥：消耗次數，領重複挑戰獎勵（40%）。</p>' : ''}`;
+    <div class="rdbar"><button class="btn primary" id="dlGo" ${open && left ? '' : 'disabled'}>${!open ? `🔒 需先擊敗 ${prev.name}` : left ? `⚔ 挑戰 ${T.name}（今日剩 ${left} 次）` : '今日次數已用完・明日重置'}</button>${DS.clr[T.id] ? `<button class="btn" id="dlSkip" ${open && left && dlSkLeft(T.id) ? '' : 'disabled'}>⏭ 略過戰鬥（今日 ${dlSkLeft(T.id)}/1）</button>` : ''}</div>`;
 }
 $('dlTabs').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; dlTab = b.dataset.d; SFX.click(); renderDuel(); });
 $('dlBody').addEventListener('change', e => {
@@ -4686,7 +4734,7 @@ $('dlBody').addEventListener('change', e => {
   if (sh) { const i = +sh.dataset.h, v = sh.value || null; if (v) [0, 1, 2, 3, 4].forEach(j => { if (j !== i && DS.setup[j] && DS.setup[j].h === v) DS.setup[j].h = null; }); DS.setup[i] = Object.assign(DS.setup[i] || {}, { h: v }); }
   dsSave(); SFX.click(); renderDuel();
 });
-$('dlBody').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'dlAuto') { dlAuto(); SFX.click(); renderDuel(); } else if (b.id === 'dlGo') { duelStart(dlTab); } else if (b.id === 'dlSkip' || b.id === 'dlSkipAll') { duelSkip(dlTab, b.id === 'dlSkipAll'); } });
+$('dlBody').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'dlAuto') { dlAuto(); SFX.click(); renderDuel(); } else if (b.id === 'dlGo') { duelStart(dlTab); } else if (b.id === 'dlSkip') { duelSkip(dlTab); } });
 $('btnDuel2').onclick = () => { if (!gateOpen('duel')) { toast(gateOpen('raid') ? `通關主線 ${GATE.duel} 關後開放冠軍挑戰（目前 ${clearedN()}）` : `先通關主線 ${GATE.raid} 關開放 BOSS 副本，再通關 ${GATE.duel} 關開放冠軍挑戰`); return; } if (!dlSetup().some(s => s.c)) dlAuto(); renderDuel(); $('ovDuel').hidden = false; };
 /* 對手繪製 */
 function duelPic(e, S, o) {
@@ -4718,13 +4766,13 @@ function drawDuelLabel(e) {
 
 function startBattle(si, endless, ck, raid, cm, elite) {
   try { if (chapterIntroGate(si, endless, ck, raid, cm, elite)) return; } catch (e) {}
-  CMLOAN = cm ? { hero: cm.c.hero, pl: cm.t.st * 3 + 1, st: cm.t.st } : null;
+  CMLOAN = cm && cm.c.trial ? { hero: cm.c.hero, pl: cm.t.st * 3 + 1, st: cm.t.st } : null;
   if (endless) si = endTheme(1); else if (!raid && !cm && !elite && !isUnlocked(si)) return;
   if (!endless && !raid && !cm && !elite) curStage = si;
   const st = STAGES[si];
   if (!bgCache[si]) bgCache[si] = makeBG(st, si);
   const heroes = raid ? [raidHeroOf(raid.team[0])].filter(Boolean) : cm ? [HERO_BY[cm.c.hero]] : lineup.map(id => HERO_BY[id]);
-  const champ = raid ? CHAMP_BY[raid.team[0]] : cm ? CHAMP_BY[cm.c.champ] : (CHAMP_BY[save.champ] || CHAMP_BY.garen), cl = cm ? Math.max(save.cown[champ.id] ? champLv(champ.id) : 1, cm.t.lv) : champLv(champ.id);
+  const champ = raid ? CHAMP_BY[raid.team[0]] : cm ? CHAMP_BY[cm.c.champ] : (CHAMP_BY[save.champ] || CHAMP_BY.garen), cl = cm && cm.c.trial ? Math.max(save.cown[champ.id] ? champLv(champ.id) : 1, cm.t.lv) : champLv(champ.id);
   const heroMax = heroes.map(h => HCD * h.cd * Math.max(.62, (1 - .015 * (plv(h.id) - 1)) * (1 - .03 * hstar(h.id)) * (hstar(h.id) >= 5 ? .92 : 1) * (h.role === champ.role ? .88 : 1) * (bondOf(champ.id, h.id) === 2 ? .9 : 1) * (champ.ranged && (h.role === '下路' || h.role === '中路') ? .93 : 1) * Math.max(.6, 1 - fullB().cd)));
   const pm = heroes.length ? 1 + .1 * (plv(heroes[0].id) - 1) + .12 * hstar(heroes[0].id) : 1;
   G = {
@@ -9970,10 +10018,10 @@ const FEAT = {
   codex: { n: '神技圖鑑', ic: '📖', d: ['戰鬥中選過的神技會記錄在圖鑑。', '圖鑑可看技能組合、突破與套裝進度。'], ids: ['tabCodex'] },
   gear: { n: '裝備', ic: '⚔️', d: ['擊敗首領有機會掉裝備：頭盔、盔甲、護手、護符、武器、靴子。', '重複的裝備可升級或轉成精華；詞條與品質會影響戰力。', '同套裝件數越多，套裝加成越強。'], ids: ['tabGear', 'loG'] },
   elite: { n: '精英副本', ic: '🔥', d: ['主線關卡的高難度版，每關帶一個詞綴。', '獎勵為 3 倍金幣與更好的裝備，每次消耗體力 ×20。'], ids: [] },
-  cm: { n: '委託任務', ic: '📋', d: ['每日更新的委託，指定英靈與神人出戰。', '沒擁有的角色會以「借調」等級出借。', '完成委託可得金幣。'], ids: [] },
+  cm: { n: '委託任務', ic: '📋', d: ['每日更新的委託，指定英靈與神人出戰。', '兩者都必須已擁有才能接受，以自己的等級出戰。', '完成委託可得金幣。'], ids: [] },
   cmp: { n: '伴侶', ic: '💗', d: ['公主伴侶可以送禮、培養好感。', '好感度提升會帶來永久加成。'], ids: ['tabCmp', 'btnShpCmp'] },
   raid: { n: 'BOSS 副本', ic: '🐉', d: ['限時車輪戰，輪流派英靈挑戰強大首領。', '尾刀可獲得 60 分鐘祝福，每日有次數限制。'], ids: [] },
-  hall: { n: '名人堂・排行榜', ic: '🏅', d: ['查看稱號與各玩法的排名。'], ids: ['btnHall'] },
+  hall: { n: '名人堂・排行榜', ic: '🏅', d: ['查看稱號與各玩法的排名，包含全服戰力榜；前三名會以主視覺呈現，可每日膜拜一次。'], ids: ['btnHall'] },
   tower: { n: '天梯之塔', ic: '🗼', d: ['一對一單挑：每層派 1 位英靈對戰關主，每 5 層有守關。', '失敗不損失進度；戰力遠高於關主時可直接略過。'], ids: ['tabTower', 'btnTower2', 'loT'] },
   fx: { n: '外觀特效', ic: '✨', d: ['氣場、刀光、擊殺特效可在特效商店用鑽石購買。', '到「我的外觀」切換已裝備的特效。'], ids: ['btnFx', 'btnLook', 'loF'] },
   duel: { n: '冠軍挑戰', ic: '🏆', d: ['挑戰歷屆冠軍戰隊，五個位置各派一位英靈與神人單挑。', '先拿 3 勝者獲勝。'], ids: [] },
@@ -10183,8 +10231,9 @@ function cmRoll() {
   for (let i = tiers.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [tiers[i], tiers[j]] = [tiers[j], tiers[i]]; }
   const ts = tiers.slice(0, 4).sort((a, b) => a - b), used = {}, uh = {};
   CM.list = ts.map((t, i) => {
-    let c, h, n = 0; do { c = CHAMPS[Math.floor(r() * CHAMPS.length)].id; n++; } while (used[c] && n < 20); used[c] = 1;
-    n = 0; do { h = HEROES[Math.floor(r() * HEROES.length)].id; n++; } while (uh[h] && n < 20); uh[h] = 1;
+    const oc = CHAMPS.filter(x => save.cown[x.id]), oh = HEROES.filter(x => save.own[x.id]);
+    let c, h, n = 0; do { const pool = oc.length && r() < .75 ? oc : CHAMPS; c = pool[Math.floor(r() * pool.length)].id; n++; } while (used[c] && n < 20); used[c] = 1;
+    n = 0; do { const pool = oh.length && r() < .75 ? oh : HEROES; h = pool[Math.floor(r() * pool.length)].id; n++; } while (uh[h] && n < 20); uh[h] = 1;
     return { id: i, t, champ: c, hero: h, stage: Math.floor(r() * Math.min(12, STAGES.length)), done: 0 };
   });
   CM.day = key; CM.all = 0; cmSave();
@@ -10192,6 +10241,7 @@ function cmRoll() {
 function cmStart(i) {
   cmRoll(); const c = CM.list[i]; if (!c) return;
   if (!gateOpen('cm')) { toast(`通關主線 ${GATE.cm} 關後開放委託任務（目前 ${clearedN()}）`); return; }
+  if (!save.cown[c.champ] || !save.own[c.hero]) { toast(`需擁有指定的${!save.cown[c.champ] ? '英靈「' + CHAMP_BY[c.champ].name + '」' : ''}${!save.cown[c.champ] && !save.own[c.hero] ? '與' : ''}${!save.own[c.hero] ? '神人「' + HERO_BY[c.hero].name + '」' : ''}才能接受此委託`); return; }
   $('ovCm').hidden = true; $('ovEnd').hidden = true; startBattle(c.stage, false, null, null, { c, t: CM_TIERS[c.t], waves: CM_WAVES });
 }
 function cmEnd(win) {
@@ -10261,14 +10311,14 @@ function openCm() { cmRoll(); renderCm(); $('ovCm').hidden = false; }
 function renderCm() {
   cmRoll(); 
   const dn = CM.list.filter(x => x.done).length, ok = gateOpen('cm');
-  $('cmSub2').innerHTML = ok ? `每日自動更新（明日 0:00 重置）。每張委託<b>指定英靈＋指定神人</b>，必須用這組出戰；沒擁有的會以<b>借調</b>等級出借。完成可得<b style="color:var(--gold)">金幣</b>，全數完成再加碼 5,000 金幣。今日 <b style="color:var(--gold)">${dn}/${CM.list.length}</b>` : `通關主線 ${GATE.cm} 關後開放委託任務（目前 ${clearedN()}）`;
+  $('cmSub2').innerHTML = ok ? `每日自動更新（明日 0:00 重置）。每張委託<b>指定英靈＋指定神人</b>，必須用這組出戰，且<b>兩者都要已擁有</b>才能接受（不再借調）；以你自己的等級出戰。完成可得<b style="color:var(--gold)">金幣</b>，全數完成再加碼 5,000 金幣。今日 <b style="color:var(--gold)">${dn}/${CM.list.length}</b>` : `通關主線 ${GATE.cm} 關後開放委託任務（目前 ${clearedN()}）`;
   $('cmqList').innerHTML = ok ? CM.list.map(c => {
     const t = CM_TIERS[c.t], ch = CHAMP_BY[c.champ], hr = HERO_BY[c.hero], st = STAGES[c.stage], oc = save.cown[c.champ], oh = save.own[c.hero];
     const cl = oc ? champLv(c.champ) : 0, hl = oh ? plv(c.hero) : 0;
-    const pcs = (nm, col, own, lv, loan, role, cobj) => `<div class="cmp" style="--cc:${col}"><span class="emb ${cobj ? chK(cobj) : ''}">${cobj ? chL(cobj) : nm[0]}</span><div><b>${nm}</b><small>${role}</small><em class="${own && lv >= loan ? '' : 'loan'}">${own ? `Lv${Math.max(lv, loan)}${lv < loan ? '（借調）' : '（自有）'}` : `借調 Lv${loan}`}</em></div></div>`;
+    const pcs = (nm, col, own, lv, rec, role, cobj) => `<div class="cmp" style="--cc:${col}"><span class="emb ${cobj ? chK(cobj) : ''}">${cobj ? chL(cobj) : nm[0]}</span><div><b>${nm}</b><small>${role}</small><em class="${own ? '' : 'loan'}">${own ? `Lv${lv}` : '未擁有'}</em></div></div>`;
     return `<div class="cmcard ${c.done ? 'done' : ''}" style="--tc:${t.c}"><div class="cmh"><span class="cmtier">${t.n}</span><b>${st.name}</b><span class="grow"></span><span class="cmrew">🪙 ${t.gold.toLocaleString()}</span></div>
       <div class="cmpair">${pcs(ch.name, ch.color, oc, cl, t.lv, ch.role + '・英靈', ch)}<span class="cmx">＋</span>${pcs(hr.name, hr.color, oh, hl, t.st * 3, hr.role + '・神人')}</div>
-      <div class="cmft"><small>${CM_WAVES} 波・敵人強度 ×${t.hp}・${c.done ? '✓ 已完成（再打無獎勵）' : '尚未完成'}</small><button class="btn small ${c.done ? '' : 'primary'}" data-i="${c.id}">${c.done ? '再次挑戰' : '接受委託'}</button></div></div>`;
+      <div class="cmft"><small>${CM_WAVES} 波・建議英靈 Lv${t.lv}・敵人強度 ×${t.hp}・${c.done ? '✓ 已完成（再打無獎勵）' : '尚未完成'}</small><button class="btn small ${c.done ? '' : 'primary'}" data-i="${c.id}" ${oc && oh ? '' : 'disabled'}>${!(oc && oh) ? '🔒 未擁有' : c.done ? '再次挑戰' : '接受委託'}</button></div></div>`;
   }).join('') : '';
 }
 $('cmqList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) cmStart(+b.dataset.i); });
@@ -10343,20 +10393,24 @@ $('lkShop').onclick = () => { $('ovLook').hidden = true; openFx(); };
 /* ---- 略過戰鬥（掃蕩） ---- */
 function showSkip(title, html) { $('skTitle').textContent = title; $('skBody').innerHTML = html; $('ovSkip').hidden = false; }
 $('skOk').onclick = () => { $('ovSkip').hidden = true; };
-function raidSkip(id, all) {
+function raidSkip(id) {
   const R = RAIDS.find(r => r.id === id); if (!R) return;
   if (!(RS.clr[id] > 0)) { toast('需先討伐成功一次才能略過'); return; }
-  const n = all ? raidLeft(id) : Math.min(1, raidLeft(id)); if (n <= 0) { toast('今日挑戰次數已用完'); return; }
+  if (raidLeft(id) <= 0) { toast('今日挑戰次數已用完'); return; }
+  if (raidSkLeft(id) <= 0) { toast('今日已略過過一次，其餘次數請親自挑戰'); return; }
+  const n = 1; RS.day.s = RS.day.s || {}; RS.day.s[id] = 1;
   let gold = 0; for (let i = 0; i < n; i++) { raidUse(id); gold += R.gold; RS.clr[id] = (RS.clr[id] || 0) + 1; }
   const who = RS.team.find(c => save.cown[c]), ch = who && CHAMP_BY[who]; if (ch) RS.buff[who] = { boss: id, until: Date.now() + RAID_BUFF_MS };
   save.gold += gold; persist(); rsSave(); SFX.win();
   showSkip(`${R.n}・略過完成`, `略過 <b>${n}</b> 次討伐<br>金幣 <b style="color:var(--gold)">+${gold.toLocaleString()}</b>${ch ? `<br>【${R.buff.n}】授予 <b style="color:${ch.color}">${ch.name}</b>（60 分鐘）` : ''}<br><small class="muted">今日剩餘 ${raidLeft(id)} 次</small>`);
   renderRaid();
 }
-function duelSkip(id, all) {
+function duelSkip(id) {
   const T = DUEL_TEAMS.find(t => t.id === id); if (!T) return;
   if (!DS.clr[id]) { toast('需先擊敗該戰隊一次才能略過'); return; }
-  const n = all ? dlLeft(id) : Math.min(1, dlLeft(id)); if (n <= 0) { toast('今日挑戰次數已用完'); return; }
+  if (dlLeft(id) <= 0) { toast('今日挑戰次數已用完'); return; }
+  if (dlSkLeft(id) <= 0) { toast('今日已略過過一次，其餘次數請親自挑戰'); return; }
+  const n = 1; DS.day.s = DS.day.s || {}; DS.day.s[id] = 1;
   let gold = 0, sx = 0; for (let i = 0; i < n; i++) { dlUse(id); gold += Math.round(T.gold * .4); DS.clr[id] = (DS.clr[id] || 0) + 1; if (Math.random() < .55) sx++; } gainSr(sx);
   save.gold += gold; persist(); dsSave(); SFX.win();
   showSkip(`${T.name}・略過完成`, `略過 <b>${n}</b> 次挑戰<br>金幣 <b style="color:var(--gold)">+${gold.toLocaleString()}</b>${sx ? `<br>前輩的經驗 <b>+${sx}</b>` : ''}<br><small class="muted">今日剩餘 ${dlLeft(id)} 次</small>`);
@@ -10533,7 +10587,7 @@ const TT = store.get('cany.title', null) || { own: {}, eq: '' }; TT.own = TT.own
 const ttSave = () => store.set('cany.title', TT);
 const RIV_NAMES = ['影刃', '雪夜', 'Rin', 'Ghost_9', '小圓', '阿龍', 'Moonlit', '蒼穹', '白鴉', 'Kaito', '夜行者', '星落', '凜冬', 'Yuki', '烈風', '黑貓', 'Nova', '千里', 'Ash', '墨染', '孤狼', 'Mika', '疾雷', '無名', 'Zephyr', '青嵐', 'Lumi', '狂刃', '晨曦', 'Orion', '雲遊', '赤霄', 'Sora', '寒鴉', 'Vex', '紫電', '幻月', 'Leo', '鐵壁', '浮光'];
 function hallBoards() {
-  const bs = [{ id: 'tower', n: '天梯之塔', ic: '🗼', unit: '層', dir: 1, val: () => +save.tower || 0, max: TW_MAX, fmt: v => `第 ${v} 層` }, { id: 'endl', n: '無盡模式', ic: '♾️', unit: '波', dir: 1, val: () => +save.endBest || 0, max: 180, fmt: v => `第 ${v} 波` }];
+  const bs = [{ id: 'power', n: '全服戰力榜', ic: '⚔️', dir: 1, N: 100, val: () => power(), max: 500000, fmt: v => v.toLocaleString(), tag: '總戰力' }, { id: 'tower', n: '天梯之塔', ic: '🗼', unit: '層', dir: 1, val: () => +save.tower || 0, max: TW_MAX, fmt: v => `第 ${v} 層` }, { id: 'endl', n: '無盡模式', ic: '♾️', unit: '波', dir: 1, val: () => +save.endBest || 0, max: 180, fmt: v => `第 ${v} 波` }];
   RAIDS.forEach(r => bs.push({ id: 'raid_' + r.id, n: r.short, ic: r.glyph, dir: -1, val: () => (RS.best[r.id] > 0 ? Math.max(1, r.t - RS.best[r.id]) : 0), lo: r.t * .13, hi: r.t * .9, fmt: v => fmtMS(v), tag: '最快討伐' }));
   DUEL_TEAMS.forEach(t => bs.push({ id: 'duel_' + t.id, n: t.name, ic: t.glyph, dir: -1, val: () => +DS.fast[t.id] || 0, lo: DUEL_T * 3 * .16, hi: DUEL_T * 5 * .85, fmt: v => fmtMS(v), tag: '最快擊敗（總時間）' }));
   return bs;
@@ -10543,12 +10597,12 @@ const RIV_T0 = Date.UTC(2026, 10, 1), rivDay = () => Math.floor((Date.now() - RI
 function rivals(b) {
   const dk = rivDay(), ck = b.id + ':' + dk;
   if (RIV_CACHE[ck]) return RIV_CACHE[ck];
-  const r = cmRng('hall-' + b.id), N = 30, names = RIV_NAMES.slice().sort(() => r() - .5), out = [];
+  const r = cmRng('hall-' + b.id), N = b.N || 30, names = RIV_NAMES.slice().sort(() => r() - .5), out = [];
   for (let i = 0; i < N; i++) {
     const k = Math.pow(i / (N - 1), b.dir > 0 ? 1.15 : 1.3), j = 1 + (r() - .5) * .06;
     let v = b.dir > 0 ? Math.round(Math.max(3, b.max * (.96 - .9 * k) * j)) : Math.round((b.lo + (b.hi - b.lo) * k) * j);
     if (out.length) { const pv = out[out.length - 1].v; v = b.dir > 0 ? Math.min(v, pv) : Math.max(v, pv); }
-    out.push({ n: names[i], v, rv: true });
+    out.push({ n: names[i % names.length] + (i >= names.length ? ' ' + (i * 7 % 90 + 10) : ''), v, rv: true });
   }
   // 虛擬選手依真實日期起伏：週期 4~13 天，幅度約 ±9%，名次會週期性超越或被超越
   const rr = cmRng('drift-' + b.id);
@@ -10593,7 +10647,7 @@ function ttCheck(silent) {
     if (got.length) { if (!TT.eq || (TT_BY[TT.eq] && TT_BY[got[got.length - 1].id].r >= TT_BY[TT.eq].r && got.some(g => g.r > TT_BY[TT.eq].r))) TT.eq = got.reduce((a, b) => (b.r >= a.r ? b : a)).id; ttSave(); if (!silent) toast('🏅 獲得稱號：' + got.map(g => `《${g.n}》`).join(' ')); renderName(); }
   } catch (e) {}
 }
-let hlTab = 'rank', hlB = 'tower';
+let hlTab = 'rank', hlB = 'power';
 function openHall() { ttCheck(true); renderHall(); $('ovHall').hidden = false; }
 function renderHall() {
   $('hlTabs').innerHTML = [['rank', '排行榜'], ['title', '稱號 ' + Object.keys(TT.own).length + '/' + TITLES.length]].map(([k, n]) => `<button class="rdtab ${hlTab === k ? 'on' : ''}" data-k="${k}"><b>${n}</b></button>`).join('');
@@ -10603,12 +10657,24 @@ function renderHall() {
   const me = { n: (pname || '冒險者'), v, me: true }, list = riv.slice(0, 10).map((x, i) => ({ ...x, k: i + 1 }));
   let rows = list.slice(); if (rk && rk <= 10) rows.splice(rk - 1, 0, { ...me, k: rk }), rows = rows.slice(0, 10).map((x, i) => ({ ...x, k: i + 1 }));
   const rowH = x => `<div class="hlrow ${x.me ? 'me' : ''} ${x.k <= 3 ? 'top' + x.k : ''}"><span class="hk">${x.k <= 3 ? ['🥇', '🥈', '🥉'][x.k - 1] : x.k}</span><span class="hn">${x.me ? '👤 ' : ''}${x.n}${x.me && TT.eq ? ' ' + titleChip(TT.eq, 1) : x.rv ? ' ' + rivTitle(x.k, b) : ''}</span><b class="hv">${b.fmt(x.v)}</b></div>`;
-  let html = rows.map(rowH).join('');
-  if (rk > 10) html += `<div class="hldots">⋯</div>` + rowH({ ...me, k: rk }) + (rk <= 31 ? `<p class="muted hlnote">再超越 ${Math.min(rk - 1, rk - 10)} 位選手即可進入前 10 名</p>` : '');
+  let html = b.id === 'power' ? podiumHTML(rows.slice(0, 3), b) + rows.slice(3).map(rowH).join('') : rows.map(rowH).join('');
+  if (rk > 10) html += `<div class="hldots">⋯</div>` + rowH({ ...me, k: rk }) + (rk <= 31 || b.N ? `<p class="muted hlnote">再超越 ${Math.min(rk - 1, rk - 10)} 位選手即可進入前 10 名</p>` : '');
   if (!rk) html += `<div class="hlrow me"><span class="hk">—</span><span class="hn">👤 ${me.n}</span><b class="hv">尚無紀錄</b></div><p class="muted hlnote">${b.id === 'tower' ? '挑戰天梯之塔' : b.id === 'endl' ? '遊玩無盡模式' : b.id.startsWith('duel') ? '擊敗該戰隊（需正式對戰，略過不計時間）' : '討伐該 Boss（正式戰鬥，略過不計時間）'}後會出現在榜上。</p>`;
   $('hlBody').innerHTML = `<div class="hlhead"><b>${b.ic} ${b.n}</b><small>${b.tag || (b.dir > 0 ? '最高紀錄' : '')}</small><span class="grow"></span><small>你的紀錄 <b style="color:var(--gold)">${v ? b.fmt(v) : '—'}</b></small></div>${html}<p class="muted hlnote">選手為遊戲內虛擬名單，用來衡量你的進度；成績儲存在本機。</p>`;
 }
-function rivTitle(k, b) { const M = b.id === 'tower' ? ['t14', 't13', 't12'] : b.id === 'endl' ? ['t18', 't17', 't16'] : b.id.startsWith('raid') ? ['t8', 't7', 't6'] : ['t10', 't9', 't9'], id = k <= 1 ? 't24' : k <= 3 ? M[0] : k <= 6 ? M[1] : k <= 10 ? M[2] : ''; return id ? titleChip(id, 1) : ''; }
+
+/* ---- 全服戰力榜：前三名主視覺＋膜拜 ---- */
+const wDay = () => raidDayKey();
+function wState() { if (!TT.wp || TT.wp.d !== wDay()) TT.wp = { d: wDay(), ids: {} }; TT.wc = TT.wc || {}; return TT; }
+function wBase(name, k) { const r = cmRng('wl-' + name); return Math.round((7200 - k * 1100) * (.75 + r() * .5)); }
+const wCount = (x) => wBase(x.n, x.k) + ((TT.wc || {})[x.n] || 0);
+function wChamp(x) { if (x.me) return CHAMP_BY[save.champ] || CHAMPS[0]; const r = cmRng('wc-' + x.n); return CHAMPS[Math.floor(r() * CHAMPS.length)]; }
+function podiumHTML(top, b) {
+  wState(); const medal = ['🥇', '🥈', '🥉'], ord = [1, 0, 2].filter(i => top[i]);
+  return `<div class="hlpod">${ord.map(i => { const x = top[i], c = wChamp(x), done = !x.me && TT.wp.ids[x.n], ttl = x.me ? (TT.eq ? titleChip(TT.eq, 1) : '') : rivTitle(x.k, b);
+    return `<div class="pdc p${x.k} ${x.me ? 'me' : ''}" style="--cc:${c.color}">${x.k === 1 ? '<i class="crown">👑</i>' : ''}<div class="pdm">${medal[x.k - 1]}</div><div class="pde"><span class="emb ${chK(c)}">${chL(c)}</span></div><b class="pdn">${x.me ? '👤 ' : ''}${x.n}</b><div class="pdt">${ttl}</div><div class="pdv"><small>戰力</small>${b.fmt(x.v)}</div>${x.me ? `<div class="pdw self">🙏 ${wCount(x).toLocaleString()}</div>` : `<button class="pdw ${done ? 'done' : ''}" data-w="${x.n}" data-k="${x.k}">🙏 ${done ? '已膜拜' : '膜拜'} <em>${wCount(x).toLocaleString()}</em></button>`}</div>`; }).join('')}</div>`;
+}
+function rivTitle(k, b) { const M = b.id === 'power' ? ['t5', 't3', 't2'] : b.id === 'tower' ? ['t14', 't13', 't12'] : b.id === 'endl' ? ['t18', 't17', 't16'] : b.id.startsWith('raid') ? ['t8', 't7', 't6'] : ['t10', 't9', 't9'], id = k <= 1 ? 't24' : k <= 3 ? M[0] : k <= 6 ? M[1] : k <= 10 ? M[2] : ''; return id ? titleChip(id, 1) : ''; }
 function renderTitles() {
   const eq = TT.eq && TT_BY[TT.eq];
   const list = TITLES.slice().sort((a, b) => (!!TT.own[b.id] - !!TT.own[a.id]) || b.r - a.r);
@@ -10617,7 +10683,10 @@ function renderTitles() {
 }
 $('hlTabs').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { hlTab = b.dataset.k; renderHall(); } });
 $('hlBoards').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (b) { hlB = b.dataset.b; renderHall(); } });
-$('hlBody').addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b) return; if (b.dataset.a === 'off') TT.eq = ''; else if (b.dataset.id && TT.own[b.dataset.id]) TT.eq = b.dataset.id; SFX.click(); ttSave(); renderName(); renderHall(); });
+$('hlBody').addEventListener('click', e => {
+  const w = e.target.closest('button[data-w]');
+  if (w) { wState(); const n = w.dataset.w; if (TT.wp.ids[n]) { toast('今天已經膜拜過了，明天再來！'); return; } TT.wp.ids[n] = 1; TT.wc[n] = (TT.wc[n] || 0) + 1; ttSave(); try { SFX.win(); } catch (x) {} const card = w.closest('.pdc'); if (card) { const f = document.createElement('div'); f.className = 'wfly'; f.textContent = '🙏 +1'; card.appendChild(f); setTimeout(() => f.remove(), 1200); card.classList.add('wflash'); setTimeout(() => card.classList.remove('wflash'), 700); } toast(`🙏 你向「${n}」獻上敬意`); setTimeout(renderHall, 650); return; }
+  const b = e.target.closest('button[data-a]'); if (!b) return; if (b.dataset.a === 'off') TT.eq = ''; else if (b.dataset.id && TT.own[b.dataset.id]) TT.eq = b.dataset.id; SFX.click(); ttSave(); renderName(); renderHall(); });
 $('btnHall').onclick = openHall;
 setInterval(() => { if (G == null) ttCheck(false); }, 3000); setTimeout(() => { ttCheck(true); renderName(); }, 800);
 
@@ -10625,6 +10694,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a30', d: '2026-12-14', tag: '新增', t: '全服戰力榜・略過次數與委託調整', ls: ['名人堂新增「全服戰力榜」：前三名以主視覺展示，可每日膜拜一次（榜單為遊戲內模擬名單）。', 'BOSS 副本與冠軍挑戰：通關後每日只能「略過戰鬥」1 次（領獎勵），其餘次數需親自挑戰；移除「略過全部」。', '委託任務取消借調：指定的英靈與神人都必須已擁有才能接受，並以你自己的等級出戰；每日委託會優先從你擁有的角色中挑選。', '各系統的說明文字收進標題旁的「!」按鈕，點擊才顯示詳細說明，畫面更簡潔。', '養成建議新增：未裝備的傳說裝備、可接受／缺角色的委託、今日可略過的副本與冠軍。'] },
   { id: 'a29', d: '2026-12-14', tag: '優化', t: '桌機三欄版面再整理', ls: ['暫停鈕移到左上、屬性／音樂／音效／全屏移到右上，不再留下兩側空白。','符／術／器進度改放左欄下方，戰場上方更精簡、畫面更高。'] },
   { id: 'a28', d: '2026-12-14', tag: '優化', t: '戰鬥頂部資訊更易讀', ls: ['波數標籤加大加粗，英靈名稱與等級改為醒目標示。', '波數進度條加大，目前波數有發光；符／術／器進度條加高、數字更清楚。'] },
   { id: 'a27', d: '2026-12-13', tag: '優化', t: '桌機寬螢幕版面', ls: ['寬螢幕（寬度 1180px 以上）改為三欄：左側神人技能與 AUTO、中間戰場、右側已學神技，戰鬥畫面明顯變大、兩側留白減少。', '設定「戰鬥畫面大小」若有限制，則維持原本置中版面。'] },
@@ -10642,6 +10712,20 @@ function annClose() { $('ovAnn').hidden = true; try { store.set('cany.annSeen', 
 $('btnAnn').onclick = annOpen; $('annX').onclick = annClose; $('ovAnn').onclick = e => { if (e.target === $('ovAnn')) annClose(); };
 try { $('setAnn').onclick = annOpen; } catch (e) {}
 annRefresh();
+
+/* ================= 說明收進「!」按鈕：點擊才顯示詳細說明 ================= */
+(function infoInit() {
+  const items = sheet => Array.from(sheet.querySelectorAll('[data-info]'));
+  document.querySelectorAll('.sheet').forEach(sheet => {
+    if (!items(sheet).length) return;
+    const head = sheet.querySelector('.panelhead'); if (!head || head.querySelector('.ibtn')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ibtn'; b.textContent = '!'; b.setAttribute('aria-label', '查看說明');
+    const h2 = head.querySelector('h2'); if (h2) h2.after(b); else head.appendChild(b);
+    b.onclick = e => { e.stopPropagation(); try { SFX.click(); } catch (x) {} const h = head.querySelector('h2'); $('ifTitle').textContent = ((h && h.textContent) || '').trim() + '・說明'; $('ifBody').innerHTML = items(sheet).map(x => `<p>${x.innerHTML}</p>`).filter(x => x !== '<p></p>').join(''); $('ovInfo').hidden = false; };
+  });
+  $('ifOk').onclick = () => { $('ovInfo').hidden = true; };
+  $('ovInfo').onclick = e => { if (e.target === $('ovInfo')) $('ovInfo').hidden = true; };
+})();
 setTimeout(() => { try { const l = $('scr-login'); if (l && l.getBoundingClientRect().width > 0 && getComputedStyle(l).display !== 'none' && annSeen() !== ANN[0].id) annOpen(); } catch (e) {} }, 700);
 
 const TK = { own: [], busy: false, timer: 0 };
@@ -10668,7 +10752,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v288', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v289', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
