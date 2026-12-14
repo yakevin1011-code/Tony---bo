@@ -899,6 +899,48 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   html:not(.bm) #scr-battle>.learned .pcard{width:auto}
   html:not(.bm) #scr-battle>.hint{display:none}
 }
+
+/* ===== 戰鬥頂部資訊列加強可讀性（v287）===== */
+.plaque .champ-t{font-size:14px;color:#cfd3e6;letter-spacing:.04em;margin-top:4px;text-shadow:0 1px 3px #000}
+.plaque .champ-t b{color:#fff;font-weight:800}
+.plaque .champ-t em{font-style:normal;font-weight:800;color:var(--gold);background:rgba(234,170,60,.14);border:1px solid rgba(234,170,60,.45);border-radius:4px;padding:0 5px;margin-left:2px}
+.plaque .champ-t u{text-decoration:none;color:#6ff0a8;margin-left:6px}
+.plaque .wv{font-size:15px;font-weight:800;padding:2px 30px 3px;text-shadow:0 1px 2px #000}
+.pips{gap:4px}
+.pips i{width:16px;height:9px;background:#2b3050;border-radius:2px}
+.pips i.mark{height:13px;background:#3a4166}
+.pips i.done{background:#c98a24}
+.pips i.cur{background:#ffd46a;transform:scaleY(1.25);box-shadow:0 0 0 2px rgba(255,212,106,.45),0 0 8px rgba(255,212,106,.6)}
+.pips i.boss{width:20px;height:15px}
+.hexb .hx{width:44px;height:48px;font-size:22px}
+.hexb .stars{font-size:14px;color:#6a6f88}
+.hexb .hbody{background:rgba(10,12,24,.9);border-color:#3a4166;padding:3px 10px 4px 14px}
+.hexb .bar{height:16px;background:#05060c}
+.hexb .bar i{opacity:1}
+.hexb .bar em{font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+.hexb.on{box-shadow:0 0 10px -2px var(--cc)}
+@media (max-width:640px){
+ .plaque .wv{font-size:12px;padding:0 16px 1px}
+ .pips i{width:11px;height:7px}.pips i.mark{height:10px}.pips i.boss{width:14px;height:11px}
+ .hexb .hx{width:26px;height:30px;font-size:14px}
+ .hexb .bar{height:15px}.hexb .bar em{font-size:11px}
+}
+@media (max-height:700px){.plaque .champ-t{display:none}}
+
+/* ===== 桌機三欄：四角利用（v288）===== */
+@media (orientation:landscape) and (min-width:1180px) and (min-height:760px){
+  html:not(.bm) #scr-battle>.hud2{display:contents}
+  html:not(.bm) #scr-battle>.hud2>.rbtn{grid-column:1;grid-row:1;justify-self:start;align-self:start}
+  html:not(.bm) #scr-battle>.hud2>.plaque{grid-column:2;grid-row:1}
+  html:not(.bm) #scr-battle>.hud2>.hudr{grid-column:3;grid-row:1;justify-self:end;align-self:start}
+  html:not(.bm) #scr-battle>.pips{grid-row:2}
+  html:not(.bm) #scr-battle>.bars{grid-row:5}
+  html:not(.bm) #scr-battle>.rage{grid-row:6}
+  html:not(.bm) #scr-battle>.sets{grid-column:1;grid-row:4;align-self:start;margin-top:262px!important;flex-direction:column;flex-wrap:nowrap;gap:10px;margin:0;justify-content:flex-start}
+  html:not(.bm) #scr-battle>.sets .hexb{max-width:none;flex:none;width:100%}
+  html:not(.bm) #scr-battle>.strip2{gap:12px}
+  html:not(.bm) #scr-battle>.strip2 .rbtn.big{height:54px;border-radius:27px}
+}
 </style>
 
 <div class="shell">
@@ -4325,7 +4367,7 @@ function raidSwap(id) {
   const c = CHAMP_BY[id], p = G.p; if (!c || !G.raid) return;
   G.champ = c; G.cl = champLv(id); G.gb = fullB(id, true); recalc();
   raidHeroSet(c); { const al = G.raid.allies && G.raid.allies.find(a => a.id === id); p.hp = al ? Math.max(1, al.hp) : p.maxHp; if (al) G.raid.allies = G.raid.allies.filter(a => a !== al); } p.shield = 0; p.hurtT = 0; G.invuln = 1.5; G.rage = 0; G.buff = { fast: 0, aura: 0, auraT: 0, clone: 0, jinx: 0 }; G.kc = 0;
-  $('hudChamp').textContent = `英靈 ${c.name} Lv${G.cl}`; $('ovRdPick').hidden = true; G.state = 'fight';
+  $('hudChamp').innerHTML = `英靈 <b>${c.name}</b> <em>Lv${G.cl}</em>`; $('ovRdPick').hidden = true; G.state = 'fight';
   SFX.cheer(); G.flash = .45; G.flashColor = c.color; G.shake = .25; shockAt(PX, GY + 2, 300, c.color, .6);
   fxText(PX, GY - 200, c.name + ' 接手操控！', c.color, 36, { sub: '隊友存活 ' + (G.raid.allies ? G.raid.allies.length : 0) + ' 人' });
   try { say('p', pick1(cxp('any') || LN.start || ['換我上場！']), { force: true, life: 2 }); } catch (e) {}
@@ -4700,7 +4742,7 @@ function startBattle(si, endless, ck, raid, cm, elite) {
   show('battle');
   $('hudStage').textContent = cm && cm.c.trial ? `試用・${champ.name}` : cm ? `委託・${cm.t.n}` : raid ? `${raid.R.tower ? '天梯' : '副本'}・${raid.R.n}` : elite ? `精英・${si + 1}.${st.name}・${EL_AFF[elite.aff].n}` : endless ? `無盡・${st.name}` : `${si + 1}.${st.name}`;
   $('pRestart').hidden = !!(raid && raid.R.duel); if (cm) $('pRestart').textContent = cm.c.trial ? '重新試用' : '重新挑戰委託'; $('pQuit').textContent = cm ? (cm.c.trial ? '結束試用' : '放棄委託') : raid ? (raid.R.duel ? (raid.R.tower ? '離開天梯' : '放棄挑戰') : '放棄副本') : endless ? '結算並離開' : '返回主畫面'; if (!cm) $('pRestart').textContent = raid ? '重新挑戰副本' : endless ? '重新開始無盡' : '這一關重新開始';
-  $('hudChamp').textContent = `英靈 ${champ.name} Lv${cl}` + (!raid && raidBuffOf(champ.id) ? '・副本祝福' : '');
+  $('hudChamp').innerHTML = `英靈 <b>${champ.name}</b> <em>Lv${cl}</em>` + (!raid && raidBuffOf(champ.id) ? '<u>副本祝福</u>' : '');
   $('pips').innerHTML = Array.from({ length: raid ? 0 : cm ? cm.waves : endless ? 10 : MAXW }, (_, i) => `<i class="${(i + 1) % 5 === 0 ? 'mark' : ''} ${i + 1 === (endless ? 10 : MAXW) ? 'boss' : ''}"></i>`).join('');
   $('skillBtns').innerHTML = heroes.map((h, i) =>
     `<div class="skb"><span class="k"${CH_IMG[h.id] ? ` style="background:url(${CH_IMG[h.id]}) center/cover;color:transparent;border-color:${h.color}"` : ''}>${h.name[0]}</span><b>${h.skill}</b><small>${h.name}</small><span class="cd"></span><span class="cdn"></span></div>`).join('')
@@ -10583,6 +10625,8 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a29', d: '2026-12-14', tag: '優化', t: '桌機三欄版面再整理', ls: ['暫停鈕移到左上、屬性／音樂／音效／全屏移到右上，不再留下兩側空白。','符／術／器進度改放左欄下方，戰場上方更精簡、畫面更高。'] },
+  { id: 'a28', d: '2026-12-14', tag: '優化', t: '戰鬥頂部資訊更易讀', ls: ['波數標籤加大加粗，英靈名稱與等級改為醒目標示。', '波數進度條加大，目前波數有發光；符／術／器進度條加高、數字更清楚。'] },
   { id: 'a27', d: '2026-12-13', tag: '優化', t: '桌機寬螢幕版面', ls: ['寬螢幕（寬度 1180px 以上）改為三欄：左側神人技能與 AUTO、中間戰場、右側已學神技，戰鬥畫面明顯變大、兩側留白減少。', '設定「戰鬥畫面大小」若有限制，則維持原本置中版面。'] },
   { id: 'a26', d: '2026-12-13', tag: '優化', t: '戰鬥畫面整理', ls: ['神人技能列縮短，不再佔滿整排；金幣提示背景縮小；左上角重複的「護盾」標籤移除（護盾仍顯示在血條上）。', '神技共鳴等橫幅縮窄縮小；軍師／公主頭像縮小並上移，不再被切到。', '手機直向：頂部按鈕縮小，修正與關卡名稱重疊；底部按鈕與血條壓縮，騰出更多戰鬥空間。'] },
   { id: 'a25', d: '2026-12-13', tag: '優化', t: '待機畫面不再暫停戰鬥', ls: ['進入待機畫面後，戰鬥會在背景繼續進行（不繪製畫面以省電），解鎖後直接回到當前戰況。', '若戰鬥中遇到需要手動選擇的升級，仍會停在選擇畫面等你；開啟 AUTO 可自動選擇。'] },
@@ -10624,7 +10668,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v286', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v288', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
