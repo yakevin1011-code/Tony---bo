@@ -976,6 +976,19 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 .wfly{position:absolute;left:50%;top:40%;font-weight:900;font-size:20px;color:#ffd24a;text-shadow:0 2px 8px #000;animation:wfy 1.1s ease-out forwards;pointer-events:none}
 @keyframes wfy{to{transform:translate(-50%,-70px);opacity:0}}
 @media (max-width:420px){.pde .emb{width:44px;height:44px;font-size:21px}.p1 .pde .emb{width:58px;height:58px;font-size:28px}.pdv{font-size:13px}.p1 .pdv{font-size:15px}.pdn{font-size:12px}.p1 .pdn{font-size:14px}}
+
+/* ===== 英靈／神人卡片精簡（v290）===== */
+.colBar .cbt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:13px}
+.colBar .cbe{margin-left:auto;font-size:13px}.colBar .cbe em{font-style:normal;font-weight:700}
+.csum{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin:6px 0 2px}
+.csum span{white-space:nowrap}.csum .ok{color:var(--jade)}
+.cdt{margin:4px 0 2px;border-top:1px dashed var(--line);padding-top:4px}
+.cdt summary{cursor:pointer;color:var(--sky);font-size:13px;padding:4px 0;list-style:none;user-select:none}
+.cdt summary::-webkit-details-marker{display:none}
+.cdt summary::before{content:'▸ ';display:inline-block;transition:transform .15s}
+.cdt[open] summary::before{content:'▾ '}
+.cdt[open] summary{color:var(--gold)}
+.cdt p{margin:6px 0;font-size:13px;line-height:1.65}
 </style>
 
 <div class="shell">
@@ -1147,7 +1160,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">英靈</h2><span class="pill"><svg class="ic"><use href="#ic-coin"/></svg><span id="chGold">0</span></span></div>
     <p data-info class="sub">選一位英靈出戰。每位有被動和大招，戰鬥中怒氣集滿會自動放大招。通關關卡可解鎖新英靈，用金幣可升級（最高 60 級）。英靈的位置若和上陣神人相同，該神人技能冷卻 -15%。</p>
-    <div id="chColBar" class="colBar"></div>
+    <div id="chColBar" class="colBar"></div><p data-info class="sub" id="chColInfo"></p>
     <div class="btnrow" id="chBulk" style="flex-wrap:wrap;margin:6px 0"><button class="btn small primary" data-bulk="up">全員一鍵升級</button><button class="btn small primary" data-bulk="awk">全員一鍵覺醒</button><button class="btn small primary" data-bulk="tal">全員一鍵天賦</button><small id="chBulkMsg" class="muted" style="flex-basis:100%;font-size:12px"></small></div>
     <div class="fbar" id="chFilter"></div>
     <div class="grid" id="chGrid"></div>
@@ -1157,7 +1170,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="sheet wide">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">神人</h2><span class="muted" id="heroCount"></span></div>
     <p data-info class="sub">每次只能派一位神人上陣，提供一招主動技能，戰鬥中自動施放。用金幣升級可提高威力並縮短冷卻；用同名卡片進階（最高 ★5）可提高威力、縮短冷卻與等級上限（基礎 20 級，每顆星 +2，最高 30 級）。</p>
-    <div id="colBar" class="colBar"></div>
+    <div id="colBar" class="colBar"></div><p data-info class="sub" id="heroColInfo"></p>
     <div class="btnrow" id="heroBulk" style="flex-wrap:wrap;margin:6px 0"><button class="btn small primary" data-bulk="star">全員一鍵進階</button><button class="btn small primary" data-bulk="up">全員一鍵升級</button><small id="heroBulkMsg" class="muted" style="flex-basis:100%;font-size:12px"></small></div>
     <div class="fbar" id="heroFilter"></div>
     <div class="grid" id="heroGrid"></div>
@@ -3697,9 +3710,11 @@ function railWrap(fn, id) {
     g.style.scrollBehavior = ''; RAIL[id].upd(); return r;
   };
 }
+const CDO = new Set();
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('cdt')) { if (d.open) CDO.add(d.dataset.did); else CDO.delete(d.dataset.did); } }, true);
 function renderChamps() {
   $('chGold').textContent = save.gold.toLocaleString();
-  { const cp = chCP(), eff = colEff(cp), have = CHAMPS.filter(c => save.cown[c.id]).length; $('chColBar').innerHTML = `<div class="cbt"><b>英靈收藏</b>已招募 ${have}/${CHAMPS.length}　收藏點數 <b style="margin:0">${cp}</b>${cp > COL_CAP ? `（超過 ${COL_CAP} 不再增加）` : ` / ${COL_CAP}`}</div><div class="cbb"><i style="width:${Math.min(cp, COL_CAP) / COL_CAP * 100}%"></i></div><div class="cbt">全隊永久加成：<span style="color:var(--gold)">傷害 +${(eff * .01).toFixed(1)}%</span>、<span style="color:var(--jade)">最大生命 +${(eff * .02).toFixed(1)}%</span>（上限 傷害 +${(COL_EFFMAX * .01).toFixed(1)}%、生命 +${(COL_EFFMAX * .02).toFixed(1)}%；與神人收藏疊加，天梯不適用）</div><small>收藏點超過 ${COL_SOFT} 後，每點只算 ${COL_RATE * 100}% 效果，最高到 ${COL_CAP} 點。每招募 1 位 +2 點，英靈每升 1 級 +1 點，每進階 1 星 +3 點。沒出戰的英靈也算，所以每一位都值得養。</small>`; }
+  { const cp = chCP(), eff = colEff(cp), have = CHAMPS.filter(c => save.cown[c.id]).length; $('chColBar').innerHTML = `<div class="cbt"><b>英靈收藏</b>已招募 ${have}/${CHAMPS.length}　收藏點 <b style="margin:0">${cp}</b>${cp > COL_CAP ? '（已達上限）' : ` / ${COL_CAP}`}<span class="cbe">全隊 <em style="color:var(--gold)">傷害 +${(eff * .01).toFixed(1)}%</em>　<em style="color:var(--jade)">生命 +${(eff * .02).toFixed(1)}%</em></span></div><div class="cbb"><i style="width:${Math.min(cp, COL_CAP) / COL_CAP * 100}%"></i></div>`; $('chColInfo').innerHTML = `【英靈收藏】全隊永久加成上限：傷害 +${(COL_EFFMAX * .01).toFixed(1)}%、生命 +${(COL_EFFMAX * .02).toFixed(1)}%；與神人收藏疊加，天梯不適用。收藏點超過 ${COL_SOFT} 後，每點只算 ${COL_RATE * 100}% 效果，最高到 ${COL_CAP} 點。每招募 1 位 +2 點，英靈每升 1 級 +1 點，每進階 1 星 +3 點。沒出戰的英靈也算，所以每一位都值得養。`; }
   $('chGrid').innerHTML = champFilter([...CHAMPS]).map(c => {
     const un = champUnlocked(c), l = champLv(c.id), on = save.champ === c.id, cost = 400 * l;
     const acts = !un ? `<button class="btn small primary" data-act="goRC" data-id="${c.id}">前往招募</button>` :
@@ -3708,8 +3723,9 @@ function renderChamps() {
     return `<div class="champ ${on ? 'on' : ''} ${un ? '' : 'locked'}" style="--cc:${c.color}">
       <div class="cm"><span class="emb ${chK(c)}">${chL(c)}</span><div class="grow"><h3>${c.name}${awkTag(c.id)}</h3><span class="role" style="font-size:12px;color:var(--sky)">${c.role}・${c.ref}</span></div><span class="clv">Lv${l}/${MAXCL}</span></div>
       <div class="stars5" title="英靈星級（重複招募累積卡片）"><span style="color:${RARC[c.rar]};font-size:12px;margin-right:8px;letter-spacing:.1em">${RARN[c.rar]}</span>${'<u>★</u>'.repeat(champStars(c.id))}${'★'.repeat(5 - champStars(c.id))}${un ? `<span class="muted" style="font-size:12px;margin-left:8px">卡 ${champCards(c.id)}${champStars(c.id) < 5 ? '/' + CSTAR[champStars(c.id)] : ''}</span>` : ''}</div>
-      ${dstLine(c.id, CHAMPS)}
-      <p><b>武器　${c.wpn}（${c.ranged ? '遠程' : '近戰'}）</b>${c.ranged ? c.wd + '射程遠、單發傷害略低。' : c.wd}</p><p><b>被動</b>${c.pas}</p><p><b>大招　${c.ult}</b>${c.ud(l)}</p>${(BOND_PAIRS[c.id] || []).length ? `<p style="color:#ffd36a"><b>羈絆神人</b>${BOND_PAIRS[c.id].map(i => { const h = HEROES.find(x => x.id === i); return h ? h.name + (save.own[i] ? '' : '（未招募）') : ''; }).join('、')}</p>` : ''}<div class="cact">${acts}</div></div>`;
+      <div class="csum"><span>⚔ ${c.wpn}・${c.ranged ? '遠程' : '近戰'}</span><span>✦ ${c.ult}</span></div>
+      <details class="cdt" data-did="c${c.id}" ${CDO.has('c' + c.id) ? 'open' : ''}><summary>技能詳情</summary>
+      <p><b>武器　${c.wpn}（${c.ranged ? '遠程' : '近戰'}）</b>${c.ranged ? c.wd + '射程遠、單發傷害略低。' : c.wd}</p><p><b>被動</b>${c.pas}</p><p><b>大招　${c.ult}</b>${c.ud(l)}</p>${(BOND_PAIRS[c.id] || []).length ? `<p style="color:#ffd36a"><b>羈絆神人</b>${BOND_PAIRS[c.id].map(i => { const h = HEROES.find(x => x.id === i); return h ? h.name + (save.own[i] ? '' : '（未招募）') : ''; }).join('、')}</p>` : ''}${dstLine(c.id, CHAMPS)}</details><div class="cact">${acts}</div></div>`;
   }).join('');
   { const shown = champFilter([...CHAMPS]).length; fbarCnt('chFilter', shown, CHAMPS.length); if (!shown) $('chGrid').innerHTML = '<p class="muted" style="padding:14px">沒有符合條件的英靈，請調整篩選。</p>'; }
 }
@@ -3739,26 +3755,27 @@ function renderHeroes() {
   const ch = CHAMP_BY[save.champ];
   const ownedAll = HEROES.filter(h => save.own[h.id]), list = heroFilter([...HEROES]);
   const missing = 0; fbarCnt('heroFilter', list.length, HEROES.length);
-  { const cp = colCP(), eff = colEff(cp), have = HEROES.filter(h => save.own[h.id]).length; $('colBar').innerHTML = `<div class="cbt"><b>神人收藏</b>已招募 ${have}/${HEROES.length}　收藏點數 <b style="margin:0">${cp}</b>${cp > COL_CAP ? `（超過 ${COL_CAP} 不再增加）` : ` / ${COL_CAP}`}</div><div class="cbb"><i style="width:${Math.min(cp, COL_CAP) / COL_CAP * 100}%"></i></div><div class="cbt">全隊永久加成：<span style="color:var(--gold)">傷害 +${(eff * .02).toFixed(1)}%</span>、<span style="color:var(--jade)">最大生命 +${(eff * .03).toFixed(1)}%</span>（上限 傷害 +${(COL_EFFMAX * .02).toFixed(1)}%、生命 +${(COL_EFFMAX * .03).toFixed(1)}%）</div><small>收藏點超過 ${COL_SOFT} 後，每點只算 ${COL_RATE * 100}% 效果，最高到 ${COL_CAP} 點。每招募 1 位 +2 點，神人每升 1 級 +1 點，每進階 1 星 +3 點；養越多位，加成越高。</small>`; }
+  { const cp = colCP(), eff = colEff(cp), have = HEROES.filter(h => save.own[h.id]).length; $('colBar').innerHTML = `<div class="cbt"><b>神人收藏</b>已招募 ${have}/${HEROES.length}　收藏點 <b style="margin:0">${cp}</b>${cp > COL_CAP ? '（已達上限）' : ` / ${COL_CAP}`}<span class="cbe">全隊 <em style="color:var(--gold)">傷害 +${(eff * .02).toFixed(1)}%</em>　<em style="color:var(--jade)">生命 +${(eff * .03).toFixed(1)}%</em></span></div><div class="cbb"><i style="width:${Math.min(cp, COL_CAP) / COL_CAP * 100}%"></i></div>`; $('heroColInfo').innerHTML = `【神人收藏】全隊永久加成上限：傷害 +${(COL_EFFMAX * .02).toFixed(1)}%、生命 +${(COL_EFFMAX * .03).toFixed(1)}%。收藏點超過 ${COL_SOFT} 後，每點只算 ${COL_RATE * 100}% 效果，最高到 ${COL_CAP} 點。每招募 1 位 +2 點，神人每升 1 級 +1 點，每進階 1 星 +3 點；養越多位，加成越高。`; }
   const aIds = assistIds();
   $('heroGrid').innerHTML = list.map(h => {
     if (!save.own[h.id]) return `<div class="champ locked" style="--cc:${h.color}">
       <div class="cm"><span class="emb ${chK(h)}">${chL(h)}</span><div class="grow"><h3>${h.name}</h3><span class="role" style="font-size:12px;color:var(--sky)">${h.role}・${h.team || h.ref}・<span style="color:${RARC[h.rar || 1]}">${RARN[h.rar || 1]}</span></span></div><span class="clv">未招募</span></div>
       <div class="stars5">${'★'.repeat(5)}</div>
-      <p><b>${h.skill}　冷卻 ${(HCD * h.cd).toFixed(1)} 秒</b>${h.desc}</p>
-      
+      <div class="csum"><span>✦ ${h.skill}</span><span>⏱ ${(HCD * h.cd).toFixed(1)} 秒</span></div>
+      <details class="cdt" data-did="h${h.id}" ${CDO.has('h' + h.id) ? 'open' : ''}><summary>技能詳情</summary><p><b>${h.skill}　冷卻 ${(HCD * h.cd).toFixed(1)} 秒</b>${h.desc}</p></details>
       <div class="cact"><button class="btn small primary" data-act="goRC" data-id="${h.id}">前往招募</button></div></div>`;
     const l = plv(h.id), on = lineup[0] === h.id, cost = 300 * l, res = h.role === ch.role, st = hstar(h.id), mx = maxPl(h.id), cards = +save.pc[h.id] || 0, need = STAR_NEED[st];
     const pw = (l - 1) * 10 + st * 12, cdv = HCD * h.cd * Math.max(.62, (1 - .015 * (l - 1)) * (1 - .03 * st) * (st >= 5 ? .92 : 1));
     return `<div class="champ ${on ? 'on' : ''}" style="--cc:${h.color}">
       <div class="cm"><span class="emb ${chK(h)}">${chL(h)}</span><div class="grow"><h3>${h.name}</h3><span class="role" style="font-size:12px;color:var(--sky)">${h.role}・${h.team || h.ref}・<span style="color:${RARC[h.rar || 1]}">${RARN[h.rar || 1]}</span></span></div><span class="clv">Lv${l}/${mx}</span></div>
       <div class="stars5" title="進階星級">${'<u>★</u>'.repeat(st)}${'★'.repeat(5 - st)}</div>
+      <div class="csum"><span>✦ ${h.skill}</span><span>⏱ ${cdv.toFixed(1)} 秒</span><span>威力 +${pw}%</span>${res ? '<span class="ok">同位置 -15%</span>' : ch.ranged && (h.role === '下路' || h.role === '中路') ? '<span class="ok">好搭檔 -10%</span>' : ''}</div>
+      <details class="cdt" data-did="h${h.id}" ${CDO.has('h' + h.id) ? 'open' : ''}><summary>技能詳情</summary>
       <p><b>${h.skill}　冷卻 ${cdv.toFixed(1)} 秒　威力 +${pw}%</b>${h.desc}</p>
       <p style="color:var(--mute);font-size:12px">收藏貢獻 ${heroCP(h.id)} 點</p>${dstLine(h.id, HEROES)}
-      
       ${bondTxt(ch.id, h.id)}
       ${res ? `<p style="color:var(--jade)">與出戰英靈「${ch.name}」同位置，冷卻 -15%</p>` : ''}
-      ${ch.ranged && (h.role === '下路' || h.role === '中路') ? `<p style="color:var(--jade)">遠程英靈「${ch.name}」的好搭檔，冷卻 -10%</p>` : ''}
+      ${ch.ranged && (h.role === '下路' || h.role === '中路') ? `<p style="color:var(--jade)">遠程英靈「${ch.name}」的好搭檔，冷卻 -10%</p>` : ''}</details>
       <div class="cardbar"><span>同名卡片 <b>${cards}</b>${st < 5 ? ` / ${need}` : ''}</span>${st < 5 ? `<i style="width:${Math.min(100, cards / need * 100)}%"></i>` : ''}</div>
       <div class="cact"><button class="btn small ${on ? '' : 'primary'}" data-act="pick" data-id="${h.id}" ${on ? 'disabled' : ''}>${on ? '上陣中' : '上陣'}</button>` + '' +
       (st < 5 ? `<button class="btn small ${rdHeroStar(h.id) ? 'rd' : ''}" data-act="star" data-id="${h.id}" ${cards >= need ? '' : 'disabled'}>餵食 ${need} 張進階 ★${st + 1}</button><button class="btn small" data-act="starmax" data-id="${h.id}" ${cards >= need ? '' : 'disabled'}>一鍵進階</button>` : '<span class="muted" style="font-size:13px;align-self:center">★ 已進階至滿</span>') +
@@ -10694,6 +10711,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a31', d: '2026-12-14', tag: '優化', t: '英靈・神人頁面精簡', ls: ['卡片只顯示名稱、等級、星級與一行重點，武器／被動／大招說明收進「技能詳情」，點開才展開（展開狀態會記住）。', '收藏加成改為一行精簡顯示，詳細規則收進標題旁「!」。'] },
   { id: 'a30', d: '2026-12-14', tag: '新增', t: '全服戰力榜・略過次數與委託調整', ls: ['名人堂新增「全服戰力榜」：前三名以主視覺展示，可每日膜拜一次（榜單為遊戲內模擬名單）。', 'BOSS 副本與冠軍挑戰：通關後每日只能「略過戰鬥」1 次（領獎勵），其餘次數需親自挑戰；移除「略過全部」。', '委託任務取消借調：指定的英靈與神人都必須已擁有才能接受，並以你自己的等級出戰；每日委託會優先從你擁有的角色中挑選。', '各系統的說明文字收進標題旁的「!」按鈕，點擊才顯示詳細說明，畫面更簡潔。', '養成建議新增：未裝備的傳說裝備、可接受／缺角色的委託、今日可略過的副本與冠軍。'] },
   { id: 'a29', d: '2026-12-14', tag: '優化', t: '桌機三欄版面再整理', ls: ['暫停鈕移到左上、屬性／音樂／音效／全屏移到右上，不再留下兩側空白。','符／術／器進度改放左欄下方，戰場上方更精簡、畫面更高。'] },
   { id: 'a28', d: '2026-12-14', tag: '優化', t: '戰鬥頂部資訊更易讀', ls: ['波數標籤加大加粗，英靈名稱與等級改為醒目標示。', '波數進度條加大，目前波數有發光；符／術／器進度條加高、數字更清楚。'] },
@@ -10752,7 +10770,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v289', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v290', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
