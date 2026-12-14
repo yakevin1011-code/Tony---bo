@@ -2786,7 +2786,7 @@ function growItems() {
   if (save.tk.s > 0) free.push({ t: `有 ${save.tk.s} 張神技招募券未使用`, d: '招募神技碎片，用來進階強化神技', b: '前往', go: () => { rcMode = 'skill'; openPanel('ovRecruit'); } });
   /* ---- 近期調整相關建議 ---- */
   try {
-    Object.keys(GEAR_LG).forEach(id => { const g = GEAR_BY[id]; if (g && gearLv(id) > 0 && !lgEq(id)) free.push({ t: `傳說裝備「${g.name}」尚未裝備`, d: `帶有傳說能力【${GEAR_LG[id].n}】：${GEAR_LG[id].d}（副本與委託中不生效）`, b: '前往', go: () => openPanel('ovGear') }); });
+    const bestEq = gearBestEq().best || {}; Object.keys(GEAR_LG).forEach(id => { const g = GEAR_BY[id]; if (g && gearLv(id) > 0 && !lgEq(id) && bestEq[g.cat] === id) free.push({ t: `傳說裝備「${g.name}」尚未裝備`, d: `屬於目前最佳搭配，且帶有傳說能力【${GEAR_LG[id].n}】：${GEAR_LG[id].d}`, b: '前往', go: () => openPanel('ovGear') }); });
     if (gateOpen('cm')) { cmRoll(); const ok = CM.list.filter(x => !x.done && save.cown[x.champ] && save.own[x.hero]).length, lack = CM.list.filter(x => !x.done && !(save.cown[x.champ] && save.own[x.hero])).length;
       if (ok) free.push({ t: `${ok} 張委託可以接受`, d: '已擁有指定的英靈與神人，完成可得金幣；全部完成再加碼 5,000', b: '前往', go: () => openCm() });
       if (lack) free.push({ t: `${lack} 張委託缺少指定英靈或神人`, d: '委託不再借調，需自行擁有；到招募抽取後即可接受', b: '招募', go: () => { openPanel('ovRecruit'); } }); }
@@ -10711,8 +10711,9 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a32', d: '2026-12-15', tag: '修正', t: '養成建議：傳說裝備提示', ls: ['只在該傳說裝備屬於「目前最佳搭配」且尚未裝備時才提示，不再建議換成較弱的裝備。'] },
   { id: 'a31', d: '2026-12-14', tag: '優化', t: '英靈・神人頁面精簡', ls: ['卡片只顯示名稱、等級、星級與一行重點，武器／被動／大招說明收進「技能詳情」，點開才展開（展開狀態會記住）。', '收藏加成改為一行精簡顯示，詳細規則收進標題旁「!」。'] },
-  { id: 'a30', d: '2026-12-14', tag: '新增', t: '全服戰力榜・略過次數與委託調整', ls: ['名人堂新增「全服戰力榜」：前三名以主視覺展示，可每日膜拜一次（榜單為遊戲內模擬名單）。', 'BOSS 副本與冠軍挑戰：通關後每日只能「略過戰鬥」1 次（領獎勵），其餘次數需親自挑戰；移除「略過全部」。', '委託任務取消借調：指定的英靈與神人都必須已擁有才能接受，並以你自己的等級出戰；每日委託會優先從你擁有的角色中挑選。', '各系統的說明文字收進標題旁的「!」按鈕，點擊才顯示詳細說明，畫面更簡潔。', '養成建議新增：未裝備的傳說裝備、可接受／缺角色的委託、今日可略過的副本與冠軍。'] },
+  { id: 'a30', d: '2026-12-14', tag: '新增', t: '全服戰力榜・略過次數與委託調整', ls: ['名人堂新增「全服戰力榜」：前三名以主視覺展示，可每日膜拜一次（榜單為遊戲內模擬名單）。', 'BOSS 副本與冠軍挑戰：通關後每日只能「略過戰鬥」1 次（領獎勵），其餘次數需親自挑戰；移除「略過全部」。', '委託任務取消借調：指定的英靈與神人都必須已擁有才能接受，並以你自己的等級出戰；每日委託會優先從你擁有的角色中挑選。', '各系統的說明文字收進標題旁的「!」按鈕，點擊才顯示詳細說明，畫面更簡潔。', '養成建議新增：最佳搭配中尚未裝備的傳說裝備、可接受／缺角色的委託、今日可略過的副本與冠軍。'] },
   { id: 'a29', d: '2026-12-14', tag: '優化', t: '桌機三欄版面再整理', ls: ['暫停鈕移到左上、屬性／音樂／音效／全屏移到右上，不再留下兩側空白。','符／術／器進度改放左欄下方，戰場上方更精簡、畫面更高。'] },
   { id: 'a28', d: '2026-12-14', tag: '優化', t: '戰鬥頂部資訊更易讀', ls: ['波數標籤加大加粗，英靈名稱與等級改為醒目標示。', '波數進度條加大，目前波數有發光；符／術／器進度條加高、數字更清楚。'] },
   { id: 'a27', d: '2026-12-13', tag: '優化', t: '桌機寬螢幕版面', ls: ['寬螢幕（寬度 1180px 以上）改為三欄：左側神人技能與 AUTO、中間戰場、右側已學神技，戰鬥畫面明顯變大、兩側留白減少。', '設定「戰鬥畫面大小」若有限制，則維持原本置中版面。'] },
@@ -10770,7 +10771,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v290', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v291', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
