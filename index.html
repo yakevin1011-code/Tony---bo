@@ -1446,7 +1446,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovRaid" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">BOSS 副本</h2><button class="btn small kitOpen primary">神技配置</button><span class="muted" id="rdGold"></span></div>
-    <p data-info class="sub">【出戰隊伍】最多 5 名英靈；第 1 位由你操控，其餘 AI 同場輸出；操控者倒下可改控下一位。</p><p data-info class="sub">【神人搭配】每位英靈可指定專屬神人；與英靈同路線冷卻 -12%，未指定則用主畫面出戰神人。</p><p data-info class="sub">【略過戰鬥】已討伐過的 Boss，<b>每日只能略過 1 次</b>：消耗 1 次挑戰次數，領一般獎勵（金幣）並取得祝福（授予隊伍第 1 位英靈）。其餘次數需親自挑戰。</p><p data-info class="sub" style="margin:4px 0">限時團戰：最多 5 名英靈同場，第 1 位由你操控、其餘 AI 自動輸出（BOSS 的攻擊會隨機落在隊員身上）；操控者倒下後可改控下一位。<b style="color:var(--gold)">完成尾刀的英靈</b>可獲得 60 分鐘強力祝福（一般關卡出戰時生效）。</p>
+    <p data-info class="sub">【挑戰次數】每個 Boss 每日只有 1 次挑戰機會（失敗也算），每天重置。</p><p data-info class="sub">【出戰隊伍】最多 5 名英靈；第 1 位由你操控，其餘 AI 同場輸出；操控者倒下可改控下一位。</p><p data-info class="sub">【神人搭配】每位英靈可指定專屬神人；與英靈同路線冷卻 -12%，未指定則用主畫面出戰神人。</p><p data-info class="sub">【略過戰鬥】已討伐過的 Boss，可選擇略過戰鬥：消耗當天唯一的挑戰機會，領一般獎勵（金幣）並取得祝福（授予隊伍第 1 位英靈）。</p><p data-info class="sub" style="margin:4px 0">限時團戰：最多 5 名英靈同場，第 1 位由你操控、其餘 AI 自動輸出（BOSS 的攻擊會隨機落在隊員身上）；操控者倒下後可改控下一位。<b style="color:var(--gold)">完成尾刀的英靈</b>可獲得 60 分鐘強力祝福（一般關卡出戰時生效）。</p>
     <div id="rdTabs"></div>
     <div id="rdBody"></div>
   </div>
@@ -1464,7 +1464,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovDuel" hidden>
   <div class="sheet" style="max-width:600px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">冠軍挑戰</h2><button class="btn small kitOpen primary">神技配置</button><span class="muted" id="dlGold"></span></div>
-    <p data-info class="sub">【對戰組合】每位置各派 1 位英靈＋1 位神人（英靈★＝符合該位置；神人★＝與所選英靈同路線，冷卻 -12%）。</p><p data-info class="sub">【略過戰鬥】已擊敗的戰隊，<b>每日只能略過 1 次</b>：消耗 1 次挑戰次數，領重複挑戰獎勵（40%）。其餘次數需親自挑戰。</p><p data-info class="sub" style="margin:4px 0">挑戰歷屆天穹盃冠軍戰隊：五個位置各派一位英靈與神人，依序單挑，先拿 3 勝者獲勝。需依序擊敗 拂曉軍團 → 白星軍團 → 赤焰王朝 → 銀鋒戰隊 → 絕對王座 才會解鎖下一隊。</p>
+    <p data-info class="sub">【挑戰次數】每支戰隊每日只有 1 次挑戰機會（失敗也算），每天重置。</p><p data-info class="sub">【對戰組合】每位置各派 1 位英靈＋1 位神人（英靈★＝符合該位置；神人★＝與所選英靈同路線，冷卻 -12%）。</p><p data-info class="sub">【略過戰鬥】已擊敗的戰隊，可選擇略過戰鬥：消耗當天唯一的挑戰機會，領重複挑戰獎勵（40%）。</p><p data-info class="sub" style="margin:4px 0">挑戰歷屆天穹盃冠軍戰隊：五個位置各派一位英靈與神人，依序單挑，先拿 3 勝者獲勝。需依序擊敗 拂曉軍團 → 白星軍團 → 赤焰王朝 → 銀鋒戰隊 → 絕對王座 才會解鎖下一隊。</p>
     <div id="dlTabs"></div>
     <div id="dlBody"></div>
   </div>
@@ -2790,8 +2790,8 @@ function growItems() {
     if (gateOpen('cm')) { cmRoll(); const ok = CM.list.filter(x => !x.done && save.cown[x.champ] && save.own[x.hero]).length, lack = CM.list.filter(x => !x.done && !(save.cown[x.champ] && save.own[x.hero])).length;
       if (ok) free.push({ t: `${ok} 張委託可以接受`, d: '已擁有指定的英靈與神人，完成可得金幣；全部完成再加碼 5,000', b: '前往', go: () => openCm() });
       if (lack) free.push({ t: `${lack} 張委託缺少指定英靈或神人`, d: '委託不再借調，需自行擁有；到招募抽取後即可接受', b: '招募', go: () => { openPanel('ovRecruit'); } }); }
-    if (gateOpen('raid')) { const R = RAIDS.find(r => RS.clr[r.id] > 0 && raidLeft(r.id) > 0 && raidSkLeft(r.id) > 0); if (R) free.push({ t: `${R.short} 今日可略過 1 次`, d: '已討伐的 Boss 每日只能略過一次（領金幣與尾刀祝福），其餘次數需親自挑戰', b: '前往', go: () => { rdTab = R.id; renderRaid(); $('ovRaid').hidden = false; } }); }
-    if (gateOpen('duel')) { const T = DUEL_TEAMS.find(t => DS.clr[t.id] && dlOpen(t.id) && dlLeft(t.id) > 0 && dlSkLeft(t.id) > 0); if (T) free.push({ t: `${T.name} 今日可略過 1 次`, d: '已擊敗的戰隊每日只能略過一次（40% 獎勵），其餘次數需親自挑戰', b: '前往', go: () => { dlTab = T.id; renderDuel(); $('ovDuel').hidden = false; } }); }
+    if (gateOpen('raid')) { const R = RAIDS.find(r => RS.clr[r.id] > 0 && raidLeft(r.id) > 0 && raidSkLeft(r.id) > 0); if (R) free.push({ t: `${R.short} 今日可略過 1 次`, d: '已討伐的 Boss 可略過戰鬥（領金幣與尾刀祝福），會用掉今天唯一的挑戰機會', b: '前往', go: () => { rdTab = R.id; renderRaid(); $('ovRaid').hidden = false; } }); }
+    if (gateOpen('duel')) { const T = DUEL_TEAMS.find(t => DS.clr[t.id] && dlOpen(t.id) && dlLeft(t.id) > 0 && dlSkLeft(t.id) > 0); if (T) free.push({ t: `${T.name} 今日可略過 1 次`, d: '已擊敗的戰隊可略過戰鬥（40% 獎勵），會用掉今天唯一的挑戰機會', b: '前往', go: () => { dlTab = T.id; renderDuel(); $('ovDuel').hidden = false; } }); }
   } catch (e) {}
   gold.forEach(x => { x.sc = x.cost > 0 ? x.w / (x.cost / 1000) : 0; });
   gold.sort((a, b) => b.sc - a.sc);
@@ -4201,7 +4201,7 @@ window.addEventListener('keydown', e => {
 /* ---------- BATTLE SETUP ---------- */
 /* ---------- BOSS 副本（限時車輪戰） ---------- */
 
-const RAID_DAILY = 3;
+const RAID_DAILY = 1;
 const RAID_LN = {
   baron: { intro: ['吾乃虛空之主，爾等不過是養分。', '又來一批送死的英雄？'], idle: ['你們的攻擊，連我的鱗片都刮不破。', '虛空正在吞噬你們的希望。', '跪下，或者被吞掉——二選一。', '渺小的蟲子，還在掙扎。', '我的幼蟲餓了。', '你們撐不過這一分鐘。'], fall: ['又倒下一個，下一個！', '這就是英雄？不堪一擊。', '虛空多了一份養料。', '換人也沒用，結局不會改變。'], swap: ['新來的？一樣是死路。', '輪番上陣，不過是延長痛苦。', '我記住你的味道了。'], low: ['你的血快流光了，還不逃？', '閉上眼睛吧，這樣比較快。'], phase: ['夠了！虛空之力，覺醒！', '你們……激怒我了！', '全部，化為虛無！'], time: ['時間快到了，你們輸定了。', '沙漏見底之時，就是你們的終點。'], dying: ['不可能……我是深淵的暴君……', '這點傷……我還能撐……'] },
   herald: { intro: ['我的眼，看透你們每一個弱點。', '凝視深淵者，亦被深淵凝視。'], idle: ['我看見你們的恐懼了。', '你們的走位，毫無章法。', '我的衝鋒，無人能擋。', '眼睛，永遠不會眨。', '逃？你們能逃去哪？', '每一步，都在我的預料之中。'], fall: ['我早就看見這個結局。', '倒下了？真可惜。', '下一個，請。'], swap: ['新面孔？我也看透你了。', '你的弱點，寫在臉上。'], low: ['生命快見底了，還不退？', '你已經看不清路了吧？'], phase: ['眼睛，睜開了。', '接受審判吧！', '我要動真格了！'], time: ['時間，站在我這一邊。', '你們的機會正在流逝。'], dying: ['我的眼……竟然被蒙蔽……', '不……我看見了……自己的終局……'] },
@@ -4291,7 +4291,7 @@ function startRaid(id) {
   const R = RAIDS.find(r => r.id === id); if (!R) return;
   const team = RS.team.filter(c => save.cown[c]).slice(0, 5);
   if (!team.length) { toast('請先選擇出戰英靈'); return; }
-  if (raidLeft(id) <= 0) { toast('今日挑戰次數已用完（每日 ' + RAID_DAILY + ' 次，明日重置）'); return; }
+  if (raidLeft(id) <= 0) { toast('這個 Boss 今天的挑戰機會已用完（每個關卡每日 1 次，明日重置）'); return; }
   DUEL_CUR = null; raidUse(id); $('ovRaid').hidden = true; startBattle(R.si, false, null, { R, team });
 }
 function mkRaidBoss(R, D, side, i) {
@@ -4639,7 +4639,7 @@ const DROLE = [
   { hp: 1.15, dmg: .95, r: 44, spd: 1, kit: ['slam', 'charge'], wp: 'sword' }, { hp: 1, dmg: 1.05, r: 42, spd: 1.15, kit: ['charge', 'charge', 'slam'], wp: 'blades' },
   { hp: .9, dmg: 1.1, r: 42, spd: .95, kit: ['barrage', 'slam'], wp: 'staff' }, { hp: .85, dmg: 1.15, r: 42, spd: .9, kit: ['barrage', 'barrage', 'charge'], wp: 'gun' }, { hp: 1.2, dmg: .7, r: 46, spd: .9, kit: ['slam', 'barrage'], wp: 'shield' }
 ];
-const DUEL_HP = 1100000, DUEL_DMG = 400, DUEL_TIER_HP = [1, 1.5, 2.1, 2.9, 4], DUEL_TIER_D = [1, 1.35, 1.8, 2.4, 3.2], DUEL_T = 90, DUEL_DAILY = 3;
+const DUEL_HP = 1100000, DUEL_DMG = 400, DUEL_TIER_HP = [1, 1.5, 2.1, 2.9, 4], DUEL_TIER_D = [1, 1.35, 1.8, 2.4, 3.2], DUEL_T = 90, DUEL_DAILY = 1;
 RAID_DEF.duel = .22; RAID_PCT.duel = .10;
 RAID_LN.duel = { intro: ['讓我看看你的實力。'], idle: ['就這樣？', '別讓我失望。', '這點程度還不夠！', '專心點，我可不會留情。'], phase: ['認真起來了！', '看好了！'], fall: ['結束了。'], swap: [], time: ['時間快沒了喔！'], low: ['撐不住了嗎？'], dying: ['怎麼可能……！'] };
 const DS = Object.assign({ setup: {}, clr: {}, best: {}, day: null }, store.get('cany.duel', {}) || {});
@@ -4682,7 +4682,7 @@ function duelStart(id) {
   const T = DUEL_TEAMS.find(t => t.id === id); if (!T) return;
   if (!dlOpen(id)) { toast('請先擊敗上一支冠軍戰隊'); return; }
   if (!dlValid()) { toast('請為五個位置各選一位不重複的英靈'); return; }
-  if (dlLeft(id) <= 0) { toast('今日挑戰次數已用完（每隊每日 ' + DUEL_DAILY + ' 次）'); return; }
+  if (dlLeft(id) <= 0) { toast('這支戰隊今天的挑戰機會已用完（每個關卡每日 1 次，明日重置）'); return; }
   dlUse(id); DS.run = { t: T, i: 0, w: 0, l: 0, res: [] }; duelRound();
 }
 function duelRound() {
@@ -10414,7 +10414,7 @@ function raidSkip(id) {
   const R = RAIDS.find(r => r.id === id); if (!R) return;
   if (!(RS.clr[id] > 0)) { toast('需先討伐成功一次才能略過'); return; }
   if (raidLeft(id) <= 0) { toast('今日挑戰次數已用完'); return; }
-  if (raidSkLeft(id) <= 0) { toast('今日已略過過一次，其餘次數請親自挑戰'); return; }
+  if (raidSkLeft(id) <= 0) { toast('今日已略過過了'); return; }
   const n = 1; RS.day.s = RS.day.s || {}; RS.day.s[id] = 1;
   let gold = 0; for (let i = 0; i < n; i++) { raidUse(id); gold += R.gold; RS.clr[id] = (RS.clr[id] || 0) + 1; }
   const who = RS.team.find(c => save.cown[c]), ch = who && CHAMP_BY[who]; if (ch) RS.buff[who] = { boss: id, until: Date.now() + RAID_BUFF_MS };
@@ -10426,7 +10426,7 @@ function duelSkip(id) {
   const T = DUEL_TEAMS.find(t => t.id === id); if (!T) return;
   if (!DS.clr[id]) { toast('需先擊敗該戰隊一次才能略過'); return; }
   if (dlLeft(id) <= 0) { toast('今日挑戰次數已用完'); return; }
-  if (dlSkLeft(id) <= 0) { toast('今日已略過過一次，其餘次數請親自挑戰'); return; }
+  if (dlSkLeft(id) <= 0) { toast('今日已略過過了'); return; }
   const n = 1; DS.day.s = DS.day.s || {}; DS.day.s[id] = 1;
   let gold = 0, sx = 0; for (let i = 0; i < n; i++) { dlUse(id); gold += Math.round(T.gold * .4); DS.clr[id] = (DS.clr[id] || 0) + 1; if (Math.random() < .55) sx++; } gainSr(sx);
   save.gold += gold; persist(); dsSave(); SFX.win();
@@ -10711,6 +10711,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a33', d: '2026-12-15', tag: '調整', t: 'BOSS 副本・冠軍挑戰每日 1 次', ls: ['每個 Boss、每支冠軍戰隊，每天只有 1 次挑戰機會（失敗也算），每天重置。', '已通關者可選擇「略過戰鬥」，會用掉當天唯一的機會。'] },
   { id: 'a32', d: '2026-12-15', tag: '修正', t: '養成建議：傳說裝備提示', ls: ['只在該傳說裝備屬於「目前最佳搭配」且尚未裝備時才提示，不再建議換成較弱的裝備。'] },
   { id: 'a31', d: '2026-12-14', tag: '優化', t: '英靈・神人頁面精簡', ls: ['卡片只顯示名稱、等級、星級與一行重點，武器／被動／大招說明收進「技能詳情」，點開才展開（展開狀態會記住）。', '收藏加成改為一行精簡顯示，詳細規則收進標題旁「!」。'] },
   { id: 'a30', d: '2026-12-14', tag: '新增', t: '全服戰力榜・略過次數與委託調整', ls: ['名人堂新增「全服戰力榜」：前三名以主視覺展示，可每日膜拜一次（榜單為遊戲內模擬名單）。', 'BOSS 副本與冠軍挑戰：通關後每日只能「略過戰鬥」1 次（領獎勵），其餘次數需親自挑戰；移除「略過全部」。', '委託任務取消借調：指定的英靈與神人都必須已擁有才能接受，並以你自己的等級出戰；每日委託會優先從你擁有的角色中挑選。', '各系統的說明文字收進標題旁的「!」按鈕，點擊才顯示詳細說明，畫面更簡潔。', '養成建議新增：最佳搭配中尚未裝備的傳說裝備、可接受／缺角色的委託、今日可略過的副本與冠軍。'] },
@@ -10771,7 +10772,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v291', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v292', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
