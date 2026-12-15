@@ -282,6 +282,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .panelhead{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;position:sticky;top:calc(-1 * max(20px,env(safe-area-inset-top,0px)));z-index:20;padding:max(20px,env(safe-area-inset-top,0px)) 0 8px;margin-top:calc(-1 * max(20px,env(safe-area-inset-top,0px)));background:linear-gradient(#0c0e1a 88%,rgba(12,14,26,0))}
 .panelhead h2{margin:0!important;white-space:nowrap}
 .panelhead .grow{flex:1;min-width:0}
+@media(max-width:520px){.panelhead{gap:8px}.panelhead h2{font-size:22px}#rdGold,#dlGold{display:none}#rcGold{flex-basis:100%;order:9;font-size:12px}.cmft .btn{white-space:nowrap}}
+
 .champ{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .champ.on{border-color:var(--cc,var(--gold));background:var(--panel-2)}
 .champ.locked{opacity:.55}
@@ -463,6 +465,20 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
 #gdO{position:fixed;inset:0;z-index:9250;background:rgba(3,4,12,.72);display:flex;align-items:center;justify-content:center;padding:18px}#gdO[hidden]{display:none}.gdc{width:min(380px,100%);background:linear-gradient(170deg,#1c1a34,#10101e);border:1px solid var(--gold);border-radius:16px;padding:18px 18px 16px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.7);animation:gdIn .25s ease-out}.gdi{font-size:44px;line-height:1.1}.gdc h3{margin:6px 0 8px;font-family:var(--f-disp);color:var(--gold);font-size:20px;letter-spacing:.08em}.gdc ul{list-style:none;margin:0 0 14px;padding:0;text-align:left;font-size:13.5px;line-height:1.65;color:var(--fg)}.gdc li{position:relative;padding:3px 0 3px 16px}.gdc li::before{content:'◆';position:absolute;left:0;top:4px;color:var(--gold);font-size:10px}.gdc .btn{width:100%;padding:11px}
 @keyframes gdIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 .cdsum{margin:0 0 12px;padding:10px 12px;border:1px solid #3a4a7a;border-radius:10px;background:rgba(20,26,50,.6)}.cdsum b{font-size:15px;color:var(--gold)}.cdsum .elbar{margin:6px 0}.cdsum small{color:var(--mute);font-size:12px}.cdi.unk{opacity:.6}.cdi.unk h4::after{content:'未發現';margin-left:6px;font-size:11px;color:var(--mute);font-weight:400}
+.gst{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px;background:#141728}
+.cdsum{margin:0 0 10px;padding:10px 12px}.cdsr{display:flex;align-items:center;gap:10px}.cdsr b{white-space:nowrap}.cdsr .elbar{flex:1;margin:0}
+.cdtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.cdtab{padding:8px 2px;border:1px solid var(--line);border-radius:8px;background:#141728;color:var(--bone);font:900 15px var(--f-disp);letter-spacing:.06em;display:flex;flex-direction:column;align-items:center;gap:1px}.cdtab small{font:12px sans-serif;color:var(--mute);letter-spacing:0}.cdtab.on{border-color:var(--gold);color:var(--gold);background:rgba(255,200,60,.1)}
+.cdx h3 small{margin-left:8px;font-size:12px;color:var(--mute);font-weight:400;letter-spacing:0}
+.cdl{display:grid;gap:6px}
+.cdr{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#141728;cursor:pointer;min-width:0}
+.cdr.sk{border-left:4px solid var(--q)}.cdr.unk{opacity:.55}
+.cdr b{font-size:15px;display:block}.cdr b i{font-style:normal;font-size:11px;margin-left:6px}
+.cdr small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.cdr.open small{-webkit-line-clamp:unset;display:block}
+.cdr em{font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap;align-self:center}
+.cdr.got{border-color:#ffd24a}.cdr.got em{color:#ffd24a}.cdr.got small{color:var(--bone)}
+.cdr .evt{flex:none;min-width:48px;text-align:center}
+
 .cfx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9190}.cfx i{position:absolute;top:-16px;width:8px;height:14px;opacity:.95;animation:cfall linear forwards}@keyframes cfall{to{transform:translate3d(var(--dx),108vh,0) rotate(var(--r))}}.cfb{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9191;pointer-events:none;font-family:var(--f-disp);font-weight:900;font-size:clamp(22px,6.4vw,40px);letter-spacing:.08em;color:#ffe9a0;text-shadow:0 0 18px #ffb43a,0 3px 0 #6a3a0a;white-space:normal;text-align:center;max-width:90vw;line-height:1.25;animation:cfb 2.8s ease-out forwards}@keyframes cfb{0%{opacity:0;transform:translateX(-50%) scale(.6)}15%{opacity:1;transform:translateX(-50%) scale(1.12)}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 #tipbox b{color:var(--gold);margin-right:8px;letter-spacing:.15em;font-size:12px}
 .banner em{font-style:normal;max-width:min(540px,86vw);margin-top:16px;font-size:clamp(12px,2.6vw,17px);line-height:1.8;color:var(--bone);letter-spacing:.06em;text-shadow:0 2px 10px rgba(0,0,0,.9)}
@@ -848,6 +864,34 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
 .raidcard{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;padding:12px 14px;border-radius:16px;border:1px solid #a45cff;color:#fff;cursor:pointer;text-align:left;background:linear-gradient(100deg,#2a0f4a,#5a1a3a 60%,#7a2a1a);box-shadow:0 0 22px -6px #a45cff,0 0 0 1px rgba(255,255,255,.05) inset;overflow:hidden}
 .raidcard::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);transform:translateX(-120%);animation:rcs 3.6s infinite}@keyframes rcs{to{transform:translateX(120%)}}
 .raidcard .rc-ico{font-size:34px;filter:drop-shadow(0 0 8px #ff8a3a)}.raidcard .rc-t{flex:1;min-width:0}.raidcard b{display:block;font-family:var(--f-disp);font-size:19px;letter-spacing:.06em}.raidcard small{display:block;font-size:12px;color:#e8d0ff;margin-top:2px}.raidcard .rc-go{font-weight:900;padding:7px 12px;border-radius:999px;background:var(--gold);color:#1a1200;font-size:13px}
+.raidcard small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.raidcard{padding:10px 14px;margin:6px 0}.raidcard .rc-ico{font-size:30px;width:38px;text-align:center}
+#pgGrow .tabs{grid-template-columns:repeat(3,1fr);gap:10px}
+#pgGrow .tabs button{padding:14px 0 12px;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid var(--line)}
+#pgGrow .tabs button::before{font-size:28px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,200,80,.35))}
+#tabChamp::before{content:"⚔️"}#tabHero::before{content:"🧙"}#tabCodex::before{content:"📜"}#tabGear::before{content:"🛡️"}#tabTower::before{content:"🗼"}#tabGrow::before{content:"📈"}#tabCmp::before{content:"💞"}#tabCoach::before{content:"🧭"}#tabCamp::before{content:"🏕️"}
+/* v295 戰鬥頁：四顆功能鍵放大、待辦單列橫滑、下方緊湊 */
+body #pgFight .sidebtn{width:76px;padding:10px 0 8px;font-size:14px;border-radius:16px}
+body #pgFight .sidebtn .si{font-size:30px;line-height:1.1}
+@media (max-width:560px){body #pgFight .idlerow{grid-template-columns:78px minmax(0,1fr) 78px;row-gap:8px}body #pgFight .idlerow .sidebtn{width:78px}body #pgFight .idlerow .chest{max-width:168px}}
+@media (min-width:561px){body #pgFight .sidebtn{width:96px;padding:14px 0 12px;font-size:16px}body #pgFight .sidebtn .si{font-size:38px}}
+body #pgFight .todo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px auto 0;padding:4px 12px 0}
+body #pgFight .todo::-webkit-scrollbar{display:none}
+body #pgFight .todo .tc{flex:none;white-space:nowrap;padding:4px 9px;font-size:12.5px}
+body #pgFight .todo .tt{display:none}
+body #pgFight .rank{margin:6px 0 2px;font-size:13px}
+body #pgFight .loadout{padding-top:6px}
+
+@media (min-width:900px) and (min-height:560px){
+ .home{max-width:880px}
+ #pgRaid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-content:start}
+ #pgRaid .pgh{grid-column:1/-1}
+ #pgGrow .tabs{grid-template-columns:repeat(3,1fr);gap:14px;padding:0 24px}
+ #pgGrow .tabs button{padding:24px 0 20px;font-size:20px}
+ #pgGrow .tabs button::before{font-size:36px}
+ .raidcard{margin:6px 0}
+}
+
+
 .grow-row .btn{white-space:nowrap}.gsec{margin:14px 0 6px;font-family:var(--f-disp);font-size:15px;letter-spacing:.06em;color:var(--gold)}
 .grow-row{display:flex;gap:10px;align-items:center;padding:9px 10px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04)}
 .grow-row .grow{min-width:0}.grow-row b{display:block;font-size:14px}.grow-row small{display:block;color:var(--muted,#9aa);font-size:12px;margin-top:2px}
@@ -1089,12 +1133,12 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="pgs" id="hmPages">
     <div class="pg" id="pgRaid">
       <h3 class="pgh">副本</h3>
-  <button class="raidcard" id="btnHall" style="border-color:#ff6ad5"><span class="rc-ico">🏅</span><span class="rc-t"><b>名人堂・排行榜</b><small>稱號・天梯／無盡／Boss／冠軍排名</small></span><span class="rc-go">查看 ›</span></button>
+  <button class="raidcard" id="btnHall" style="border-color:#ff6ad5"><span class="rc-ico">🏅</span><span class="rc-t"><b>名人堂・排行榜</b><small>全服戰力・稱號・各項排名</small></span><span class="rc-go">查看 ›</span></button>
   <button class="raidcard" id="btnRaid2"><span class="rc-ico">🐉</span><span class="rc-t"><b>BOSS 副本</b><small id="rcSub">巴爾卡・諭示者・四靈龍・太古龍王</small></span><span class="rc-go">挑戰 ›</span></button>
-  <button class="raidcard" id="btnCm" style="border-color:#ff8a9a"><span class="rc-ico">📜</span><span class="rc-t"><b>委託任務</b><small>每日更新・指定英靈＋神人・得金幣</small></span><span class="rc-go">接取 ›</span></button>
-  <button class="raidcard" id="btnTrial" style="border-color:#7ad0ff"><span class="rc-ico">🧪</span><span class="rc-t"><b>英靈試用副本</b><small>任選任何英靈＋神人試打・免費・不影響存檔</small></span><span class="rc-go">試用 ›</span></button>
+  <button class="raidcard" id="btnCm" style="border-color:#ff8a9a"><span class="rc-ico">📜</span><span class="rc-t"><b>委託任務</b><small>每日更新・指定隊伍・得金幣</small></span><span class="rc-go">接取 ›</span></button>
+  <button class="raidcard" id="btnTrial" style="border-color:#7ad0ff"><span class="rc-ico">🧪</span><span class="rc-t"><b>英靈試用副本</b><small>免費試打・不影響存檔</small></span><span class="rc-go">試用 ›</span></button>
   <button class="raidcard" id="btnDuel2" style="border-color:#ffd24a"><span class="rc-ico">🏆</span><span class="rc-t"><b>冠軍挑戰</b><small id="dcSub">拂曉軍團・白星軍團・赤焰王朝・銀鋒戰隊・絕對王座</small></span><span class="rc-go">挑戰 ›</span></button>
-  <button class="raidcard" id="btnElite" style="border-color:#ff6a3a;background:linear-gradient(100deg,#2a0f0a,#4a1a10 60%,#6a2414)"><span class="rc-ico">🔥</span><span class="rc-t"><b>精英副本</b><small id="elSub">主線關卡的高難度版・詞綴加身</small></span><span class="rc-go">挑戰 ›</span></button>
+  <button class="raidcard" id="btnElite" style="border-color:#ff6a3a;background:linear-gradient(100deg,#2a0f0a,#4a1a10 60%,#6a2414)"><span class="rc-ico">🔥</span><span class="rc-t"><b>精英副本</b><small id="elSub">主線高難度版・詞綴加身</small></span><span class="rc-go">挑戰 ›</span></button>
   <button class="raidcard endl" id="btnEnd"><span class="rc-ico">♾️</span><span class="rc-t"><b>無盡模式</b><small id="enSub"></small></span><span class="rc-go">挑戰 ›</span></button>
   <button class="raidcard tower" id="btnTower2" style="border-color:#5ad8ff"><span class="rc-ico">🗼</span><span class="rc-t"><b>天梯之塔</b><small>一對一單挑・逐層挑戰</small></span><span class="rc-go">挑戰 ›</span></button>
     </div>
@@ -2505,10 +2549,10 @@ function renderGear() {
     $('gearSlots').innerHTML = `<div class="gdoll">${slot('head', 1, 1)}${slot('body', 1, 2)}${slot('foot', 1, 3)}${svg}${slot('mouse', 3, 1)}${slot('mic', 3, 2)}${slot('mon', 3, 3)}</div>`; }
   const gs = gearSet(eq);
   $('gearSet').innerHTML = Object.keys(gs.cnt).sort((a, c) => gs.cnt[c] - gs.cnt[a]).map(k => `<span class="chip set ${gs.cnt[k] >= 2 ? 'on' : ''}">${k}<i>${gs.cnt[k]}/6</i></span>`).join('') +
-    `<small class="muted" style="flex-basis:100%;font-size:12px;line-height:1.5">同品牌套裝（取件數最多的品牌）：2 件 ${SET_TXT[2]}；3 件 ${SET_TXT[3]}；4 件 ${SET_TXT[4]}。${gs.n >= 2 ? `<b style="color:var(--gold)">目前啟用：${gs.brand} ${gs.n} 件</b>` : ''}</small>`;
-  { const cp = gcCP(), have = GEARS.filter(g => gearLv(g.id)).length, full = GEARS.filter(g => gearLv(g.id) >= GMAX).length; $('gearCol').innerHTML = `<div class="cbt"><b>裝備收藏</b>已收集 ${have}/${GEARS.length}　滿級 ${full}　收藏點數 <b style="margin:0">${cp}</b> / ${GC_CAP}</div><div class="cbb"><i style="width:${Math.min(cp, GC_CAP) / GC_CAP * 100}%"></i></div><div class="cbt">全隊永久加成：<span style="color:var(--gold)">傷害 +${(gcEff() * .008).toFixed(1)}%</span>、<span style="color:var(--jade)">最大生命 +${(gcEff() * .012).toFixed(1)}%</span>（上限 傷害 +${(GC_EFFMAX * .008).toFixed(1)}%、生命 +${(GC_EFFMAX * .012).toFixed(1)}%；與神人、英靈收藏疊加）</div><small>每件裝備：（稀有度 +1）×（2 + 等級 + 進階×4）點。超過 ${GC_SOFT} 點後每點只算 ${GC_RATE * 100}% 效果，最高 ${GC_CAP} 點。</small>`; }
+    `<details class="cdt" data-did="gset" style="flex-basis:100%"><summary>${gs.n >= 2 ? `套裝啟用：${gs.brand} ${gs.n} 件` : '套裝效果（同品牌 2/3/4 件）'}</summary><small class="muted" style="font-size:12px;line-height:1.5">取件數最多的品牌：2 件 ${SET_TXT[2]}；3 件 ${SET_TXT[3]}；4 件 ${SET_TXT[4]}。</small></details>`;
+  { const cp = gcCP(), have = GEARS.filter(g => gearLv(g.id)).length, full = GEARS.filter(g => gearLv(g.id) >= GMAX).length; $('gearCol').innerHTML = `<div class="cbt"><b>裝備收藏</b>${have}/${GEARS.length}　<span style="color:var(--gold)">傷害 +${(gcEff() * .008).toFixed(1)}%</span>　<span style="color:var(--jade)">生命 +${(gcEff() * .012).toFixed(1)}%</span></div><div class="cbb"><i style="width:${Math.min(cp, GC_CAP) / GC_CAP * 100}%"></i></div><details class="cdt" data-did="gcol"><summary>收藏點 ${cp} / ${GC_CAP}・滿級 ${full}</summary><small>每件裝備：（稀有度 +1）×（2 + 等級 + 進階×4）點。超過 ${GC_SOFT} 點後每點只算 ${GC_RATE * 100}% 效果，最高 ${GC_CAP} 點。上限 傷害 +${(GC_EFFMAX * .008).toFixed(1)}%、生命 +${(GC_EFFMAX * .012).toFixed(1)}%；與神人、英靈收藏疊加。</small></details>`; }
   const b = gearB();
-  $('gearSum').innerHTML = `<span class="gess">🔷 精華 ${save.gEss | 0}</span>　` + `目前加成：生命 +${Math.round(b.hp * 100)}%　減傷 +${(b.red * 100).toFixed(1)}%　攻速 +${(b.spd * 100).toFixed(1)}%　暴擊 +${(b.crit * 100).toFixed(1)}%　暴傷 +${Math.round(b.cm * 100)}%　冷卻 -${(b.cd * 100).toFixed(1)}%　傷害 +${(b.dmg * 100).toFixed(1)}%　移速 +${Math.round(b.mv * 100)}%　閃避 +${(b.dg * 100).toFixed(1)}%`;
+  $('gearSum').innerHTML = `<span class="gess">🔷 精華 ${save.gEss | 0}</span> ` + [['生命', b.hp * 100, 0, '%'], ['減傷', b.red * 100, 1, '%'], ['攻速', b.spd * 100, 1, '%'], ['暴擊', b.crit * 100, 1, '%'], ['暴傷', b.cm * 100, 0, '%'], ['冷卻', b.cd * 100, 1, '%', '-'], ['傷害', b.dmg * 100, 1, '%'], ['移速', b.mv * 100, 0, '%'], ['閃避', b.dg * 100, 1, '%']].filter(x => x[1] > 0.04).map(x => `<span class="gst">${x[0]} ${x[4] || '+'}${x[1].toFixed(x[2])}%</span>`).join('') || '<span class="muted">尚未裝備</span>';
   $('gearList').innerHTML = Object.keys(GCAT).map(cat => `<h3 class="gh">${GCAT[cat].n}<small>${GCAT[cat].e}</small></h3><div class="ggrid">` + GEARS.filter(g => g.cat === cat).map(g => {
     const n = gearLv(g.id), on = eq[cat] === g.id;
     return n ? `<div class="gcard ${on ? 'on' : ''}" style="--rc:${GRAR[g.r].c}"><img src="${gearUrl(g)}" alt=""><div class="gi"><div class="gh1"><span class="rar">${GRAR[g.r].n}</span><span class="gnm">${g.name}</span><b>${g.brand}</b></div><span class="gpl">${gearEff(g).split('、').map(t => `<i class="mn">${t}</i>`).join('')}</span>${gearAxH(g)}<small>Lv${n}/${GMAX}${gearTier(g.id) ? `　${'★'.repeat(gearTier(g.id))}${'☆'.repeat(GTMAX - gearTier(g.id))}進階` : ''}${n < GMAX ? (g.r <= 1 ? '　重複獲得→精華' : '　重複獲得→升 1 級') : `　已滿級・再掉落換 ${GOVF[g.r]} 金幣${gearTier(g.id) < GTMAX ? `＋進階碎片（${gearSh(g.id)}/${GSH[gearTier(g.id)]}）` : ''}`}</small></div><div class="gbt"><button class="btn small ${on ? '' : 'primary'}" data-g="${g.id}" ${on ? 'disabled' : ''}>${on ? '裝備中' : '裝備'}</button>${n < 10 ? `<button class="btn small" data-gup="${g.id}" ${(save.gEss | 0) < gearEssCost(g) ? 'disabled' : ''}>強化 🔷${gearEssCost(g)}</button>` : n < GMAX ? `<button class="btn small" data-gup="${g.id}" ${save.gold < gearUpCost(g) ? 'disabled' : ''}>強化 ${gearUpCost(g).toLocaleString()}</button>` : ''}${g.r >= 2 ? `<button class="btn small" data-grr="${g.id}" ${(save.gEss | 0) < GRR[g.r] ? 'disabled' : ''}>重鑄 🔷${GRR[g.r]}</button>${save.gearQp && save.gearQp[g.id] ? `<button class="btn small" data-gundo="${g.id}">換回 ${Math.round(save.gearQp[g.id] * 100)}%</button>` : ''}` : ''}${n >= GMAX && gearTier(g.id) < GTMAX ? `<button class="btn small primary" data-gadv="${g.id}" ${gearSh(g.id) < GSH[gearTier(g.id)] || save.gold < gearAdvCost(g) ? 'disabled' : ''}>進階 ${gearAdvCost(g).toLocaleString()}</button>` : ''}</div></div>`
@@ -2929,7 +2973,7 @@ function rcPull(n) {
 
 function rcPaint(o) {
   const own = r => o.pool.filter(x => x.rar === r && o.owned(x)).length, cnt = r => o.pool.filter(x => x.rar === r).length;
-  $('rcInfo').innerHTML = `<p class="muted" style="font-size:13px;margin:10px 0 0">${o.desc}</p>` +
+  $('rcInfo').innerHTML = `<details class="cdt" data-did="rcd"><summary>招募說明</summary><small class="muted" style="font-size:13px">${o.desc}</small></details>` +
     `<div class="rates">${[3, 2, 1].map(r => `<div class="rate" style="--rc:${RARC[r]}"><b>${RC_RATE[r]}%</b><small>${RARN[r]}・卡池 ${cnt(r)} 位</small><em>已擁有 ${own(r)}/${cnt(r)}</em></div>`).join('')}</div>` +
     `<div class="pity" title="保底進度"><div style="width:${Math.min(100, o.pity / o.pityMax * 100)}%"></div><span>神話保底　${o.pity} / ${o.pityMax}　（十連至少 1 位傳奇以上）</span></div>` +
     `<div class="btnrow" style="margin:8px 0 0"><button class="btn small" id="rcList">查看${o.listName}</button></div>`;
@@ -2939,7 +2983,7 @@ function rcPaint(o) {
   $('rcBtn1').disabled = have < o.one; $('rcBtn10').disabled = have < o.ten;
   const tl = rcRes ? [3, 2, 1].map(r => [r, rcRes.filter(x => x.h.rar === r).length]).filter(x => x[1]) : [];
   $('rcSum').innerHTML = rcRes ? `<p class="rsum">本次獲得：${tl.map(([r, n]) => `<b style="color:${RARC[r]}">${RARN[r]} ×${n}</b>`).join('　')}　${rcRes.filter(x => x.tag === 'NEW').length ? `<b style="color:#ff7a8a">新成員 ×${rcRes.filter(x => x.tag === 'NEW').length}</b>` : ''}</p>` : '';
-  $('rcRes').innerHTML = rcRes ? rcRes.map((x, i) => `<div class="rcard" style="--rc:${RARC[x.h.rar]};animation-delay:${i * .07}s"><span class="tag ${x.tag === 'NEW' ? 'new' : ''}">${x.tag}</span><div class="emb ${chK(x.h)}" style="--cc:${x.h.color}">${chL(x.h)}</div><b>${x.h.name}</b><small>${x.h.role}・${RARN[x.h.rar]}</small></div>`).join('') : `<p class="muted">${o.empty}</p>`;
+  $('rcRes').innerHTML = rcRes ? rcRes.map((x, i) => `<div class="rcard" style="--rc:${RARC[x.h.rar]};animation-delay:${i * .07}s"><span class="tag ${x.tag === 'NEW' ? 'new' : ''}">${x.tag}</span><div class="emb ${chK(x.h)}" style="--cc:${x.h.color}">${chL(x.h)}</div><b>${x.h.name}</b><small>${x.h.role}・${RARN[x.h.rar]}</small></div>`).join('') : `<p class="muted">${o.empty.split("。")[0]}。</p>`;
 }
 function renderChampRecruit() {
   rcPaint({ tk: 'c', tkn: '英靈招募券', pool: CHAMPS, owned: c => save.cown[c.id], pity: +save.pity.champ || 0, pityMax: CC_PITY, one: CC_ONE, ten: CC_TEN, listName: '英靈名單', empty: '使用英靈招募券招募英靈。招到的英靈可在「英靈」頁出戰、升級、點天賦，集滿 5 位即可挑戰天梯之塔。',
@@ -2987,7 +3031,7 @@ function skUpHtml() {
 function renderSkillRecruit() {
   const have = save.tk.s, pity = +save.sk.pity || 0, cnt = q => PASSIVES.filter(p => p.q === q).length;
   const adv = q => PASSIVES.filter(p => p.q === q).reduce((a, p) => a + skAdv(p.id), 0);
-  $('rcInfo').innerHTML = `<p class="muted" style="font-size:13px;margin:10px 0 0">使用「神技招募券」招募神技碎片（來源：每日簽到、每日任務、掛機寶箱、成就）。神技分三種品質，<b>品質越高，同等級下效果與傷害越強</b>（稀有＋1、史詩＋2 等效等級）；碎片請到「養成 → 神技」圖鑑升級「進階強化」★1～5，進一步提高威力。每次招募獲得 ${SK_SH} 枚該神技的碎片。</p>` +
+  $('rcInfo').innerHTML = `<details class="cdt" data-did="rcd"><summary>招募說明</summary><small class="muted" style="font-size:13px">使用「神技招募券」招募神技碎片（來源：每日簽到、每日任務、掛機寶箱、成就）。神技分三種品質，<b>品質越高，同等級下效果與傷害越強</b>（稀有＋1、史詩＋2 等效等級）；碎片請到「養成 → 神技」圖鑑升級「進階強化」★1～5，進一步提高威力。每次招募獲得 ${SK_SH} 枚該神技的碎片。</small></details>` +
     `<div class="rates">${[3, 2, 1].map(q => `<div class="rate" style="--rc:${SQC[q]}"><b>${SK_RATE[q]}%</b><small>${SQN[q]}・${cnt(q)} 種</small><em>進階 ★${adv(q)}/${cnt(q) * 5}</em></div>`).join('')}</div>` +
     `<div class="pity" title="保底進度"><div style="width:${Math.min(100, pity / SK_PITY * 100)}%"></div><span>史詩保底　${pity} / ${SK_PITY}　（十連至少 1 門稀有以上）</span></div>`;
   const btn = (n, cost, sub) => `<b>招募 ×${n}</b><span>🎫 神技招募券 ×${cost}</span><small>${have < cost ? `神技招募券不足（缺 ${cost - have}）` : sub}</small>`;
@@ -3895,18 +3939,31 @@ $('heroGrid').addEventListener('click', e => {
   renderHeroes();
 });
 { const cb = document.getElementById('cdxBody'); if (cb) cb.addEventListener('click', e => { const b = e.target.closest('button[data-up]'); if (b && !b.disabled) skUpgrade(b.dataset.up); }); }
+let CDXT = 'sk';
 function renderCodex() {
   const nEvo = EVOS.filter(e => save.evoN[e.id]).length;
-  const evoHtml = `<div class="cdx"><h3 style="color:#ffd24a">神技突破・超神技<small style="font-size:13px;color:var(--mute);margin-left:10px">已解鎖 ${nEvo} / ${EVOS.length}</small></h3><p class="sub" style="margin:0 0 10px">單一神技升到 Lv5，三選一就會出現金色突破卡（佔用一次選擇）。突破後該神技成為超神技，並額外獲得下列強化。</p><div class="grid">` +
-    EVOS.map(e => { const A = PASSIVE_BY[e.a], c = save.evoN[e.id] | 0; return `<div class="cdi evo ${c ? 'got' : ''}"><div class="row"><h4>${e.name}</h4><span class="ref">${c ? '已突破 ×' + c : '尚未解鎖'}</span></div><div class="evreq"><span class="evt ${A.cat}">${A.name}</span><em>Lv5 即可突破</em></div><p>${e.desc}</p></div>`; }).join('') + '</div></div>';
   const rz = save.rz || {}, sk = save.skMax || {}, nSk = PASSIVES.filter(p => sk[p.id]).length;
   let nRz = 0; Object.keys(SETS).forEach(c => SETS[c].t.forEach((_, k) => { if (rz[c + k]) nRz++; }));
   const totAll = PASSIVES.length + 9 + EVOS.length, gotAll = nSk + nRz + nEvo, pct = Math.round(gotAll / totAll * 100);
-  const rzHtml = `<div class="cdx"><div class="cdsum"><b>圖鑑完成度 ${pct}%</b><div class="elbar"><i style="width:${pct}%"></i></div><small>神技 ${nSk}/${PASSIVES.length}・共鳴 ${nRz}/9・突破 ${nEvo}/${EVOS.length}</small></div><h3 style="color:#9ad0ff">共鳴組合<small style="font-size:13px;color:var(--mute);margin-left:10px">已發現 ${nRz} / 9</small></h3><div class="grid">` +
-    Object.keys(SETS).map(c => SETS[c].t.map((t, k) => { const c0 = rz[c + k] | 0; return `<div class="cdi evo ${c0 ? 'got' : ''}"><div class="row"><h4>${SETS[c].name} ${['Ⅰ', 'Ⅱ', 'Ⅲ'][k]}</h4><span class="ref">${c0 ? '已觸發 ×' + c0 : '尚未發現'}</span></div><div class="evreq"><span class="evt ${c}">${CATN[c]}</span><em>同類神技等級合計 ${SET_AT[k]}</em></div><p>${c0 ? t : '？？？（湊齊條件即可解鎖效果）'}</p></div>`; }).join('')).join('') + '</div></div>';
-  $('cdxBody').innerHTML = rzHtml + skUpHtml() + evoHtml + ['rune', 'summ', 'item'].map(cat => `<div class="cdx"><h3>${CATN[cat]}</h3><div class="grid">` +
-    PASSIVES.filter(p => p.cat === cat).map(p => `<div class="cdi ${(save.skMax || {})[p.id] ? '' : 'unk'}"><div class="row"><h4>${p.name} <span style="color:${SQC[p.q]};font-size:12px">${SQN[p.q]}${skAdv(p.id) ? ' ★' + skAdv(p.id) : ''}</span></h4><span class="ref">${p.ref}</span></div><p>${p.desc(effLv(p.id, 1))}</p></div>`).join('') + '</div><div class="cdi" style="margin-top:10px;border-color:var(--gold-d)"><div class="row"><h4>' + SETS[cat].name + '</h4><span class="ref">同類神技等級合計</span></div>' + SETS[cat].t.map((t, i) => `<p>${SET_AT[i]} 級：${t}</p>`).join('') + '</div></div>').join('');
+  const tabs = [['sk', '神技', nSk + '/' + PASSIVES.length], ['up', '進階', ''], ['rz', '共鳴', nRz + '/9'], ['ev', '突破', nEvo + '/' + EVOS.length]];
+  const head = `<div class="cdsum"><div class="cdsr"><b>圖鑑 ${pct}%</b><div class="elbar"><i style="width:${pct}%"></i></div></div><div class="cdtabs">` + tabs.map(t => `<button class="cdtab ${CDXT === t[0] ? 'on' : ''}" data-cdt="${t[0]}">${t[1]}${t[2] ? `<small>${t[2]}</small>` : ''}</button>`).join('') + '</div></div>';
+  let body = '';
+  if (CDXT === 'rz') {
+    body = '<div class="cdx"><div class="cdl">' + Object.keys(SETS).map(c => SETS[c].t.map((t, k) => { const c0 = rz[c + k] | 0; return `<div class="cdr ${c0 ? 'got' : ''}"><span class="evt ${c}">${CATN[c]}${['Ⅰ', 'Ⅱ', 'Ⅲ'][k]}</span><div class="grow"><b>${SET_AT[k]} 級</b><small>${c0 ? t : '？？？ 湊齊後解鎖'}</small></div><em>${c0 ? '×' + c0 : '未發現'}</em></div>`; }).join('')).join('') + '</div></div>';
+  } else if (CDXT === 'ev') {
+    body = '<div class="cdx"><div class="cdl">' + EVOS.map(e => { const A = PASSIVE_BY[e.a], c = save.evoN[e.id] | 0; return `<div class="cdr cdt2 ${c ? 'got' : ''}"><span class="evt ${A.cat}">${A.name}</span><div class="grow"><b>${e.name}</b><small>${c ? e.desc : '？？？ ' + A.name + ' 升到 Lv5 解鎖'}</small></div><em>${c ? '×' + c : '未解鎖'}</em></div>`; }).join('') + '</div></div>';
+  } else if (CDXT === 'up') {
+    body = skUpHtml();
+  } else {
+    body = ['rune', 'summ', 'item'].map(cat => `<div class="cdx"><h3>${CATN[cat]}<small>${SETS[cat].name}：${SET_AT.map((n, i) => n + '級').join('/')}</small></h3><div class="cdl">` +
+      PASSIVES.filter(p => p.cat === cat).map(p => `<div class="cdr sk ${sk[p.id] ? '' : 'unk'}" style="--q:${SQC[p.q]}"><div class="grow"><b>${p.name}<i style="color:${SQC[p.q]}">${SQN[p.q]}${skAdv(p.id) ? ' ★' + skAdv(p.id) : ''}</i></b><small>${p.desc(effLv(p.id, 1))}</small></div></div>`).join('') + '</div></div>').join('');
+  }
+  $('cdxBody').innerHTML = head + body;
 }
+{ const cb = document.getElementById('cdxBody'); if (cb) cb.addEventListener('click', e => {
+  const t = e.target.closest('[data-cdt]'); if (t) { CDXT = t.dataset.cdt; renderCodex(); return; }
+  const r = e.target.closest('.cdr'); if (r && !e.target.closest('button')) r.classList.toggle('open');
+}); }
 
 /* ---------- BACKGROUND ---------- */
 function rngSeed(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
@@ -10412,7 +10469,7 @@ function renderCm() {
     const pcs = (nm, col, own, lv, rec, role, cobj) => `<div class="cmp" style="--cc:${col}"><span class="emb ${cobj ? chK(cobj) : ''}">${cobj ? chL(cobj) : nm[0]}</span><div><b>${nm}</b><small>${role}</small><em class="${own ? '' : 'loan'}">${own ? `Lv${lv}` : '未擁有'}</em></div></div>`;
     return `<div class="cmcard ${c.done ? 'done' : ''}" style="--tc:${t.c}"><div class="cmh"><span class="cmtier">${t.n}</span><b>${st.name}</b><span class="grow"></span><span class="cmrew">🪙 ${t.gold.toLocaleString()}</span></div>
       <div class="cmpair">${pcs(ch.name, ch.color, oc, cl, t.lv, ch.role + '・英靈', ch)}<span class="cmx">＋</span>${pcs(hr.name, hr.color, oh, hl, t.st * 3, hr.role + '・神人')}</div>
-      <div class="cmft"><small>${CM_WAVES} 波・建議英靈 Lv${t.lv}・敵人強度 ×${t.hp}・${c.done ? '✓ 已完成（再打無獎勵）' : '尚未完成'}</small><button class="btn small ${c.done ? '' : 'primary'}" data-i="${c.id}" ${oc && oh ? '' : 'disabled'}>${!(oc && oh) ? '🔒 未擁有' : c.done ? '再次挑戰' : '接受委託'}</button></div></div>`;
+      <div class="cmft"><small>${c.done ? '✓ 已完成' : `${CM_WAVES} 波・建議 Lv${t.lv}`}</small><button class="btn small ${c.done ? '' : 'primary'}" data-i="${c.id}" ${oc && oh ? '' : 'disabled'}>${!(oc && oh) ? '🔒 未擁有' : c.done ? '再次挑戰' : '接受委託'}</button></div></div>`;
   }).join('') : '';
 }
 $('cmqList').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) cmStart(+b.dataset.i); });
@@ -10788,6 +10845,8 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a36', d: '2026-12-15', tag: '優化', t: '戰鬥頁調整', ls: ['簽到／任務／地圖／設定四顆按鈕放大。', '今日待辦改為單列可橫滑，下方資訊更緊湊。'] },
+  { id: 'a35', d: '2026-12-15', tag: '優化', t: 'UIUX 精簡', ls: ['神技圖鑑改為「神技／進階／共鳴／突破」四個分頁，每項一行、點擊展開。', '裝備收藏與套裝說明、招募說明改為點開才顯示；委託卡、副本卡文字精簡。', '養成頁改為 3 欄圖示；桌機首頁改寬版雙欄；手機標題列不再擠壓。'] },
   { id: 'a34', d: '2026-12-15', tag: '新增', t: '家園營地', ls: ['新增「家園營地」（主線通關 6 關開放，在養成頁籤）：鍛造爐、英靈祭壇、煉金藥水台、遠征派遣所。', '主線通關有機率掉落建築材料；建築升級可永久提高掛機金幣、寶箱容量、領取回體與招募券機率。', '建築 Lv3／6／10 外觀會進化。', '遠征派遣所可派沒上場的英靈與神人去遠征，帶回材料、金幣與稀有的星輝結晶。'] },
   { id: 'a33', d: '2026-12-15', tag: '調整', t: 'BOSS 副本・冠軍挑戰每日 1 次', ls: ['每個 Boss、每支冠軍戰隊，每天只有 1 次挑戰機會（失敗也算），每天重置。', '已通關者可選擇「略過戰鬥」，會用掉當天唯一的機會。'] },
   { id: 'a32', d: '2026-12-15', tag: '修正', t: '養成建議：傳說裝備提示', ls: ['只在該傳說裝備屬於「目前最佳搭配」且尚未裝備時才提示，不再建議換成較弱的裝備。'] },
@@ -11054,7 +11113,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v293', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v295', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
