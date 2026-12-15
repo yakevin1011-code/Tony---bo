@@ -869,6 +869,11 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
 #pgGrow .tabs button{padding:14px 0 12px;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid var(--line)}
 #pgGrow .tabs button::before{font-size:28px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,200,80,.35))}
 #tabChamp::before{content:"⚔️"}#tabHero::before{content:"🧙"}#tabCodex::before{content:"📜"}#tabGear::before{content:"🛡️"}#tabTower::before{content:"🗼"}#tabGrow::before{content:"📈"}#tabCmp::before{content:"💞"}#tabCoach::before{content:"🧭"}#tabCamp::before{content:"🏕️"}
+/* v296 效能：移除持續重繪的流光／陰影動畫 */
+.raidcard::after,.pick.q3::after{display:none!important;animation:none!important}
+#btnRaid{animation:none!important}
+.mchest.ready svg{filter:none!important}
+.raidcard{box-shadow:0 0 0 1px rgba(255,255,255,.06) inset!important}
 /* v295 戰鬥頁：四顆功能鍵放大、待辦單列橫滑、下方緊湊 */
 body #pgFight .sidebtn{width:76px;padding:10px 0 8px;font-size:14px;border-radius:16px}
 body #pgFight .sidebtn .si{font-size:30px;line-height:1.1}
@@ -10845,6 +10850,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a37', d: '2026-12-15', tag: '優化', t: '效能', ls: ['移除副本卡流光與部分持續陰影動畫，降低電腦瀏覽器重繪負擔。'] },
   { id: 'a36', d: '2026-12-15', tag: '優化', t: '戰鬥頁調整', ls: ['簽到／任務／地圖／設定四顆按鈕放大。', '今日待辦改為單列可橫滑，下方資訊更緊湊。'] },
   { id: 'a35', d: '2026-12-15', tag: '優化', t: 'UIUX 精簡', ls: ['神技圖鑑改為「神技／進階／共鳴／突破」四個分頁，每項一行、點擊展開。', '裝備收藏與套裝說明、招募說明改為點開才顯示；委託卡、副本卡文字精簡。', '養成頁改為 3 欄圖示；桌機首頁改寬版雙欄；手機標題列不再擠壓。'] },
   { id: 'a34', d: '2026-12-15', tag: '新增', t: '家園營地', ls: ['新增「家園營地」（主線通關 6 關開放，在養成頁籤）：鍛造爐、英靈祭壇、煉金藥水台、遠征派遣所。', '主線通關有機率掉落建築材料；建築升級可永久提高掛機金幣、寶箱容量、領取回體與招募券機率。', '建築 Lv3／6／10 外觀會進化。', '遠征派遣所可派沒上場的英靈與神人去遠征，帶回材料、金幣與稀有的星輝結晶。'] },
@@ -11113,7 +11119,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v295', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v296', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
