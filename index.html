@@ -2573,7 +2573,13 @@ function renderGear() {
       : `<div class="gcard lock" style="--rc:${GRAR[g.r].c}"><div class="gq big">？</div><div class="gi"><span class="rar">${GRAR[g.r].n}</span><b>尚未獲得</b><small>戰鬥中擊殺敵人有機會掉落</small></div></div>`;
   }).join('') + '</div>').join('');
 }
-function gearBestEq() {
+let gbeKey = '', gbeVal = null;
+function gearBestEq() { /* 結果依裝備資料快取（暴力搜尋很重，原本養成紅點每 0.8 秒重算一次造成卡頓） */
+  let key = ''; try { key = JSON.stringify(Object.keys(save).filter(k => /^gear/.test(k) && k !== 'gearEq').sort().map(k => [k, save[k]])); } catch (e) { key = ''; }
+  if (key && key === gbeKey && gbeVal) return { best: gbeVal.best ? Object.assign({}, gbeVal.best) : gbeVal.best, score: gbeVal.score };
+  const r = gearBestEqRaw(); gbeKey = key; gbeVal = r; return { best: r.best ? Object.assign({}, r.best) : r.best, score: r.score };
+}
+function gearBestEqRaw() {
   const cats = Object.keys(GCAT), opts = cats.map(cat => { const o = GEARS.filter(g => g.cat === cat && gearLv(g.id)).map(g => g.id); return o.length ? o : [null]; });
   let best = null, bs = -1;
   const walk = (i, cur) => {
@@ -10860,11 +10866,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a43', d: '2026-12-16', tag: '修正', t: '卡頓根因', ls: ['修正養成紅點每秒重算最佳裝備組合造成的定時卡頓（裝備越多越明顯）。'] },
   { id: 'a42', d: '2026-12-16', tag: '修正', t: '桌機比例', ls: ['桌機主畫面還原為原本的窄版比例，修正放置小人被拉扁變形；小人恢復完整流暢度；底部分頁切換改為即時。'] },
   { id: 'a41', d: '2026-12-16', tag: '修正', t: '效能', ls: ['修正紅點提示每幀重繪造成的卡頓，主畫面小人改為只在戰鬥分頁繪製。'] },
   { id: 'a40', d: '2026-12-16', tag: '優化', t: '大螢幕首頁', ls: ['27／32 吋等大螢幕的首頁依螢幕高度等比放大，兩側留白減少。'] },
   { id: 'a39', d: '2026-12-16', tag: '優化', t: '版面填滿', ls: ['副本、養成、商店頁卡片隨畫面高度伸展，減少下方留白。', '卡片文字、圖示、按鈕放大，方便點選。'] },
-  { id: 'a38', d: '2026-12-16', tag: '修正', t: '戰鬥畫面大小', ls: ['設定「戰鬥畫面大小」重新可用：自動／大／中／小／最小，桌機三欄版面下也會縮放。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11119,7 +11125,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v305', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v306', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
