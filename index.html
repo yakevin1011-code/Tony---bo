@@ -1719,6 +1719,12 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <script>
 (() => {
 'use strict';
+/* 效能診斷（?perf=1）：記錄各計時器/動畫回呼的耗時 */
+window.__pfT = {};
+if (/[?&]perf=1/.test(location.search)) { const rec = (n, d) => { const o = window.__pfT[n] || (window.__pfT[n] = { m: 0, c: 0, t: 0, at: 0 }); o.c++; o.t += d; if (d > o.m || performance.now() - o.at > 5000) { o.m = d; o.at = performance.now(); } };
+  const lab = f => (f.name || String(f).replace(/\s+/g, ' ').slice(0, 60));
+  const wrapFn = (orig, tag) => function (f, ...r) { if (typeof f !== 'function') return orig.call(window, f, ...r); const n = tag + ':' + lab(f); return orig.call(window, function () { const t0 = performance.now(); try { return f.apply(this, arguments); } finally { rec(n, performance.now() - t0); } }, ...r); };
+  window.setInterval = wrapFn(window.setInterval, 'int'); window.setTimeout = wrapFn(window.setTimeout, 'to'); window.requestAnimationFrame = wrapFn(window.requestAnimationFrame, 'raf'); }
 const W = 960, H = 540, GY = 384, MAXW = 20, MAXLV = 5;
 let PX = W / 2;
 const $ = id => document.getElementById(id);
@@ -11125,7 +11131,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v306', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v307', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -11527,7 +11533,7 @@ try { if (/[?&]perf=1/.test(location.search)) {
   const tk = t => { fr.push([t, t - prev]); prev = t; requestAnimationFrame(tk); }; requestAnimationFrame(tk);
   setInterval(() => { const now = performance.now(); while (fr.length && now - fr[0][0] > 5000) fr.shift(); while (lt.length && now - lt[0][0] > 5000) lt.shift();
     const d = fr.map(x => x[1]), n = d.length || 1, avg = d.reduce((a, b) => a + b, 0) / n, mx = Math.max(0, ...d), slow = d.filter(x => x > 25).length, lts = lt.length ? Math.max(...lt.map(x => x[1])) : 0;
-    $('pfT') || 0; box.firstChild.innerHTML = `幀率 ${(1000 / (avg || 16.7)).toFixed(0)} fps　平均 ${avg.toFixed(1)}ms<br>最長幀 ${mx.toFixed(0)}ms　>25ms 幀數 ${slow}/${n}<br>長任務 ${lt.length} 個（最長 ${lts.toFixed(0)}ms）<br>螢幕 ${innerWidth}×${innerHeight} ×${devicePixelRatio} ${navigator.hardwareConcurrency || '?'}核`; }, 500);
+    $('pfT') || 0; box.firstChild.innerHTML = `幀率 ${(1000 / (avg || 16.7)).toFixed(0)} fps　平均 ${avg.toFixed(1)}ms<br>最長幀 ${mx.toFixed(0)}ms　>25ms 幀數 ${slow}/${n}<br>長任務 ${lt.length} 個（最長 ${lts.toFixed(0)}ms）<br>螢幕 ${innerWidth}×${innerHeight} ×${devicePixelRatio} ${navigator.hardwareConcurrency || '?'}核　${GAME_VER}<br>` + Object.entries(window.__pfT).filter(x => performance.now() - x[1].at < 5000).sort((a, b) => b[1].m - a[1].m).slice(0, 4).map(x => `${x[1].m.toFixed(0)}ms ${x[0].slice(0, 34)}`).join('<br>'); }, 500);
 } } catch (e) {}
 
 })();
