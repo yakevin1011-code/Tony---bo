@@ -896,7 +896,7 @@ html.bw #scr-battle:not([hidden]){grid-template-rows:auto auto auto auto auto au
 body #pgFight .sidebtn{width:76px;padding:10px 0 8px;font-size:14px;border-radius:16px}
 body #pgFight .sidebtn .si{font-size:30px;line-height:1.1}
 @media (max-width:560px){body #pgFight .idlerow{grid-template-columns:78px minmax(0,1fr) 78px;row-gap:8px}body #pgFight .idlerow .sidebtn{width:78px}body #pgFight .idlerow .chest{max-width:168px}}
-@media (min-width:561px){body #pgFight .sidebtn{width:96px;padding:14px 0 12px;font-size:16px}body #pgFight .sidebtn .si{font-size:38px}}
+@media (min-width:561px){body #pgFight .sidebtn{width:70px;padding:10px 0 8px;font-size:14px}body #pgFight .idlerow{gap:8px}body #pgFight .idlerow .chest{flex:0 1 min(52%,240px);min-width:150px}}
 body #pgFight .todo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px auto 0;padding:4px 12px 0}
 body #pgFight .todo::-webkit-scrollbar{display:none}
 body #pgFight .todo .tc{flex:none;white-space:nowrap;padding:4px 9px;font-size:12.5px}
@@ -11119,7 +11119,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v303', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v305', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -11508,6 +11508,21 @@ function ssAct(b) {
   else if (a === 'buy') { const x = SS_SHOP.find(q => q.id === b.dataset.id); if (!x) return; if ((o.buy[x.id] || 0) >= x.lim || (x.fx && CM.own[x.fx])) return; if ((o.tok || 0) < x.p) { ssMsg('賽季幣不足', 1); return; } o.tok -= x.p; o.buy[x.id] = (o.buy[x.id] || 0) + 1; if (x.fx) { CM.own[x.fx] = 1; cmSave(); ssMsg(`已兌換「${FX_BY[x.fx].n}」，可到「我的外觀」裝備`); } else { ssGrant(x.r); ssMsg('已兌換：' + x.n); } }
   persist(); try { SFX.drop(2); } catch (e) {} ssRender(); ssSync(); try { shopSync(); } catch (e) {}
 }
+/* ---------- 效能診斷面板：網址加 ?perf=1 開啟（僅供排查卡頓） ---------- */
+try { if (/[?&]perf=1/.test(location.search)) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:6px;top:6px;z-index:2147483647;background:rgba(0,0,0,.82);color:#9fffb0;font:12px/1.5 monospace;padding:8px 10px;border-radius:8px;max-width:300px;pointer-events:auto';
+  box.innerHTML = '<div id="pfT">…</div><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px"></div>';
+  document.body.appendChild(box);
+  const st = document.createElement('style'); document.head.appendChild(st); const off = { walk: 0, anim: 0, bg: 0, tick: 0, cvs: 0 };
+  const css = () => { st.textContent = (off.anim ? '*,*::before,*::after{animation:none!important;transition:none!important}' : '') + (off.bg ? '.hm-bg{display:none!important}' : '') + (off.tick ? '#tick{display:none!important}' : '') + (off.cvs ? '#hmWalk{visibility:hidden!important}' : ''); };
+  [['walk', '小人迴圈'], ['anim', 'CSS動畫'], ['bg', '背景'], ['tick', '跑馬燈'], ['cvs', '小人畫布']].forEach(([k, n]) => { const b = document.createElement('button'); b.style.cssText = 'font:11px monospace;padding:2px 6px'; b.textContent = n + ':開'; b.onclick = () => { off[k] ^= 1; b.textContent = n + ':' + (off[k] ? '關' : '開'); if (k === 'walk') { try { off.walk ? Walk.stop() : Walk.start(); } catch (e) {} } css(); fr.length = 0; lt.length = 0; }; box.lastChild.appendChild(b); });
+  const fr = [], lt = []; let prev = performance.now();
+  try { new PerformanceObserver(l => l.getEntries().forEach(e => lt.push([performance.now(), e.duration]))).observe({ entryTypes: ['longtask'] }); } catch (e) {}
+  const tk = t => { fr.push([t, t - prev]); prev = t; requestAnimationFrame(tk); }; requestAnimationFrame(tk);
+  setInterval(() => { const now = performance.now(); while (fr.length && now - fr[0][0] > 5000) fr.shift(); while (lt.length && now - lt[0][0] > 5000) lt.shift();
+    const d = fr.map(x => x[1]), n = d.length || 1, avg = d.reduce((a, b) => a + b, 0) / n, mx = Math.max(0, ...d), slow = d.filter(x => x > 25).length, lts = lt.length ? Math.max(...lt.map(x => x[1])) : 0;
+    $('pfT') || 0; box.firstChild.innerHTML = `幀率 ${(1000 / (avg || 16.7)).toFixed(0)} fps　平均 ${avg.toFixed(1)}ms<br>最長幀 ${mx.toFixed(0)}ms　>25ms 幀數 ${slow}/${n}<br>長任務 ${lt.length} 個（最長 ${lts.toFixed(0)}ms）<br>螢幕 ${innerWidth}×${innerHeight} ×${devicePixelRatio} ${navigator.hardwareConcurrency || '?'}核`; }, 500);
+} } catch (e) {}
 
 })();
 </script>
