@@ -97,6 +97,24 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 @keyframes rdp{50%{transform:scale(1.25)}}
 .tkall{width:100%;min-height:46px;font-size:16px;margin:12px 0 2px}
 .help.tk{left:54px;right:auto;width:auto;padding:0 11px;border-radius:16px;white-space:nowrap;font-size:13px;font-family:var(--f-disp)}.help.tk.dot::after{content:"";position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#ff4a5e;box-shadow:0 0 6px #ff4a5e}
+/* v310 簽到/任務/戰令 介面統一尺寸 */
+#ovSign .sheet,#ovTask .sheet,#ovSeason .sheet{max-width:560px}
+#ovSign .panelhead h2,#ovTask .panelhead h2,#ovSeason .panelhead h2{font-size:26px;line-height:1.2}
+#ovSign .panelhead>.muted,#ovTask .panelhead>.muted,#ovSeason .panelhead>.pill{font-size:13px;margin-left:auto}
+#ovSign .panelhead .btn,#ovTask .panelhead .btn,#ovSeason .panelhead .btn{min-height:36px;font-size:14px;padding:0 12px}
+#ovTask .seg.big,#ssTabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:10px 0!important;width:100%}
+#ovTask .seg.big .btn,#ssTabs .btn{min-height:44px;font-size:15px;padding:0 8px}
+#ovSign .sub,#ovTask>.sheet>p,#ssBody>p.muted,#ssBody p.muted{font-size:13px!important;line-height:1.5}
+#ovSign .sgg{gap:8px}
+.sgc{padding:12px 6px;font-size:13.5px;gap:4px;border-radius:12px}.sgc>*:first-child{font-size:12.5px}
+#ovTask .tkrow,#ssBody .fxc{padding:12px 14px;margin:0 0 8px;border-radius:12px;gap:12px;min-height:64px}
+#ovTask .tkrow b,#ssBody .fxc b{font-size:15px;line-height:1.35}
+#ovTask .tkrow small,#ssBody .fxc small{font-size:12.5px;line-height:1.45}
+#ovTask .tkrow .rw{font-size:12.5px}
+#ovTask .tkrow .btn,#ssBody .fxc .btn,#ovSign #sgBtn{min-height:38px;font-size:13.5px;padding:0 14px}
+#ovSign .btnrow .btn{min-height:48px;font-size:16px;width:100%}
+#ovSign .sheet{margin-top:0;margin-bottom:auto}
+#ssBody .fxc>div[style*='min-width:76px']{width:92px;min-width:92px!important}#ssBody .fxc>div[style*='min-width:76px'] .btn{width:100%;padding:0 6px}
 .tkrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--panel)}.tkrow.done{border-color:#6dff9c}.tkrow .grow{min-width:0}.tkrow b{font-size:14.5px;display:block}.tkrow small{color:var(--mute);font-size:12px}
 .tkbar{height:7px;border-radius:99px;background:#10121f;overflow:hidden;margin-top:5px}.tkbar>i{display:block;height:100%;background:linear-gradient(90deg,#4a7ad8,#ffb03c)}
 .tkrow .btn{white-space:nowrap}.tkrow .rw{color:var(--gold);font-size:12.5px;white-space:normal;text-align:right;max-width:44%;line-height:1.4}.tkrow .grow{flex:1 1 42%}
@@ -10896,11 +10914,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a46', d: '2026-12-16', tag: '優化', t: '介面統一', ls: ['簽到、任務與成就、賽季戰令的標題、分頁、卡片與按鈕尺寸統一。'] },
   { id: 'a45', d: '2026-12-16', tag: '更新', t: '神技傷害與遠征', ls: ['結算畫面新增「神技傷害明細」，列出每個神技本場造成的傷害。', '遠征時間延長為 2／6／12 小時；養成建議不再列入委託。'] },
   { id: 'a44', d: '2026-12-16', tag: '修正', t: '紅點重算', ls: ['紅點提示改為節流並分段計算，避免每秒一次的定時卡頓。'] },
   { id: 'a43', d: '2026-12-16', tag: '修正', t: '卡頓根因', ls: ['修正養成紅點每秒重算最佳裝備組合造成的定時卡頓（裝備越多越明顯）。'] },
   { id: 'a42', d: '2026-12-16', tag: '修正', t: '桌機比例', ls: ['桌機主畫面還原為原本的窄版比例，修正放置小人被拉扁變形；小人恢復完整流暢度；底部分頁切換改為即時。'] },
-  { id: 'a41', d: '2026-12-16', tag: '修正', t: '效能', ls: ['修正紅點提示每幀重繪造成的卡頓，主畫面小人改為只在戰鬥分頁繪製。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11155,7 +11173,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v309', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v310', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
