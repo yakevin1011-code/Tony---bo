@@ -869,11 +869,33 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
 #pgGrow .tabs button{padding:14px 0 12px;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid var(--line)}
 #pgGrow .tabs button::before{font-size:28px;line-height:1;filter:drop-shadow(0 0 6px rgba(255,200,80,.35))}
 #tabChamp::before{content:"⚔️"}#tabHero::before{content:"🧙"}#tabCodex::before{content:"📜"}#tabGear::before{content:"🛡️"}#tabTower::before{content:"🗼"}#tabGrow::before{content:"📈"}#tabCmp::before{content:"💞"}#tabCoach::before{content:"🧭"}#tabCamp::before{content:"🏕️"}
+@media (orientation:landscape) and (min-width:1180px) and (min-height:560px){html.bw #scr-battle>.arena{aspect-ratio:16/9!important;height:auto!important;align-self:start}
+html.bw #scr-battle:not([hidden]){grid-template-rows:auto auto auto auto auto auto;align-content:start}
+}
 /* v296 效能：移除持續重繪的流光／陰影動畫 */
 .raidcard::after,.pick.q3::after{display:none!important;animation:none!important}
 #btnRaid{animation:none!important}
 .mchest.ready svg{filter:none!important}
 .raidcard{box-shadow:0 0 0 1px rgba(255,255,255,.06) inset!important}
+/* v298 版面填滿：卡片隨可用高度伸展、字更大 */
+.pg>.raidcard{flex:1 1 0;min-height:70px;max-height:150px;margin:5px 0;padding:8px 16px;gap:14px}
+.pg>.raidcard b,.raidcard b{font-size:clamp(20px,2.6vh,25px)}
+.raidcard small{font-size:clamp(14px,1.8vh,16px);margin-top:4px}
+.raidcard .rc-ico{font-size:clamp(34px,4.6vh,50px);width:clamp(42px,5.6vh,58px)}
+.raidcard .rc-go{font-size:clamp(15px,2vh,18px);padding:10px 16px}
+#pgGrow .tabs{flex:1 1 0;grid-auto-rows:1fr;max-height:620px;min-height:240px;margin-bottom:6px}
+#pgGrow .tabs button{font-size:clamp(19px,2.6vh,26px);justify-content:center}
+#pgGrow .tabs button::before{font-size:clamp(34px,5.4vh,60px)}
+#pgGrow>.pgh,#pgRaid>.pgh,#pgShop>.pgh{font-size:clamp(24px,3.2vh,30px)}
+.shopbal span{font-size:16px;padding:12px}
+@media (min-width:900px) and (min-height:560px){
+ #pgRaid{grid-template-rows:auto;grid-auto-rows:minmax(84px,1fr);padding-bottom:16px}
+ #pgRaid>.raidcard{max-height:none;margin:6px 0}
+}
+/* v299 大螢幕（27/32 吋）首頁放大 */
+@media (min-width:1700px) and (min-height:1000px){body:not(.inbattle) .shell{max-width:none}.home{max-width:880px;zoom:1.2;height:calc((100svh - 48px)/1.2)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
+@media (min-width:2200px) and (min-height:1250px){body:not(.inbattle) .shell{max-width:none}.home{max-width:880px;zoom:1.5;height:calc((100svh - 48px)/1.5)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
+@media (min-width:3200px) and (min-height:1800px){body:not(.inbattle) .shell{max-width:none}.home{max-width:880px;zoom:2.1;height:calc((100svh - 48px)/2.1)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
 /* v295 戰鬥頁：四顆功能鍵放大、待辦單列橫滑、下方緊湊 */
 body #pgFight .sidebtn{width:76px;padding:10px 0 8px;font-size:14px;border-radius:16px}
 body #pgFight .sidebtn .si{font-size:30px;line-height:1.1}
@@ -935,18 +957,18 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 
 /* ===== 寬螢幕橫向：技能列與神技欄移到畫面兩側，戰鬥畫面變大（v285b；設定「戰鬥畫面大小」限制寬度時不啟用）===== */
 @media (orientation:landscape) and (min-width:1180px) and (min-height:560px){
-  html:not(.bm) #scr-battle:not([hidden]){width:100%;margin:0;--aw:min(calc((100dvh - 232px) * 16 / 9),calc(100vw - 400px));display:grid;grid-template-columns:minmax(170px,1fr) var(--aw) minmax(170px,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:14px;min-height:0}
-  html:not(.bm) #scr-battle>.hud2,html:not(.bm) #scr-battle>.pips,html:not(.bm) #scr-battle>.sets,html:not(.bm) #scr-battle>.arena,html:not(.bm) #scr-battle>.bars,html:not(.bm) #scr-battle>.rage{grid-column:2}
-  html:not(.bm) #scr-battle>.arena{grid-row:4;width:auto;aspect-ratio:auto}
-  html:not(.bm) #scr-battle>.strip2{grid-column:1;grid-row:4;align-self:start;flex-direction:column;align-items:stretch;gap:10px;margin:0}
-  html:not(.bm) #scr-battle>.strip2 .autos{flex-direction:row;gap:8px}
-  html:not(.bm) #scr-battle>.strip2 .atg{flex:1;width:auto}
-  html:not(.bm) #scr-battle>.strip2 .skills{flex:none;max-width:none;margin:0;width:100%}
-  html:not(.bm) #scr-battle>.strip2 .rbtn.big{width:100%;height:46px;border-radius:23px;flex:none}
-  html:not(.bm) #scr-battle>.strip2 .rbtn.big b{display:inline;font-size:16px}html:not(.bm) #scr-battle>.strip2 .rbtn.big small{display:inline;margin-left:6px;font-size:11px}
-  html:not(.bm) #scr-battle>.learned{grid-column:3;grid-row:4;align-self:start;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;overflow-y:auto;max-height:100%;padding:0}
-  html:not(.bm) #scr-battle>.learned .pcard{width:auto}
-  html:not(.bm) #scr-battle>.hint{display:none}
+  html #scr-battle:not([hidden]){width:100%;margin:0;--aw:min(calc((100dvh - 232px) * 16 / 9),calc(100vw - 400px),var(--bw,9999px));display:grid;grid-template-columns:minmax(170px,1fr) var(--aw) minmax(170px,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:14px;min-height:0}
+  html #scr-battle>.hud2,html #scr-battle>.pips,html #scr-battle>.sets,html #scr-battle>.arena,html #scr-battle>.bars,html #scr-battle>.rage{grid-column:2}
+  html #scr-battle>.arena{grid-row:4;width:auto;aspect-ratio:auto}
+  html #scr-battle>.strip2{grid-column:1;grid-row:4;align-self:start;flex-direction:column;align-items:stretch;gap:10px;margin:0}
+  html #scr-battle>.strip2 .autos{flex-direction:row;gap:8px}
+  html #scr-battle>.strip2 .atg{flex:1;width:auto}
+  html #scr-battle>.strip2 .skills{flex:none;max-width:none;margin:0;width:100%}
+  html #scr-battle>.strip2 .rbtn.big{width:100%;height:46px;border-radius:23px;flex:none}
+  html #scr-battle>.strip2 .rbtn.big b{display:inline;font-size:16px}html #scr-battle>.strip2 .rbtn.big small{display:inline;margin-left:6px;font-size:11px}
+  html #scr-battle>.learned{grid-column:3;grid-row:4;align-self:start;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px;overflow-y:auto;max-height:100%;padding:0}
+  html #scr-battle>.learned .pcard{width:auto}
+  html #scr-battle>.hint{display:none}
 }
 
 /* ===== 戰鬥頂部資訊列加強可讀性（v287）===== */
@@ -978,17 +1000,17 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 
 /* ===== 桌機三欄：四角利用（v288）===== */
 @media (orientation:landscape) and (min-width:1180px) and (min-height:760px){
-  html:not(.bm) #scr-battle>.hud2{display:contents}
-  html:not(.bm) #scr-battle>.hud2>.rbtn{grid-column:1;grid-row:1;justify-self:start;align-self:start}
-  html:not(.bm) #scr-battle>.hud2>.plaque{grid-column:2;grid-row:1}
-  html:not(.bm) #scr-battle>.hud2>.hudr{grid-column:3;grid-row:1;justify-self:end;align-self:start}
-  html:not(.bm) #scr-battle>.pips{grid-row:2}
-  html:not(.bm) #scr-battle>.bars{grid-row:5}
-  html:not(.bm) #scr-battle>.rage{grid-row:6}
-  html:not(.bm) #scr-battle>.sets{grid-column:1;grid-row:4;align-self:start;margin-top:262px!important;flex-direction:column;flex-wrap:nowrap;gap:10px;margin:0;justify-content:flex-start}
-  html:not(.bm) #scr-battle>.sets .hexb{max-width:none;flex:none;width:100%}
-  html:not(.bm) #scr-battle>.strip2{gap:12px}
-  html:not(.bm) #scr-battle>.strip2 .rbtn.big{height:54px;border-radius:27px}
+  html #scr-battle>.hud2{display:contents}
+  html #scr-battle>.hud2>.rbtn{grid-column:1;grid-row:1;justify-self:start;align-self:start}
+  html #scr-battle>.hud2>.plaque{grid-column:2;grid-row:1}
+  html #scr-battle>.hud2>.hudr{grid-column:3;grid-row:1;justify-self:end;align-self:start}
+  html #scr-battle>.pips{grid-row:2}
+  html #scr-battle>.bars{grid-row:5}
+  html #scr-battle>.rage{grid-row:6}
+  html #scr-battle>.sets{grid-column:1;grid-row:4;align-self:start;margin-top:262px!important;flex-direction:column;flex-wrap:nowrap;gap:10px;margin:0;justify-content:flex-start}
+  html #scr-battle>.sets .hexb{max-width:none;flex:none;width:100%}
+  html #scr-battle>.strip2{gap:12px}
+  html #scr-battle>.strip2 .rbtn.big{height:54px;border-radius:27px}
 }
 
 /* ===== 說明收進「!」按鈕（v289）===== */
@@ -1304,7 +1326,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div class="setrow"><div class="lb">音效<small>打擊、技能、過關等聲音</small></div><button class="btn small" id="setSfx">開</button></div>
     <div class="setrow"><div class="lb">音效音量</div><input type="range" id="setVol" min="0" max="100" step="5" aria-label="音效音量"></div>
     <div class="setrow"><div class="lb">戰鬥速度<small>進入戰鬥時的預設速度</small></div><div class="seg" id="setSpd"><button class="btn small" data-s="1">×1</button><button class="btn small" data-s="2">×2（鑽石開啟）</button></div></div>
-    <div class="setrow"><div class="lb">戰鬥畫面大小<small>大螢幕覺得畫面太大、太粗時，可限制最大寬度（橫向時有效），畫面會置中、兩側留白</small></div><button class="btn small" id="setBmax">自動</button></div>
+    <div class="setrow"><div class="lb">戰鬥畫面大小<small>大螢幕覺得戰鬥畫面太大、太粗時，可縮小（桌機橫向有效）</small></div><button class="btn small" id="setBmax">自動</button></div>
     <div class="setrow"><div class="lb">待機畫面<small>久未操作時進入待機畫面，戰鬥在背景繼續進行但不繪圖（省電），滑動解鎖後回到戰場</small></div><button class="btn small" id="setIdle">2 分鐘</button></div>
     <div class="setrow"><div class="lb">遊戲公告<small>查看最新更新與須知</small></div><button class="btn small" id="setAnn">查看</button></div>
     <div class="setrow"><div class="lb">機率公告・條款・問題回報<small>招募與掉落機率、隱私權政策、服務條款、回報資訊</small></div><button class="btn small" id="setLaw">查看</button></div>
@@ -7442,8 +7464,8 @@ $('pResume').onclick = () => setPause(false);
 $('pRestart').onclick = () => { if (G && G.elite) { if (energy() < EL_COST) { toast('體力不足，稍候回復'); return; } $('ovPause').hidden = true; G.paused = false; eliteStart(G.elite.si); return; } if (G && G.cm && G.cm.c.trial) { const c = G.cm.c; $('ovPause').hidden = true; G.paused = false; trialStart(c.champ, c.hero); return; } if (G && G.cm) { const i = G.cm.c.id; $('ovPause').hidden = true; G.paused = false; cmStart(i); return; } if (G && G.raid) { if (raidLeft(G.raid.R.id) <= 0) { toast('今日挑戰次數已用完，無法重新挑戰'); return; } $('ovPause').hidden = true; G.paused = false; startRaid(G.raid.R.id); } else startBattle(curStage, !!(G && G.endless)); };
 $('pQuit').onclick = () => { if (G && G.cm && G.cm.c.trial) { $('ovPause').hidden = true; G.paused = false; show('home'); openTrial(); return; } if (G && G.raid && G.raid.R.duel && !G.raid.done) { $('ovPause').hidden = true; G.paused = false; if (G.raid.R.tower) { DUEL_CUR = null; show('home'); twF = twTop(); renderTower(); $('ovTower').hidden = false; } else duelAbort(); return; } if (G && G.endless && G.state !== 'end') { $('ovPause').hidden = true; G.paused = false; finish(false); } else show('home'); };
 /* ---------- SETTINGS ---------- */
-const BMAX = [0, 1200, 1400, 1600, 1800];
-function applyBmax() { const v = +store.get('cany.bmax', 0); document.documentElement.style.setProperty('--bmax', v ? v + 'px' : 'none'); document.documentElement.classList.toggle('bm', !!v); const b = $('setBmax'); if (b) b.textContent = v ? ('限制 ' + v + 'px') : '自動'; setTimeout(() => { try { fitView(); window.dispatchEvent(new Event('resize')); } catch (e) {} }, 60); }
+const BMAX = [0, 1100, 960, 820, 700];
+function applyBmax() { const v = +store.get('cany.bmax', 0), R = document.documentElement; R.style.setProperty('--bw', v ? v + 'px' : '9999px'); R.style.setProperty('--bmax', 'none'); R.classList.toggle('bw', !!v); const b = $('setBmax'); if (b) b.textContent = v ? ({ 1100: '大', 960: '中', 820: '小', 700: '最小' }[v] || v + 'px') : '自動（最大）'; setTimeout(() => { try { fitView(); window.dispatchEvent(new Event('resize')); } catch (e) {} }, 60); }
 $('setBmax').onclick = () => { const v = +store.get('cany.bmax', 0), i = BMAX.indexOf(v); store.set('cany.bmax', BMAX[(i + 1) % BMAX.length]); applyBmax(); };
 applyBmax();
 function renderIdleSet() { const b = $('setIdle'); if (b) b.textContent = IDLE.sec ? (IDLE.sec / 60) + ' 分鐘' : '關閉'; }
@@ -10850,6 +10872,9 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a40', d: '2026-12-16', tag: '優化', t: '大螢幕首頁', ls: ['27／32 吋等大螢幕的首頁依螢幕高度等比放大，兩側留白減少。'] },
+  { id: 'a39', d: '2026-12-16', tag: '優化', t: '版面填滿', ls: ['副本、養成、商店頁卡片隨畫面高度伸展，減少下方留白。', '卡片文字、圖示、按鈕放大，方便點選。'] },
+  { id: 'a38', d: '2026-12-16', tag: '修正', t: '戰鬥畫面大小', ls: ['設定「戰鬥畫面大小」重新可用：自動／大／中／小／最小，桌機三欄版面下也會縮放。'] },
   { id: 'a37', d: '2026-12-15', tag: '優化', t: '效能', ls: ['移除副本卡流光與部分持續陰影動畫，降低電腦瀏覽器重繪負擔。'] },
   { id: 'a36', d: '2026-12-15', tag: '優化', t: '戰鬥頁調整', ls: ['簽到／任務／地圖／設定四顆按鈕放大。', '今日待辦改為單列可橫滑，下方資訊更緊湊。'] },
   { id: 'a35', d: '2026-12-15', tag: '優化', t: 'UIUX 精簡', ls: ['神技圖鑑改為「神技／進階／共鳴／突破」四個分頁，每項一行、點擊展開。', '裝備收藏與套裝說明、招募說明改為點開才顯示；委託卡、副本卡文字精簡。', '養成頁改為 3 欄圖示；桌機首頁改寬版雙欄；手機標題列不再擠壓。'] },
@@ -11119,7 +11144,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v296', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v299', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
