@@ -1720,8 +1720,9 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 (() => {
 'use strict';
 /* 效能診斷（?perf=1）：記錄各計時器/動畫回呼的耗時 */
-window.__pfT = {};
+window.__pfT = {}; window.__pfRec = null;
 if (/[?&]perf=1/.test(location.search)) { const rec = (n, d) => { const o = window.__pfT[n] || (window.__pfT[n] = { m: 0, c: 0, t: 0, at: 0 }); o.c++; o.t += d; if (d > o.m || performance.now() - o.at > 5000) { o.m = d; o.at = performance.now(); } };
+  window.__pfRec = rec;
   const lab = f => (f.name || String(f).replace(/\s+/g, ' ').slice(0, 60));
   const wrapFn = (orig, tag) => function (f, ...r) { if (typeof f !== 'function') return orig.call(window, f, ...r); const n = tag + ':' + lab(f); return orig.call(window, function () { const t0 = performance.now(); try { return f.apply(this, arguments); } finally { rec(n, performance.now() - t0); } }, ...r); };
   window.setInterval = wrapFn(window.setInterval, 'int'); window.setTimeout = wrapFn(window.setTimeout, 'to'); window.requestAnimationFrame = wrapFn(window.requestAnimationFrame, 'raf'); }
@@ -2242,7 +2243,7 @@ function persist() {
   try { if (save.se) store.set('cany.se', save.se); } catch (e) {}
   try { if (save.camp) store.set('cany.camp', save.camp); } catch (e) {}
   try { if (save.gearAx) store.set('cany.gearAx', save.gearAx); if (save.gearLk) store.set('cany.gearLk', save.gearLk); } catch (e) {}
-  try { if (typeof refreshDots === 'function' && !$('scr-home').hidden) setTimeout(refreshDots, 0); } catch (e) {}
+  try { if (typeof refreshDots === 'function' && !$('scr-home').hidden) refreshDots(true); } catch (e) {}
   store.set('cany.gold', save.gold); store.set('cany.assist', save.assist); store.set('cany.idleT', save.idleT); store.set('cany.champ', save.champ);
   store.set('cany.elite', save.elite); store.set('cany.cl', save.cl); store.set('cany.pl', save.pl); store.set('cany.en', save.en); store.set('cany.claimed', save.claimed); store.set('cany.sel', save.sel); store.set('cany.gear', save.gear); store.set('cany.gearEq', save.gearEq); store.set('cany.gearT', save.gearT); store.set('cany.gearSh', save.gearSh); store.set('cany.own', save.own); store.set('cany.pc', save.pc); store.set('cany.ps', save.ps); store.set('cany.pity', save.pity); store.set('cany.tal', save.tal); store.set('cany.awk', save.awk); store.set('cany.stat', save.stat); store.set('cany.dq', save.dq); store.set('cany.ach', save.ach); store.set('cany.cown', save.cown); store.set('cany.ccd', save.ccd); store.set('cany.tower', save.tower); store.set('cany.cp', save.cp); store.set('cany.evoN', save.evoN); store.set('cany.skMax', save.skMax); store.set('cany.rz', save.rz); store.set('cany.gearQ', save.gearQ); store.set('cany.gearQp', save.gearQp); store.set('cany.gEss', save.gEss); store.set('cany.co', save.co); store.set('cany.endBest', save.endBest); store.set('cany.endCk', save.endCk); store.set('cany.runCk', save.runCk); store.set('cany.dia', save.dia); store.set('cany.spdU', save.spdU); store.set('cany.spdP', save.spdP); store.set('cany.tk', save.tk); store.set('cany.ci', save.ci); store.set('cany.sk', save.sk);
 }
@@ -2731,15 +2732,26 @@ const rdHeroStar = id => { const st = hstar(id); return !!save.own[id] && st < 5
 let rdGearKey = '', rdGearVal = false;
 function rdGear() { try { const k = JSON.stringify([save.gear, save.gearEq]); if (k === rdGearKey) return rdGearVal; rdGearKey = k; const b = gearBestEq(); rdGearVal = gearScore(gearB(b.best)) > gearScore(gearB(save.gearEq || {})) + 1e-6; return rdGearVal; } catch (e) { return false; } }
 function rdTower() { try { return twOwned().length >= 1 && twSel.length < 1; } catch (e) { return false; } }
-function refreshDots() {
-  try {
-    const set = (id, v) => $(id).classList.toggle('rd', !!v);
-    set('tabChamp', CHAMPS.some(c => rdChampUp(c.id) || rdChampAwk(c.id) || rdChampTal(c.id)));
-    set('tabHero', HEROES.some(h => rdHeroUp(h.id) || rdHeroStar(h.id)));
-    set('tabCodex', PASSIVES.some(p => skAdv(p.id) < 5 && (+save.sk.sh[p.id] || 0) >= skCost(p.id)));
-    set('tabGear', rdGear()); set('tabTower', rdTower()); try { set('tabGrow', growItems().free.length > 0); } catch (e) {}
-    taskDot();
-  } catch (e) {}
+let rdLast = 0, rdTm = 0, rdWant = false;
+/* 紅點重算很重：節流（最快 2.5 秒一次），並拆成多個小步驟分段執行，避免一次卡住畫面 */
+function refreshDots(soon) {
+  if (rdTm) { if (soon === true) rdWant = true; return; }
+  const since = performance.now() - rdLast, wait = soon === true ? Math.max(250, 2500 - since) : Math.max(0, 4000 - since);
+  rdTm = setTimeout(() => { rdTm = 0; rdLast = performance.now(); rdRun(); }, wait);
+}
+function rdRun() {
+  const set = (id, v) => { try { $(id).classList.toggle('rd', !!v); } catch (e) {} };
+  const steps = [
+    ['champ', () => set('tabChamp', CHAMPS.some(c => rdChampUp(c.id) || rdChampAwk(c.id) || rdChampTal(c.id)))],
+    ['hero', () => set('tabHero', HEROES.some(h => rdHeroUp(h.id) || rdHeroStar(h.id)))],
+    ['codex', () => set('tabCodex', PASSIVES.some(p => skAdv(p.id) < 5 && (+save.sk.sh[p.id] || 0) >= skCost(p.id)))],
+    ['gear', () => set('tabGear', rdGear())],
+    ['tower', () => set('tabTower', rdTower())],
+    ['grow', () => set('tabGrow', growItems().free.length > 0)],
+    ['task', () => taskDot()]];
+  let k = 0;
+  const next = () => { if (k >= steps.length) { if (rdWant) { rdWant = false; refreshDots(true); } return; } const st = steps[k++], t0 = performance.now(); try { st[1](); } catch (e) {} try { if (window.__pfRec) window.__pfRec('dots:' + st[0], performance.now() - t0); } catch (e) {} setTimeout(next, 0); };
+  next();
 }
 
 /* ---------- 每日任務與成就 ---------- */
@@ -3149,7 +3161,7 @@ function renderLoadout() {
   $('loF').onclick = () => { try { openLook(); } catch (e) {} }; $('loC').onclick = () => openPanel('ovChamps'); $('loH').onclick = () => openPanel('ovHeroes');
 }
 function renderHome() {
-  renderAvatar(); refreshDots();
+  renderAvatar(); refreshDots(true);
   const st = STAGES[sel], el = $('scr-home');
   [['--s0', st.sky[0]], ['--s1', st.sky[1]], ['--s2', st.sky[2]], ['--sun', st.sun], ['--far', st.far], ['--near', st.near]].forEach(([k, v]) => el.style.setProperty(k, v));
   const unlocked = isUnlocked(sel);
@@ -10872,11 +10884,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a44', d: '2026-12-16', tag: '修正', t: '紅點重算', ls: ['紅點提示改為節流並分段計算，避免每秒一次的定時卡頓。'] },
   { id: 'a43', d: '2026-12-16', tag: '修正', t: '卡頓根因', ls: ['修正養成紅點每秒重算最佳裝備組合造成的定時卡頓（裝備越多越明顯）。'] },
   { id: 'a42', d: '2026-12-16', tag: '修正', t: '桌機比例', ls: ['桌機主畫面還原為原本的窄版比例，修正放置小人被拉扁變形；小人恢復完整流暢度；底部分頁切換改為即時。'] },
   { id: 'a41', d: '2026-12-16', tag: '修正', t: '效能', ls: ['修正紅點提示每幀重繪造成的卡頓，主畫面小人改為只在戰鬥分頁繪製。'] },
   { id: 'a40', d: '2026-12-16', tag: '優化', t: '大螢幕首頁', ls: ['27／32 吋等大螢幕的首頁依螢幕高度等比放大，兩側留白減少。'] },
-  { id: 'a39', d: '2026-12-16', tag: '優化', t: '版面填滿', ls: ['副本、養成、商店頁卡片隨畫面高度伸展，減少下方留白。', '卡片文字、圖示、按鈕放大，方便點選。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11131,7 +11143,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v307', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v308', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
