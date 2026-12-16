@@ -888,14 +888,10 @@ html.bw #scr-battle:not([hidden]){grid-template-rows:auto auto auto auto auto au
 #pgGrow .tabs button::before{font-size:clamp(34px,5.4vh,60px)}
 #pgGrow>.pgh,#pgRaid>.pgh,#pgShop>.pgh{font-size:clamp(24px,3.2vh,30px)}
 .shopbal span{font-size:16px;padding:12px}
-@media (min-width:900px) and (min-height:560px){
- #pgRaid{grid-template-rows:auto;grid-auto-rows:minmax(84px,1fr);padding-bottom:16px}
- #pgRaid>.raidcard{max-height:none;margin:6px 0}
-}
 /* v299 大螢幕（27/32 吋）首頁放大 */
-@media (min-width:1700px) and (min-height:1000px){body:not(.inbattle) .shell{max-width:none}.home{max-width:880px;zoom:1.2;height:calc((100svh - 48px)/1.2)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
-@media (min-width:2200px) and (min-height:1250px){body:not(.inbattle) .shell{max-width:none}.home{max-width:880px;zoom:1.5;height:calc((100svh - 48px)/1.5)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
-@media (min-width:3200px) and (min-height:1800px){body:not(.inbattle) .shell{max-width:none}.home{max-width:880px;zoom:2.1;height:calc((100svh - 48px)/2.1)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
+@media (min-width:1700px) and (min-height:1000px){body:not(.inbattle) .shell{max-width:none}.home{zoom:1.2;height:calc((100svh - 48px)/1.2)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
+@media (min-width:2200px) and (min-height:1250px){body:not(.inbattle) .shell{max-width:none}.home{zoom:1.5;height:calc((100svh - 48px)/1.5)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
+@media (min-width:3200px) and (min-height:1800px){body:not(.inbattle) .shell{max-width:none}.home{zoom:2.1;height:calc((100svh - 48px)/2.1)}.home .raidcard b{font-size:20px}.home .raidcard small{font-size:14px}.home .raidcard .rc-ico{font-size:36px}.home .raidcard .rc-go{font-size:15px;padding:8px 12px}.home #pgRaid .raidcard b{white-space:nowrap}}
 /* v295 戰鬥頁：四顆功能鍵放大、待辦單列橫滑、下方緊湊 */
 body #pgFight .sidebtn{width:76px;padding:10px 0 8px;font-size:14px;border-radius:16px}
 body #pgFight .sidebtn .si{font-size:30px;line-height:1.1}
@@ -908,15 +904,6 @@ body #pgFight .todo .tt{display:none}
 body #pgFight .rank{margin:6px 0 2px;font-size:13px}
 body #pgFight .loadout{padding-top:6px}
 
-@media (min-width:900px) and (min-height:560px){
- .home{max-width:880px}
- #pgRaid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-content:start}
- #pgRaid .pgh{grid-column:1/-1}
- #pgGrow .tabs{grid-template-columns:repeat(3,1fr);gap:14px;padding:0 24px}
- #pgGrow .tabs button{padding:24px 0 20px;font-size:20px}
- #pgGrow .tabs button::before{font-size:36px}
- .raidcard{margin:6px 0}
-}
 
 
 .grow-row .btn{white-space:nowrap}.gsec{margin:14px 0 6px;font-family:var(--f-disp);font-size:15px;letter-spacing:.06em;color:var(--gold)}
@@ -2867,7 +2854,7 @@ $('tkBody').addEventListener('click', e => { const b = e.target.closest('button[
   save.gold += r; grantTk(tk); persist(); SFX.drop(2); renderTask(); growPop(rc, ['領取成功', `+${r.toLocaleString()} 金幣${tkTxt(tk)}`]); taskDot(); });
 $('btnTower2').onclick = () => $('tabTower').click(); $('tabCoach').onclick = () => $('cwCoach').click(); $('tabCmp').onclick = () => $('cwManage').click();
 let curPg = 2; const pgW = () => $('hmPages').clientWidth || 1;
-function goPg(i, smooth) { curPg = i; $('hmPages').scrollTo({ left: i * pgW(), behavior: smooth === false ? 'auto' : 'smooth' }); navSync(); }
+function goPg(i, smooth) { curPg = i; $('hmPages').scrollTo({ left: i * pgW(), behavior: 'auto' }); /* 分頁切換改為即時，避免桌機上平滑捲動的延遲感 */ navSync(); }
 function navSync() { document.querySelectorAll('#pgNav button').forEach((b, i) => b.classList.toggle('on', i === curPg)); }
 function navDots() { try { const rd = ids => ids.some(id => $(id) && ($(id).classList.contains('rd') || $(id).classList.contains('dot'))); const bs = $('pgNav').children;
   bs[2].classList.toggle('rd', rd(['btnTask', 'btnSign'])); bs[0].classList.toggle('rd', rd(['tabTower'])); $('btnTower2').classList.toggle('rd', rd(['tabTower'])); bs[1].classList.toggle('rd', rd(['tabChamp', 'tabHero', 'tabCodex', 'tabGear', 'tabGrow'])); } catch (e) {} }
@@ -9595,7 +9582,6 @@ const Walk = (() => {
   function loop(ts) {
     if (!on) return; requestAnimationFrame(loop);
     if (document.hidden || $('scr-home').hidden || !walkVis) { last = ts; return; }
-    if (ts - walkTs < 32) return; walkTs = ts; /* 主畫面小人 30fps、只在「戰鬥」分頁可見時繪製 */
     if (IDLE.on && ts - last < 130) return;
     const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; const t = ts / 1000;
     if (!reduce || true) step(dt); draw(t);
@@ -10874,11 +10860,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a42', d: '2026-12-16', tag: '修正', t: '桌機比例', ls: ['桌機主畫面還原為原本的窄版比例，修正放置小人被拉扁變形；小人恢復完整流暢度；底部分頁切換改為即時。'] },
   { id: 'a41', d: '2026-12-16', tag: '修正', t: '效能', ls: ['修正紅點提示每幀重繪造成的卡頓，主畫面小人改為只在戰鬥分頁繪製。'] },
   { id: 'a40', d: '2026-12-16', tag: '優化', t: '大螢幕首頁', ls: ['27／32 吋等大螢幕的首頁依螢幕高度等比放大，兩側留白減少。'] },
   { id: 'a39', d: '2026-12-16', tag: '優化', t: '版面填滿', ls: ['副本、養成、商店頁卡片隨畫面高度伸展，減少下方留白。', '卡片文字、圖示、按鈕放大，方便點選。'] },
   { id: 'a38', d: '2026-12-16', tag: '修正', t: '戰鬥畫面大小', ls: ['設定「戰鬥畫面大小」重新可用：自動／大／中／小／最小，桌機三欄版面下也會縮放。'] },
-  { id: 'a37', d: '2026-12-15', tag: '優化', t: '效能', ls: ['移除副本卡流光與部分持續陰影動畫，降低電腦瀏覽器重繪負擔。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11133,7 +11119,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v301', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v303', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
