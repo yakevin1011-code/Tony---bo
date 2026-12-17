@@ -841,6 +841,8 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
 .cmc.act{border-color:var(--pc);box-shadow:0 0 16px rgba(255,255,255,.08)}.cmc.lock{opacity:.7}
 .cmc canvas{width:64px;height:80px;flex:none}.cmc canvas.pp{width:84px;height:84px}.cmc canvas.pq{width:72px;height:90px}.cmi{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.cmi b{font-size:17px}.cmi b em{font-style:normal;font-size:12px;color:var(--mute);margin-left:8px}
 .cmi small{font-size:12px;color:var(--mute)}.cm-lv{font-size:13px;color:#ff9ec7}.cm-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.tagx{font-size:12px;color:var(--gold);align-self:center;padding:0 6px}
+#buCv{width:260px;height:300px;max-width:100%;aspect-ratio:260/300;margin:0 auto;display:block}
+.endCmp{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 12px;border:1px solid var(--pc,#ff9ec7);border-radius:12px;background:rgba(255,158,199,.08);text-align:left}.endCmp canvas{width:56px;height:56px;flex:none;aspect-ratio:1}.endCmp small{font-size:12px;color:var(--mute)}.endCmp p{margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--bone)}
 #rsCv{width:260px;height:300px;max-width:100%;aspect-ratio:260/300;margin:0 auto;object-fit:contain}
 .rs-t{font-family:var(--f-disp);font-size:30px;font-weight:900;color:var(--gold);letter-spacing:.1em;margin-bottom:4px}.rs-line{font-size:15px;line-height:1.6;margin:10px 0 4px}
 .pick .tag.sup{color:#9fe8b8;border-color:#2f8a5a}
@@ -1510,6 +1512,14 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <button class="btn primary" id="rsOk">迎接她</button>
   </div>
 </div>
+<div class="overlay" id="ovBondUp" hidden style="background:rgba(6,6,14,.94);z-index:2000">
+  <div class="sheet" style="max-width:420px;text-align:center">
+    <div class="rs-t" id="buT"></div>
+    <canvas id="buCv" width="260" height="300"></canvas>
+    <h2 id="buN"></h2><p id="buL" class="rs-line"></p>
+    <button class="btn primary" onclick="document.getElementById('ovBondUp').hidden=true">收下這份心意</button>
+  </div>
+</div>
 <div class="overlay" id="ovMap" hidden style="background:#0b0d16">
   <div class="sheet" style="max-width:520px">
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">裂隙征途</h2><span class="muted" id="mapSum"></span></div>
@@ -1723,6 +1733,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="sheet" style="max-width:560px">
     <div class="endBanner" id="endBanner"><div class="eb-rays"></div><div class="eb-in"><div class="eb-tag" id="endTag"></div><h2 id="endTitle"></h2><div class="endStars" id="endStars"></div></div><div class="eb-grade" id="endGrade"></div></div>
     <p class="sub" id="endSub"></p>
+    <div class="endCmp" id="endCmp" hidden><canvas id="endCmpCv" width="112" height="112"></canvas><div><small id="endCmpN"></small><p id="endCmpT"></p></div></div>
     <p class="endQuote" id="endQuote" hidden></p>
     <div class="endRank" id="endRank"></div>
     <div class="endHi" id="endHi"></div>
@@ -3312,12 +3323,49 @@ function drawPr(c, x, y, p, o) {
   c.restore();
 }
 const CMP_LOG = []; let cmpNext = Date.now() + 9000, cmpLastRes = null, cmpLastKey = '';
+/* ---------- 伴侶情緒回饋：結算評語／好感升級／久別重逢（各角色專屬，好感 Lv5 起改用更親密的版本） ---------- */
+const CLX = {
+  aria: { win: ['太好了，你平安贏下來了。', '我就知道月光會眷顧你，也是你自己很努力。'], lose: ['沒關係，先深呼吸。我在這裡，哪裡都不去。', '輸了也沒關係喔。你願意再站起來，就是我最敬佩的地方。'], rec: ['新的紀錄……我好為你驕傲。', '你又走得更遠了呢。我會把這一刻好好記住。'],
+    up: ['謝謝你一直陪著我，我們的距離又近了一點。', '和你在一起，連月光都變得溫柔了。', '我想一直一直待在你身邊……可以嗎？'], away: ['你回來了……我一直在等你。', '你終於回來了，我每天晚上都在窗邊等你的腳步聲。'] },
+  lena: { win: ['耶！我就說你最強！今晚請你吃花蜜糖！', '贏啦贏啦！抱一個！……咳，開玩笑的！'], lose: ['哼，是地圖太壞心！下一場我們把它打爛！', '輸一次而已啦，我還是最挺你！別哭喪著臉，笑一個～'], rec: ['破紀錄！！我要把今天畫起來貼在牆上！', '哇啊啊！你是不是又偷偷變強了！我也要加油！'],
+    up: ['嘿嘿，感覺跟你更熟了耶！', '跟你在一起超開心的，以後也要一直一直一起喔！', '我決定了，我要永遠當你的頭號粉絲兼搭檔！'], away: ['你去哪了啦！花都等你等到快謝了！', '終於回來了！我都想好幾百種罵你的話了……結果一看到你全忘了。'] },
+  sera: { win: ['……不錯。別得意，只是剛好而已。', '贏了就好。你的背影……還算可靠。'], lose: ['這種程度就失落？起來。我不喜歡看你這種表情。', '……我沒有擔心。只是，下一場別再讓我看到你這樣。'], rec: ['……哼，勉強及格。其實我有點高興。', '這個紀錄，我替你記著了。別問為什麼。'],
+    up: ['……別誤會，我只是覺得你還算順眼。', '跟你待在一起，好像也沒那麼糟。', '我欠你的已經還不完了。所以，我會一直留下來。'], away: ['哼，終於捨得回來了？我才沒有一直看著門口。', '……你不在的時候，星星都變得很安靜。歡迎回來。'] },
+  sophie: { win: ['贏了！太好了太好了！我、我也有幫上一點忙對吧？', '你好厲害……我可以幫你擦擦汗嗎？'], lose: ['嗚……沒關係的！我、我會陪你到你不難過為止！', '輸了的話，我們就多練習一次。我一直都在。'], rec: ['新紀錄！我要告訴所有人你有多棒！', '我的心跳好快……是因為你太耀眼了。'],
+    up: ['謝、謝謝你對我這麼好……我會更努力的！', '最近我一想到你就會偷偷笑，是不是很奇怪呢？', '能遇見你，是晨曦給我最好的禮物。'], away: ['你回來啦！我、我一直有好好吃飯，沒有亂跑喔！', '好久不見……我好想你。啊，我是說，大家都很想你！'] },
+  mira: { win: ['乾淨俐落！今晚的酒，我請。', '哼，這種場面才配得上我認定的人。'], lose: ['……下次別讓我白白替你著急。', '輸了就燒掉重來。不准低頭，我在你身後。'], rec: ['新紀錄？看來我沒看錯人。', '追隨你，是我做過最對的決定。（別開臉）'],
+    up: ['哼，你還真有一套，我開始有點在意你了。', '你的背影……我想一直看下去。', '聽好了，我只說一次：我選的人，就是你。'], away: ['……你還知道回來。我才沒有擔心，只是練劍的時候心不在焉。', '回來就好。下次要離開，先告訴我一聲。'] }
+};
+const clxPick = (id, k) => { const a = (CLX[id] || {})[k]; if (!a) return ''; if (k === 'up') { const L = cmpLv(id); return a[L >= 8 ? 2 : L >= 4 ? 1 : 0]; } return a[Math.min(a.length - 1, cmpLv(id) >= 5 ? 1 : 0)]; };
+const SEEN0 = +store.get('cany.seen', 0); let cmpAwayDone = false;
+setInterval(() => { try { store.set('cany.seen', Date.now()); } catch (e) {} }, 30000); window.addEventListener('pagehide', () => { try { store.set('cany.seen', Date.now()); } catch (e) {} });
+function cmpEndLine(id, win, l0) {
+  const pr = PRIN_BY[id], el = $('endCmp'); if (!el) return;
+  let k = win ? 'win' : 'lose';
+  if (G.endless) k = G.wave > (save.endBest || 0) ? 'rec' : G.wave >= 10 ? 'win' : 'lose';
+  const cv = $('endCmpCv'); el.style.setProperty('--pc', pr.c);
+  if (cv && prImg(pr.id)) { const c = cv.getContext('2d'); c.clearRect(0, 0, 112, 112); drawPr(c, 0, 0, pr, { t: 0, port: { cx: 56, cy: 56, r: 50 } }); cv.hidden = false; } else if (cv) cv.hidden = true;
+  $('endCmpN').innerHTML = `${pr.name}・${pr.title}　<span style="color:#ff7aa8">♥ +2</span>`; $('endCmpT').textContent = '「' + clxPick(id, k) + '」'; el.hidden = false;
+  if (cmpLv(id) > l0) setTimeout(() => { try { cmpBondUp(id); } catch (e) {} }, 1100);
+}
+function cmpBondUp(id) {
+  const pr = PRIN_BY[id], L = cmpLv(id), ov = $('ovBondUp'); if (!ov) return;
+  $('buT').textContent = `♥ 親密度提升至 Lv${L}`; $('buN').textContent = `${pr.name}・${pr.title}`; $('buL').textContent = '「' + clxPick(id, 'up') + '」'; ov.hidden = false; try { SFX.cheer(); } catch (e) {}
+  const cx = $('buCv').getContext('2d'), t0 = performance.now(), hs = Array.from({ length: 22 }, (_, i) => ({ x: Math.random() * 260, y: 300 + Math.random() * 200, v: 30 + Math.random() * 50, s: 8 + Math.random() * 14, p: Math.random() * 6 }));
+  const loop = now => { if (ov.hidden) return; const t = (now - t0) / 1000; cx.clearRect(0, 0, 260, 300);
+    const g = cx.createRadialGradient(130, 150, 10, 130, 150, 140); g.addColorStop(0, pr.c + '77'); g.addColorStop(1, pr.c + '00'); cx.fillStyle = g; cx.fillRect(0, 0, 260, 300);
+    hs.forEach(h => { const y = ((h.y - t * h.v) % 340 + 340) % 340 - 20; cx.globalAlpha = .55; cx.fillStyle = '#ff7aa8'; cx.font = h.s + 'px sans-serif'; cx.fillText('♥', h.x + Math.sin(t * 2 + h.p) * 8, y); }); cx.globalAlpha = 1;
+    drawPr(cx, 130, 282, pr, { s: 2.3, t, pose: 1, port: { cx: 130, cy: 150, r: 100 } }); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+
 const cmpTier = id => { const L = cmpLv(id); return L >= 8 ? 2 : L >= 4 ? 1 : 0; };
 const cmpPlayerName = () => (CHAMP_BY[save.champ] || { name: '你' }).name;
 function cmpPush(w, txt) { CMP_LOG.push({ w, txt }); while (CMP_LOG.length > 4) CMP_LOG.shift(); renderCmpLog(); }
 function cmpChat(kind) {
   const id = cmpAct(); if (!id) return; const pr = PRIN_BY[id]; let pair = null;
-  if (kind === 'res' && cmpLastRes) {
+  if (!cmpAwayDone && !kind) { cmpAwayDone = true; const h = SEEN0 ? (Date.now() - SEEN0) / 36e5 : 0; if (h >= 6) { const d = Math.floor(h / 24); pair = [clxPick(id, 'away') + (d >= 1 ? `（已經 ${d} 天沒見面了）` : `（${Math.floor(h)} 小時沒見到你了）`), '我回來了，讓妳久等了。']; } }
+  if (!pair && kind === 'res' && cmpLastRes) {
     const r = cmpLastRes; cmpLastRes = null;
     pair = r.endless ? (r.wave >= 30 ? [`第 ${r.wave} 波……！你太厲害了，我都看呆了。`, '託妳的福。'] : r.wave >= 10 ? [`第 ${r.wave} 波了呢，先好好喘口氣吧。`, '嗯，稍微休息一下。'] : ['沒關係，下一次一定可以走得更遠。', '嗯，再來一次。'])
       : r.win ? ['通關了！我就知道你可以的！', '哈哈，多虧妳的打氣。'] : ['別氣餒，我們整理一下再來吧。', '嗯，下次一定。'];
@@ -3373,7 +3421,7 @@ function cmpGift(id, gi) {
   const g = CMP_GIFT[gi]; if (!cmpHas(id)) return false; if (cmpLv(id) >= CMP_NEED.length) { toast('親密度已達最高，不需再送禮'); return false; } if (shpN(g.k) < 1) { toast(`${g.n}不足，請到商店的伴侶商店用真心購買`); return false; }
   const l0 = cmpLv(id), pr = PRIN_BY[id]; SHP.inv[g.k] = shpN(g.k) - 1; shpSave(); save.cp.own[id] = cmpAff(id) + g.a; persist(); SFX.click();
   if (cmpAct() === id) cmpPush('c', pk(pr.th));
-  toast(cmpLv(id) > l0 ? `${pr.name} 親密度提升至 Lv${cmpLv(id)}！` : `${pr.name} 好感 +${g.a}`);
+  if (cmpLv(id) > l0) { toast(`${pr.name} 親密度提升至 Lv${cmpLv(id)}！`); setTimeout(() => { try { cmpBondUp(id); } catch (e) {} }, 350); } else toast(`${pr.name} 好感 +${g.a}`);
   return true;
 }
 $('cwTalk').onclick = () => { if (!cmpAct()) return; cmpNext = Date.now() + 22000; cmpChat(); SFX.click(); };
@@ -3384,7 +3432,7 @@ $('cmList').addEventListener('click', e => {
   if (b.dataset.a === 'act') { save.cp.act = id; persist(); SFX.click(); CMP_LOG.length = 0; cmpChat(); } else cmpGift(id, +b.dataset.i);
   renderCmp();
 });
-function cmpBond(win) { cmpLastRes = { win: !!win, wave: G.wave, endless: !!G.endless }; const id = cmpAct(); if (id) { save.cp.own[id] = cmpAff(id) + 2; persist(); } }
+function cmpBond(win) { cmpLastRes = { win: !!win, wave: G.wave, endless: !!G.endless }; const id = cmpAct(), ec = $('endCmp'); if (ec) ec.hidden = true; if (id) { const l0 = cmpLv(id); save.cp.own[id] = cmpAff(id) + 2; persist(); try { cmpEndLine(id, win, l0); } catch (e) {} } }
 function rescueShow(pr) {
   G.paused = true; clearInput();
   $('rsName').textContent = pr.name; $('rsTitle').textContent = pr.title; $('rsLine').textContent = '「' + pr.rescue + '」';
@@ -10983,11 +11031,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a52', d: '2026-12-17', tag: '新增', t: '伴侶陪伴升級', ls: ['每場戰鬥結算會出現伴侶的專屬評語（勝利、失利安慰、新紀錄）。', '親密度升級時有專屬告白畫面；久未上線回來，伴侶會說想念你。'] },
   { id: 'a51', d: '2026-12-17', tag: '新增', t: '手動省電模式', ls: ['戰鬥畫面上方新增「省電」按鈕，按下立即進入待機畫面，戰鬥在背景繼續；滑動解鎖後回到戰場。'] },
   { id: 'a50', d: '2026-12-17', tag: '平衡', t: '難度提升', ls: ['全關卡敵人血量 +60%、傷害 +30%（前 3 關減半）。', '請依自己的隊伍強度，視需要提升神技與裝備。'] },
   { id: 'a49', d: '2026-12-17', tag: '平衡', t: '神技調整', ls: ['饕餮九頭蛇：機率 12+4%／級、傷害 120%。', '護壁：額外獲得 3+1%／級 最大生命的護盾。', '獵食者：持續 14 秒。淨靈：每級減傷 6%。'] },
   { id: 'a48', d: '2026-12-17', tag: '更新', t: '章節主題曲', ls: ['戰鬥音樂改為 14 首章節主題曲，每進入新章節（每 5 關）自動換曲，各章曲風不同。'] },
-  { id: 'a47', d: '2026-12-16', tag: '更新', t: '主畫面音樂', ls: ['登入頁與主畫面更換為新的背景音樂。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11242,7 +11290,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v317', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v318', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
