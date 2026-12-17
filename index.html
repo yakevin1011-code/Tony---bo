@@ -1256,7 +1256,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="hud2">
     <button class="rbtn" id="btnPause" aria-label="暫停">❚❚</button>
     <div class="plaque"><div class="nm"><span id="hudStage"></span></div><div class="wv" id="waveTxt"></div><small class="champ-t" id="hudChamp"></small></div>
-    <div class="hudr"><button class="rbtn" id="btnStat" aria-label="查看屬性">屬性</button><button class="rbtn" id="btnMus" aria-label="音樂開關">音樂</button><button class="rbtn" id="btnSfx" aria-label="音效開關">音效</button><button class="rbtn" id="btnFs" aria-label="全螢幕">全屏</button></div>
+    <div class="hudr"><button class="rbtn" id="btnStat" aria-label="查看屬性">屬性</button><button class="rbtn" id="btnMus" aria-label="音樂開關">音樂</button><button class="rbtn" id="btnSfx" aria-label="音效開關">音效</button><button class="rbtn" id="btnEco" aria-label="省電模式">省電</button><button class="rbtn" id="btnFs" aria-label="全螢幕">全屏</button></div>
   </div>
   <div class="pips" id="pips" aria-hidden="true"></div>
   <div class="sets" id="sets"></div>
@@ -7535,6 +7535,7 @@ function closeStat() { $('ovStat').hidden = true; if (G && G.state !== 'end' && 
 $('btnStat').onclick = openStat; $('stClose').onclick = closeStat;
 $('stTabs').addEventListener('click', e => { const b = e.target.closest('button[data-st]'); if (!b) return; stTab = b.dataset.st; SFX.click(); renderStat(); });
 $('btnPause').onclick = () => setPause(true);
+$('btnEco').onclick = () => { try { idleEnter(); } catch (e) {} }; /* 手動進入省電待機畫面（戰鬥持續進行，滑動解鎖返回） */
 let tipHold = false;
 function openTip(title, color, html) {
   SFX.tip(); $('tipT').textContent = title; $('tipT').style.color = color || ''; $('tipB').innerHTML = html; $('ovTip').hidden = false;
@@ -10981,11 +10982,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a51', d: '2026-12-17', tag: '新增', t: '手動省電模式', ls: ['戰鬥畫面上方新增「省電」按鈕，按下立即進入待機畫面，戰鬥在背景繼續；滑動解鎖後回到戰場。'] },
   { id: 'a50', d: '2026-12-17', tag: '平衡', t: '難度提升', ls: ['全關卡敵人血量 +60%、傷害 +30%（前 3 關減半）。', '請依自己的隊伍強度，視需要提升神技與裝備。'] },
   { id: 'a49', d: '2026-12-17', tag: '平衡', t: '神技調整', ls: ['饕餮九頭蛇：機率 12+4%／級、傷害 120%。', '護壁：額外獲得 3+1%／級 最大生命的護盾。', '獵食者：持續 14 秒。淨靈：每級減傷 6%。'] },
   { id: 'a48', d: '2026-12-17', tag: '更新', t: '章節主題曲', ls: ['戰鬥音樂改為 14 首章節主題曲，每進入新章節（每 5 關）自動換曲，各章曲風不同。'] },
   { id: 'a47', d: '2026-12-16', tag: '更新', t: '主畫面音樂', ls: ['登入頁與主畫面更換為新的背景音樂。'] },
-  { id: 'a46', d: '2026-12-16', tag: '優化', t: '介面統一', ls: ['簽到、任務與成就、賽季戰令的標題、分頁、卡片與按鈕尺寸統一。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11240,7 +11241,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v315', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v316', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
