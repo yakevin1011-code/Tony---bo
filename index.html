@@ -841,6 +841,7 @@ body.inbattle{background:linear-gradient(rgba(5,6,13,.5),rgba(5,6,13,.5)),linear
 .cmc.act{border-color:var(--pc);box-shadow:0 0 16px rgba(255,255,255,.08)}.cmc.lock{opacity:.7}
 .cmc canvas{width:64px;height:80px;flex:none}.cmc canvas.pp{width:84px;height:84px}.cmc canvas.pq{width:72px;height:90px}.cmi{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.cmi b{font-size:17px}.cmi b em{font-style:normal;font-size:12px;color:var(--mute);margin-left:8px}
 .cmi small{font-size:12px;color:var(--mute)}.cm-lv{font-size:13px;color:#ff9ec7}.cm-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.tagx{font-size:12px;color:var(--gold);align-self:center;padding:0 6px}
+#rsCv{width:260px;height:300px;max-width:100%;aspect-ratio:260/300;margin:0 auto;object-fit:contain}
 .rs-t{font-family:var(--f-disp);font-size:30px;font-weight:900;color:var(--gold);letter-spacing:.1em;margin-bottom:4px}.rs-line{font-size:15px;line-height:1.6;margin:10px 0 4px}
 .pick .tag.sup{color:#9fe8b8;border-color:#2f8a5a}
 
@@ -11241,7 +11242,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v316', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v317', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
