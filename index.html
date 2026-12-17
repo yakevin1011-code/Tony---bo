@@ -1857,7 +1857,7 @@ const PASSIVES = [
   { id: 'conq',    cat: 'rune', ref: 'Warbringer',    name: '征戰之印',       desc: l => `連續命中會疊層，每層傷害 +${(5 + 2.5 * l).toFixed(1)}%，最多 6 層，3 秒沒命中就消失。` },
   { id: 'press',   cat: 'rune', ref: 'Onslaught', name: '猛襲',     desc: l => `每第 3 次揮擊傷害 +${60 + 30 * l}%，並把目標擊得更遠。` },
   { id: 'harvest', cat: 'rune', ref: 'Night Harvest', name: '暗夜收割',     desc: l => `每擊殺 1 名敵人，本場傷害永久 +${(0.3 + 0.1 * l).toFixed(2)}%，最多 +${15 + 8 * l}%。` },
-  { id: 'predator',cat: 'rune', ref: 'Hunter',     name: '獵食者',       desc: l => `每波開始後的 10 秒內，攻速 +${50 + 25 * l}%。` },
+  { id: 'predator',cat: 'rune', ref: 'Hunter',     name: '獵食者',       desc: l => `每波開始後的 14 秒內，攻速 +${50 + 25 * l}%。` },
   { id: 'comet',   cat: 'rune', ref: 'Star Comet', name: '星隕奧術',       desc: l => `每 ${(7.5 - .7 * l).toFixed(1)} 秒，朝敵人最密集處召喚彗星，對 150 範圍造成 ${Math.round((1.4 + .5 * l) * 100)}% 攻擊力傷害。` },
   { id: 'glacial', cat: 'rune', ref: 'Frost Surge', name: '霜華增幅',  desc: l => `命中有 ${14 + 6 * l}% 機率凍結敵人 1.3 秒（首領 0.5 秒），凍結瞬間再造成 ${Math.round((0.5 + 0.3 * l) * 100)}% 攻擊力的冰爆傷害。` },
   { id: 'burn',    cat: 'summ', ref: 'Scorch',       name: '烈焰灼燒',         desc: l => `命中使敵人灼燒 3 秒，每秒受 ${Math.round((0.45 + 0.18 * l) * 100)}% 攻擊力傷害。` },
@@ -1866,15 +1866,15 @@ const PASSIVES = [
   { id: 'heal',    cat: 'summ', ref: 'Renew',         name: '回春術',       desc: l => `每波結束回復 ${12 + 6 * l}% 最大生命（唯一的過波回血來源）。` },
   { id: 'slow',    cat: 'summ', ref: 'Weaken',      name: '衰弱術',         desc: l => `命中使敵人虛弱 3 秒：緩速 ${20 + 8 * l}%（首領上限 40%）、攻擊力 -${10 + 5 * l}%，且受到的傷害 +${4 + 3 * l}%。` },
   { id: 'smite',   cat: 'summ', ref: 'Judgment',        name: '制裁',         desc: l => `對菁英與首領的傷害 +${30 + 20 * l}%。` },
-  { id: 'purify',  cat: 'summ', ref: 'Purge',      name: '淨靈',         desc: l => `所有受到的傷害減少 ${5 * l}%。` },
+  { id: 'purify',  cat: 'summ', ref: 'Purge',      name: '淨靈',         desc: l => `所有受到的傷害減少 ${6 * l}%。` },
   { id: 'tele',    cat: 'summ', ref: 'Rift Jump',     name: '空間躍遷',         desc: l => `每 ${(13 - 1.5 * l).toFixed(1)} 秒，場上有敵人逼近時自動傳送：${(.7 + .1 * l).toFixed(1)} 秒無敵，在落點引爆 280 範圍衝擊，造成 ${(1.5 + .6 * l).toFixed(1)} 倍攻擊力傷害並暈眩 ${(.7 + .15 * l).toFixed(2)} 秒（首領 0.4 秒），同時獲得 ${8 + 4 * l} 點護盾。` },
-  { id: 'shield',  cat: 'summ', ref: 'Ward',      name: '護壁',         desc: l => `每波開始獲得 ${20 + 12 * l} 點護盾；護盾上限為最大生命的 ${35 + l}%；每 ${15 - l} 秒補充 1% 最大生命的護盾；護盾被打破時爆裂，對周圍敵人造成 ${(.6 + .25 * l).toFixed(2)} 倍攻擊並擊退（每 ${20 - l} 秒最多一次）。` },
+  { id: 'shield',  cat: 'summ', ref: 'Ward',      name: '護壁',         desc: l => `每波開始獲得 ${20 + 12 * l} 點＋${3 + l}% 最大生命的護盾；護盾上限為最大生命的 ${35 + l}%；每 ${15 - l} 秒補充 1% 最大生命的護盾；護盾被打破時爆裂，對周圍敵人造成 ${(.6 + .25 * l).toFixed(2)} 倍攻擊並擊退（每 ${20 - l} 秒最多一次）。` },
   { id: 'sunfire', cat: 'item', ref: 'Sun Mantle', name: '烈陽披風',     desc: l => `身邊 130 範圍的敵人每 0.5 秒受到 ${Math.round((.1 + .06 * l) * 100)}% 攻擊力的灼傷（對群體特別有效）。` },
   { id: 'ruin',    cat: 'item', ref: 'Fallen Crown Blade', name: '殘國之刃', desc: l => `命中額外造成目標當前生命 ${(1 + 0.8 * l).toFixed(1)}% 的傷害，上限為 6 倍攻擊力。` },
   { id: 'edge',    cat: 'item', ref: 'Edge of Eternity', name: '永刻之鋒',    desc: l => `暴擊率 +${6 * l}%，暴擊傷害 +${8 * l}%。` },
   { id: 'thorn',   cat: 'item', ref: 'Briar Plate',    name: '棘刺重甲',     desc: l => `被敵人打到時反彈 ${16 + 10 * l} 點＋${25 + 12 * l}% 攻擊力的傷害（遠程敵人反彈 40%），並對其周圍敵人造成 50% 濺射，同時回復 ${l} 點生命。` },
   { id: 'lifekill',cat: 'item', ref: 'Bloodlust Hammer', name: '嗜血戰錘',      desc: l => `傷害 +${5 * l}%，擊殺敵人時回復 ${1.5 + l} 點生命。` },
-  { id: 'whirl',   cat: 'item', ref: 'Glutton Hydra', name: '饕餮九頭蛇', desc: l => `揮擊有 ${7 + 3 * l}% 機率掀起旋風，對該側範圍內所有敵人造成 80% 攻擊力傷害並擊退。` },
+  { id: 'whirl',   cat: 'item', ref: 'Glutton Hydra', name: '饕餮九頭蛇', desc: l => `揮擊有 ${12 + 4 * l}% 機率掀起旋風，對該側範圍內所有敵人造成 120% 攻擊力傷害並擊退。` },
   { id: 'wall',    cat: 'item', ref: 'Specter Veil', name: '幽靈面紗',   desc: l => `每 ${(12 - 1.6 * l).toFixed(1)} 秒凝聚一道法術護盾，完全擋下下一次傷害；擋下時爆發氣浪，對身旁 170 範圍敵人造成 ${(1 + .5 * l).toFixed(1)} 倍攻擊力傷害並擊退，並獲得 0.6 秒無敵。` },
   { id: 'guardian',cat: 'item', ref: 'Guardian Wings', name: '守護聖翼',   desc: l => `生命歸零時復活，回復 ${Math.min(100, 40 + 12 * l)}% 最大生命並無敵 ${(2 + .3 * l).toFixed(1)} 秒，復活時神聖衝擊全場敵人（${(3 + l).toFixed(0)} 倍攻擊力並暈眩 1.5 秒）；每場最多 ${1 + Math.floor(l / 2)} 次。` },
   { id: 'elec',    cat: 'rune', ref: 'Thunder Judgment',  name: '雷罰',         desc: l => `每 ${Math.max(2.2, 6.5 - .5 * l).toFixed(1)} 秒，雷擊生命最高的敵人，造成 ${Math.round((2.2 + .6 * l) * 100)}% 攻擊力傷害，並連鎖到附近 2 名敵人（50% 傷害）。` },
@@ -5013,7 +5013,7 @@ const tier = cat => SET_AT.filter(n => setCnt(cat) >= n).length;
 function recalc() {
   const p = G.p;
   p.crit = .05 + .06 * lv('edge') + G.gb.crit + (evo('tempest') ? .08 : 0); p.critMul = 1.8 + .08 * lv('edge') + G.gb.cm;
-  p.dodge = .08 * lv('dodge') + (evo('gale2') ? .08 : 0); p.reduce = .05 * lv('purify') + G.gb.red + (evo('bulwark2') ? .05 : 0);
+  p.dodge = .08 * lv('dodge') + (evo('gale2') ? .08 : 0); p.reduce = .06 * lv('purify') + G.gb.red + (evo('bulwark2') ? .05 : 0);
   const c = G.champ, cl = G.cl;
   p.crit += c.id === 'ezreal' ? .06 : c.id === 'yasuo' ? .15 : c.id === 'caitlyn' ? .08 : c.id === 'zed' ? .1 : c.id === 'talon' ? .1 : 0; p.critMul += c.id === 'zed' ? .3 : 0; p.reduce += c.id === 'leona' ? .1 : c.id === 'shen' ? .08 : c.id === 'thresh' ? .06 : 0; p.dodge += c.id === 'wukong' ? .12 : 0;
   p.hits = 3 + (c.id === 'kayle' || c.id === 'jarvan' || c.id === 'thresh' || c.id === 'talon' ? 1 : 0); p.range = 110 + (c.id === 'darius' ? 16 : 0) + (c.id === 'thresh' ? 25 : 0) + (c.id === 'kayle' ? 10 : 0) + (c.id === 'jarvan' ? 30 : 0) + (c.id === 'darius' ? 10 : 0);
@@ -5094,12 +5094,14 @@ function buildWave(si, w) {
   list.sort((a, b) => a.delay - b.delay);
   return list;
 }
+const DIFF_HP = .6, DIFF_DM = .3; /* 敵人血量 +60%、傷害 +30% */
 function mkEnemy(type, side, el) {
   const t = ET[type], si = G.dsi != null ? G.dsi : G.si, w = G.endless && G.wave > 20 ? 20 + (G.wave - 20) * .35 : G.wave;
   const ramp = Math.min(1, (w + 1) / 10);
   const sa = Math.min(si, 9), sb = Math.max(0, si - 9);
   let hpm = (1.3 + (sa * .44 + sb * .16) * ramp) * (1 + (w - 1) * .2) * 1.06, dm = (1.1 + (sa * .15 + sb * .045) * ramp + (w - 1) * .06) * 1.03 * 1.62; /* 敵人傷害 +62% */
   if (!G.endless && !G.cm && w <= 4) hpm *= .85; /* 前 4 波暖身 */
+  if (!G.cm) { /* 全域難度：敵人血量／傷害上調（前 3 關較溫和），調整數值改這裡 */ const eased = si < 3 ? .5 : 1; hpm *= 1 + DIFF_HP * eased; dm *= 1 + DIFF_DM * eased; }
   if (si > 29) { const sc = si - 29, sx = Math.max(0, sc - 10); hpm *= 1 + Math.min(sc, 10) * .42 + sx * .3; dm *= 1 + Math.min(sc, 10) * .12 + sx * .09; }
   if (G.endless && G.wave > 20) { const x = Math.min(G.wave - 20, 80), x2 = Math.max(0, G.wave - 100); hpm *= Math.pow(1.075, x) * (1 + x * .03) * (1 + x2 * .12); dm *= Math.pow(1.08, x) * (1 + x * .035) * (1 + x2 * .08); } /* 第 100 波後由指數成長改為緩坡，避免後段卡死 */
   const e = {
@@ -5201,10 +5203,10 @@ function startWave() {
   if (isRush(G.wave)) { setTimeout(() => guide('rush'), 1400); G.warn = { t: 0, dur: 2.2, txt: '怪潮來襲', sub: '大量小怪湧入，用大招清場吧！' }; try { BM.sting('alarm'); } catch (e) {} }
   else if (isBW(G.wave) || (G.wave % 5 === 0 && G.wave >= 5)) { G.warn = { t: 0, dur: 2.3, txt: isBW(G.wave) ? '魔王即將現身' : '強敵來襲', sub: isBW(G.wave) ? (G.endless && PRIN.some(p => !cmpHas(p.id)) ? 'BOSS WAVE・擊敗首領，或許能救出被囚禁的公主' : 'BOSS WAVE') : '精英與砲塔增援' }; try { BM.sting('alarm'); } catch (e) {} }
   G.queue = buildWave(G.dsi != null ? G.dsi : G.si, G.wave); G.spawnT = 0;
-  { const sh = (lv('shield') ? 20 + 12 * lv('shield') + (evo('sanctum2') ? 30 : 0) : 0) + Math.round(G.gb.sh || 0) + (G.champ.id === 'nunu' ? 25 : G.champ.id === 'leona' ? 20 : G.champ.id === 'shen' ? 15 : 0);
+  { const sh = (lv('shield') ? 20 + 12 * lv('shield') + Math.round(G.p.maxHp * (.03 + .01 * lv('shield'))) + (evo('sanctum2') ? 30 : 0) : 0) + Math.round(G.gb.sh || 0) + (G.champ.id === 'nunu' ? 25 : G.champ.id === 'leona' ? 20 : G.champ.id === 'shen' ? 15 : 0);
     addSh(sh); if (sh > 0) fxText(PX + 40, GY - 165, '+' + sh, '#6fb8ff', 28, { sub: '護盾' }); }
   if (tier('summ') >= 3) { const hh = G.p.maxHp * .15; healHp(hh); addSh(30); fxText(PX + 40, GY - 190, '+30', '#6fb8ff', 26, { sub: '術式共鳴' }); }
-  if (lv('predator')) G.buff.pred = 1.8 + (evo('gale') ? 14 : 10);
+  if (lv('predator')) G.buff.pred = 1.8 + (evo('gale') ? 18 : 14);
   if (evo('zen')) { G.rage = Math.min(100, G.rage + 10); fxText(PX - 40, GY - 190, '+10', '#9fe0ff', 24, { sub: '澄心' }); }
   if (G.champ.id === 'orianna') { G.rage = Math.min(100, G.rage + 15); fxText(PX - 40, GY - 190, '+15', '#e8c060', 24, { sub: '怒氣' }); }
   G.evt = null;
@@ -5910,9 +5912,9 @@ function resolveSwing() {
   if (p.style === 16) { SFX.gwave(); G.fx.push({ k: 'gwave', x: PX, side, t: 0, life: .4, c: G.champ.color }); G.shake = Math.max(G.shake, .18); G.enemies.forEach(e => { if (e.dead || targets.includes(e) || (side < 0 ? e.x >= PX : e.x < PX)) return; const d = Math.abs(e.x - PX); if (d - e.r > p.range && d < 560) later(d / 1500, () => { if (!G || e.dead) return; dealDamage(e, p.atk * .5, { canCrit: true, melee: true }); e.kv += side * 200; shockAt(e.x, GY + 2, 110, G.champ.color, .3); debrisAt(e.x, GY, 4, '#c8b79a'); if (!e.boss) { e.air = e.airT = .5; e.airH = 60; e.airR = side * 2; } }); }); }
   if (p.style === 17) { SFX.dash(); for (let i = 0; i < 9; i++) streakAt(rand(PX - 120, PX + 120) + side * 80, rand(GY - 120, GY - 10), side, i % 2 ? '#fff' : G.champ.color, 1, 260); shockAt(PX + side * 90, GY + 2, 200, G.champ.color, .4); G.shake = Math.max(G.shake, .16); }
   if (lv('shock') && G.swings % (evo('thunder') ? 2 : 3) === 0) skD('shock', () => chain(targets[0], p.atk * (.7 + .15 * lv('shock')), lv('shock') + 2 + (evo('thunder') ? 2 : 0)));
-  if (lv('whirl') && Math.random() < (7 + 3 * lv('whirl') + (evo('tempest2') ? 10 : 0)) / 100) { skCue('whirl', PX, GY - 175);
+  if (lv('whirl') && Math.random() < (12 + 4 * lv('whirl') + (evo('tempest2') ? 10 : 0)) / 100) { skCue('whirl', PX, GY - 175);
     G.fx.push({ k: 'ring', x: PX + side * 70, y: GY - 30, r0: 20, r1: 150, t: 0, life: .35, c: '#bfe6ff' });
-    G.enemies.forEach(e => { if (!e.dead && (side < 0 ? e.x < PX : e.x >= PX) && Math.abs(e.x - PX) < Math.min(p.range, 150) * 1.6) { skD('whirl', () => dealDamage(e, p.atk * .8, evo('tempest2') ? { canCrit: true } : undefined)); e.kv += side * 380; } });
+    G.enemies.forEach(e => { if (!e.dead && (side < 0 ? e.x < PX : e.x >= PX) && Math.abs(e.x - PX) < Math.min(p.range, 150) * 1.6) { skD('whirl', () => dealDamage(e, p.atk * 1.2, evo('tempest2') ? { canCrit: true } : undefined)); e.kv += side * 380; } });
   }
 }
 function chain(from, dmg, n) {
@@ -10979,11 +10981,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a50', d: '2026-12-17', tag: '平衡', t: '難度提升', ls: ['全關卡敵人血量 +60%、傷害 +30%（前 3 關減半）。', '請依自己的隊伍強度，視需要提升神技與裝備。'] },
+  { id: 'a49', d: '2026-12-17', tag: '平衡', t: '神技調整', ls: ['饕餮九頭蛇：機率 12+4%／級、傷害 120%。', '護壁：額外獲得 3+1%／級 最大生命的護盾。', '獵食者：持續 14 秒。淨靈：每級減傷 6%。'] },
   { id: 'a48', d: '2026-12-17', tag: '更新', t: '章節主題曲', ls: ['戰鬥音樂改為 14 首章節主題曲，每進入新章節（每 5 關）自動換曲，各章曲風不同。'] },
   { id: 'a47', d: '2026-12-16', tag: '更新', t: '主畫面音樂', ls: ['登入頁與主畫面更換為新的背景音樂。'] },
   { id: 'a46', d: '2026-12-16', tag: '優化', t: '介面統一', ls: ['簽到、任務與成就、賽季戰令的標題、分頁、卡片與按鈕尺寸統一。'] },
-  { id: 'a45', d: '2026-12-16', tag: '更新', t: '神技傷害與遠征', ls: ['結算畫面新增「神技傷害明細」，列出每個神技本場造成的傷害。', '遠征時間延長為 2／6／12 小時；養成建議不再列入委託。'] },
-  { id: 'a44', d: '2026-12-16', tag: '修正', t: '紅點重算', ls: ['紅點提示改為節流並分段計算，避免每秒一次的定時卡頓。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11238,7 +11240,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v313', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v315', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
