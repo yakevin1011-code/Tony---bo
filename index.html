@@ -2121,6 +2121,19 @@ let progress = store.get('cany.progress', {});
 let lineup = (store.get('cany.lineup', ['zeus']) || []).filter(id => HERO_BY[id]).slice(0, 1);
 let curStage = 0;
 const cv = $('cv'); let ctx = cv.getContext('2d');
+cv.addEventListener('click', e => { /* 戰鬥中右上角「拾取欄」裝備圖示：點選查看內容 */
+  if (!G || !(G.tray && G.tray.length)) return;
+  const rc = cv.getBoundingClientRect(); const mx = (e.clientX - rc.left) * (W / rc.width), my = (e.clientY - rc.top) * (H / rc.height);
+  const RX = trayRX(), nT = Math.max(0, Math.min(6, Math.floor((RX - 190 - (W / 2 - visHalf())) / 34)));
+  for (let i = 0; i < Math.min(G.tray.length, nT); i++) {
+    const t = G.tray[i]; if (t.at > G.time) continue; const x0 = RX - 190 - i * 34 - 14, y0 = TRY - 14;
+    if (mx >= x0 - 3 && mx <= x0 + 31 && my >= y0 - 3 && my <= y0 + 31) { const g = GEAR_BY[t.id]; if (!g) return;
+      const lg = GEAR_LG[g.id], ax = gAx(g).length ? gearAxTxt(g).join('・') : '';
+      openTip(`${GRAR[g.r].n}・${g.name}`, GRAR[g.r].c, `<div class="tg">${g.brand}${GCAT && GCAT[g.cat] ? '・' + (GCAT[g.cat].n || GCAT[g.cat]) : ''}</div>${ax ? `<p>詞條　${ax}</p>` : ''}${lg ? `<p style="color:#ffd24a">✦ ${lg.n}：${lg.d}</p>` : ''}${GEAR_LORE[g.id] ? `<p class="muted">「${GEAR_LORE[g.id]}」</p>` : ''}`);
+      return; }
+  }
+});
+
 /* shadowBlur 不會隨 scale 放大：高解析度下光暈會變小變淡。這裡讓光暈半徑跟著解析度倍率縮放，各解析度下看起來一致 */
 function scaleGlow(c, k) { try { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur'); if (!d || !d.set) return; Object.defineProperty(c, 'shadowBlur', { configurable: true, get() { return d.get.call(c) / k(); }, set(v) { d.set.call(c, v * k()); } }); } catch (e) {} }
 scaleGlow(ctx, () => dpr);
@@ -3515,7 +3528,7 @@ function coTactic(start) {
   const o = G.co, c = CO_BY[o.id], L = coLv(c.id); o.t = Math.max(16, 34 - 1.5 * L); o.pose = 1.6;
   const txt = coFire(c, L, G.wave);
   fxText(PX + 40, GY - 215, c.tn, c.c, 24, { sub: `${c.name}・${txt}` }); SFX.cheer();
-  if (!start && LN.cox[c.id]) say('o', pick1(LN.cox[c.id].fire), { force: true, tag: c.tn, tc: c.c, life: 2.2 });
+  if (!start && LN.cox[c.id]) say('o', pick1(LN.cox[c.id].fire), { force: true, tag: c.name, tc: c.c, life: 2.2 });
   if (start) try { showCast({ color: c.c, small: `${c.name} 喊了錦囊妙計`, skill: c.tn }, false); } catch (e) {}
 }
 function coTick(dt) {
@@ -3934,6 +3947,7 @@ function railInit(id) {
   g.addEventListener('scroll', () => { if (RAIL[id].raf) return; RAIL[id].raf = requestAnimationFrame(() => { RAIL[id].raf = 0; upd(); }); }, { passive: true });
   let dn = null, mv = 0;
   cv.addEventListener('pointerdown', () => { if (G && G.cut && G.cut.t > .45) G.cut.t = G.cut.dur; });
+
   g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || !g.classList.contains('rail') || e.target.closest('button')) return; dn = { x: e.clientX, l: g.scrollLeft }; mv = 0; });
   window.addEventListener('pointermove', e => { if (!dn) return; const d = e.clientX - dn.x; mv = Math.max(mv, Math.abs(d)); if (mv > 6) { g.classList.add('drag'); g.scrollLeft = dn.l - d; } });
   window.addEventListener('pointerup', () => { if (!dn) return; dn = null; if (g.classList.contains('drag')) { const cs = cards(), i = cur(), c = cs[i]; g.classList.remove('drag'); if (c) g.scrollTo({ left: c.offsetLeft - g.offsetLeft - (g.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); } });
@@ -6308,7 +6322,7 @@ const LN = {
     G.coRT = G.coRT || {}; const now = G.time;
     if (now - (G.coLast == null ? -99 : G.coLast) < 5 || now - (G.coRT[ev] == null ? -99 : G.coRT[ev]) < (ev === 'idle' ? 22 : 12)) return;
     if (Math.random() > (COX_RATE[ev] || .5)) return; G.coLast = now; G.coRT[ev] = now; o.pose = Math.max(o.pose || 0, 1);
-    say('o', pick1(x[ev]), { force: true, tag: CO_BY[o.id].tn, tc: CO_BY[o.id].c, life: 2.4 });
+    say('o', pick1(x[ev]), { force: true, tag: CO_BY[o.id].name, tc: CO_BY[o.id].c, life: 2.4 });
   };
 })();
 
@@ -6424,7 +6438,7 @@ function sayP(pool, pr) { maybe(pr, () => say('p', pick1(pool))); }
 const cxp = k => { const x = LN.cx[G.champ.id]; return x && x[k] ? x[k] : null; };
 function sayStart() {
   sayP(Math.random() < .45 ? (cxp('any') || LN.start).concat(LN.any[G.champ.id] || []) : LN.start, .3);
-  if (G.co && CO_BY[G.co.id] && LN.cox[G.co.id]) later(1.4, () => cmpReact('wave')); later(2.6, () => { if (G.co && G.state === 'fight') say('o', pick1(LN.cox[G.co.id].go), { force: true, tag: CO_BY[G.co.id].tn, tc: CO_BY[G.co.id].c, life: 2.2 }); });
+  if (G.co && CO_BY[G.co.id] && LN.cox[G.co.id]) later(1.4, () => cmpReact('wave')); later(2.6, () => { if (G.co && G.state === 'fight') say('o', pick1(LN.cox[G.co.id].go), { force: true, tag: CO_BY[G.co.id].name, tc: CO_BY[G.co.id].c, life: 2.2 }); });
   if (G.cmp && PRIN_BY[G.cmp.id] && PRIN_BY[G.cmp.id].go && Math.random() < .5) later(4.2, () => { if (G.cmp && G.state === 'fight') say('c', pick1(PRIN_BY[G.cmp.id].go), { force: true, tag: PRIN_BY[G.cmp.id].name, tc: PRIN_BY[G.cmp.id].c, life: 2.2 }); });
 }
 function onSpawn(e) {
@@ -11138,11 +11152,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a59', d: '2026-12-18', tag: '修正', t: '裝備拾取欄可點選、軍師台詞標籤', ls: ['戰鬥畫面右上角的拾取裝備圖示現在可以點選查看內容。', '軍師說話時的標籤改為顯示軍師名稱，不再顯示技能名稱。'] },
   { id: 'a58', d: '2026-12-17', tag: '調整', t: '技能特效收斂', ls: ['技能與場地特效的亮度預設調降，更容易看清角色與敵人。', '戰鬥畫面的「特效」按鈕可切換 標準／收斂／極簡；傷害數字與掉落不受影響。'] },
   { id: 'a57', d: '2026-12-17', tag: '實驗', t: '剪影風格（測試中）', ls: ['戰鬥畫面右上角新增「剪影」按鈕：開啟後角色變成黑影加主題色輪廓光，地面壓暗成黑色地平。', '目前為樣品，歡迎回報觀感。'] },
   { id: 'a56', d: '2026-12-17', tag: '更新', t: '快速通關掉落家園素材', ls: ['快速通關現在也有機會掉落家園強化素材，機率為實際戰鬥的 60%。'] },
   { id: 'a55', d: '2026-12-17', tag: '更新', t: '神人頭像與口白', ls: ['36 位神人套用新頭像，神人詳情加入簡介與台詞。', '結算畫面的裝備圖示可點選查看內容。', '伴侶戰場口白大幅增加；軍師改為嚴師風格的嘴砲口白。'] },
-  { id: 'a54', d: '2026-12-17', tag: '更新', t: '世界觀與用語調整', ls: ['位置名稱改為：前鋒、遊俠、術師、射手、護衛。', '「戰隊」統一改稱「軍團」，「冠軍挑戰」改為「王座試煉」，賽事為虛構的天穹王座戰。', '神人名稱全面改為原創名稱，軍師與王座軍團設定同步調整。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11397,7 +11411,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v325', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v326', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
