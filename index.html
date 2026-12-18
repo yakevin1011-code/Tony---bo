@@ -54,9 +54,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .home{position:relative;max-width:520px;margin:0 auto;min-height:calc(100svh - 48px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;overflow:hidden;isolation:isolate;
   --s0:#26325c;--s1:#7a5f8c;--s2:#e8a572;--sun:#f6d89a;--far:#3b3a66;--near:#221e3c}
 .hm-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--s0),var(--s1) 55%,var(--s2))}
-.hm-bg svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
+.hm-bg svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:84%;opacity:.88}
 .hm-bg .moon{position:absolute;right:12%;top:15%;width:90px;height:90px;border-radius:50%;background:var(--sun);box-shadow:0 0 70px var(--sun);opacity:.9}
-.hm-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,20,.45),rgba(10,10,20,.12) 40%,rgba(10,10,20,.82))}
+.hm-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,20,.22),rgba(10,10,20,.05) 38%,rgba(10,10,20,.4) 68%,rgba(10,10,20,.66))}
 .res{display:flex;align-items:center;gap:10px;padding:12px 14px 0}
 .avatar{padding:0;cursor:pointer;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;flex:none;background:var(--panel)}
 .avatar svg{display:block;width:100%;height:100%}
@@ -167,7 +167,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .awr{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px}.awr .ok{color:#6dff9c}.awr .no{color:#ff7a8a}
 @keyframes awf{0%{box-shadow:0 0 0 0 #ffd24a;filter:brightness(2.2)}100%{box-shadow:0 0 60px 30px rgba(255,210,74,0);filter:none}}.awflash{animation:awf .9s ease-out}
 .todo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;max-width:560px;margin:8px auto 0;padding:8px 14px 0}.todo .tt{flex:none;font-size:12px;color:var(--mute);letter-spacing:.08em;margin-right:2px}.todo .tc{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:1px solid #6a5a2a;background:rgba(40,32,12,.7);color:var(--gold);font:inherit;font-size:13px;cursor:pointer}.todo .tc:active{transform:scale(.96)}.todo .tc.ok{border-color:#2a5a46;background:rgba(12,40,30,.6);color:var(--jade);cursor:default}
-.loadout{display:grid;gap:8px;padding:10px 14px 0;width:100%;max-width:560px;margin:0 auto}
+.loadout{display:grid;gap:8px;padding:10px 14px 0;width:100%;max-width:560px;margin:0 auto}.lomini{display:flex;align-items:center;gap:8px;width:100%;background:rgba(14,15,28,.68);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;text-align:left}.lomini:active{transform:scale(.99)}.lomini .emb{width:30px;height:30px;font-size:15px;flex:none}.lomini>b{font-size:13px;flex:none}.lomini .emb.sm{width:22px;height:22px;font-size:11px;margin-left:-8px;border:2px solid rgba(14,15,28,.9)}.lomini .lms{display:flex;flex:none}.lomini .lmf{flex:1}.lomini .chev{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}.loadout.open .lomini .chev::after{content:'';}.lofull{display:grid;gap:8px;margin-top:8px}
 .lo{background:linear-gradient(180deg,rgba(28,30,52,.92),rgba(12,13,26,.92));border:1px solid var(--line);border-radius:10px;padding:8px 11px;display:flex;flex-direction:column;gap:6px;text-align:left;color:inherit;font:inherit;cursor:pointer;min-width:0;position:relative;transition:border-color .15s,transform .1s}
 .lo:hover{border-color:var(--gold)}.lo:active{transform:scale(.99)}
 .lo>small{color:var(--mute);font-size:12px;letter-spacing:.12em}
@@ -194,12 +194,12 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .twslots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 10px}.twsl{aspect-ratio:1/1.15;border:2px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:rgba(255,255,255,.03);cursor:pointer;color:var(--mute);font:inherit;padding:2px;min-width:0}.twsl.f{border-style:solid;border-color:var(--rc);color:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 20%,#12142a),#12142a)}.twsl .emb{width:min(44px,70%);height:auto;aspect-ratio:1;font-size:20px}.twsl b{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.twsl small{font-size:10.5px;color:var(--mute)}
 .twfoot{position:sticky;bottom:0;display:flex;gap:10px;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(14,15,30,0),var(--ink) 30%);margin-top:10px}.twfoot .btn{flex:1;min-height:48px;font-size:clamp(13px,3.7vw,16px);white-space:nowrap;padding-inline:6px}
 .twrole{font-size:12.5px;color:var(--mute);margin:-4px 0 6px}
-.walk{position:relative;margin:12px 0 0;height:108px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(10,10,20,.18),rgba(10,10,20,.5));overflow:hidden}
+.walk{position:relative;margin:12px 0 0;height:108px;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(10,10,20,.06),rgba(10,10,20,.28));overflow:hidden}
 .walk canvas{display:block;width:100%;height:100%}
 .walk-t{position:absolute;left:10px;top:6px;font-size:11.5px;letter-spacing:.1em;color:var(--bone);text-shadow:0 1px 4px rgba(0,0,0,.8)}.walk-t b{color:var(--gold);font-variant-numeric:tabular-nums}
 .idle{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:12px}
 .idlerow{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%}.idlerow .chest{flex:0 1 min(52%,240px)}
-.sidebtn{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:8px 0 7px;margin-bottom:6px;border-radius:14px;border:1px solid var(--line);background:rgba(10,10,20,.62);color:var(--bone);font-family:var(--f-disp);font-size:13px;letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}.sidebtn .si{font-size:24px;line-height:1}.sidebtn:active{transform:scale(.96)}
+.sidebtn{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;width:64px;padding:8px 0 7px;margin-bottom:6px;border-radius:14px;border:1px solid var(--line);background:rgba(10,10,20,.38);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:var(--bone);font-family:var(--f-disp);font-size:13px;letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}.sidebtn .si{font-size:24px;line-height:1}.sidebtn:active{transform:scale(.96)}
 .elhero{margin:6px 0 10px;padding:12px;border:1px solid #6a3a2a;border-radius:12px;background:linear-gradient(160deg,#2a120c,#16121c)}.elbar{height:8px;border-radius:4px;background:#2a2230;overflow:hidden}.elbar i{display:block;height:100%;background:linear-gradient(90deg,#ff6a3a,#ffd24a)}.elst{display:flex;justify-content:space-between;gap:8px;margin:8px 0;font-size:12px;color:var(--mute)}.elst b{color:var(--fg)}.elgo{width:100%;padding:11px 12px;font-size:15px;display:flex;flex-direction:column;gap:2px;align-items:center}.elgo small{font-size:11px;opacity:.85;font-weight:400}.elhelp{margin:0 2px 8px;font-size:12px;color:var(--mute)}.elhelp summary{cursor:pointer;padding:4px 0}.elhelp p{margin:4px 0 0;line-height:1.7}
 .elch{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 2px;padding:9px 12px;border:1px solid #3a2a30;border-radius:10px;background:#1a1520;color:var(--fg);font:inherit;font-size:13px;cursor:pointer;text-align:left}.elch .grow{font-weight:700}.elch em{font-style:normal;color:var(--mute);font-size:12px}.elch.lock{opacity:.45;cursor:default}.elch .ar{transition:transform .15s}.elch.open .ar{transform:rotate(90deg)}.eln{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2a2030;font-size:13px;font-weight:700;color:var(--bone)}.elrow.done .eln{background:#7a5a2a;color:#fff}.elrow .af{margin-left:6px}.elrw{color:var(--gold)!important}.elrow .btn{flex:none;min-width:84px;display:flex;flex-direction:column;align-items:center;line-height:1.3;white-space:normal}.elrow .btn small{display:block;margin:0;font-size:10px;opacity:.85;color:inherit!important}
 .elrow{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:6px 0;border:1px solid #3a2a30;border-radius:10px;background:#16121c}.elrow.lock{opacity:.5}.elrow.done{border-color:#7a5a2a}.elrow b{font-size:14px}.elrow small{display:block;color:var(--mute);font-size:11px;margin-top:2px}.elrow .af{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;color:#1a1020;margin-left:6px}.elrow .grow{flex:1;min-width:0}
@@ -3211,10 +3211,19 @@ function renderLoadout() {
   const gs = Object.keys(GCAT).map(cat => { const g = GEAR_BY[(save.gearEq || {})[cat]]; return g ? `<span class="gs" style="--rc:${GRAR[g.r].c}" title="${g.brand} ${g.name}"><img src="${gearUrl(g)}" alt=""></span>` : `<span class="gs empty" title="${GCAT[cat].n}未裝備">＋</span>`; }).join('');
   let tw = '<em>招募英靈後即可挑戰天梯之塔</em>';
   try { if (twOwned().length >= 1) { twFix(); tw = twSel.map(id => `<span class="emb ${chK(CHAMP_BY[id])}" style="--cc:${CHAMP_BY[id].color}" title="${CHAMP_BY[id].name}">${chL(CHAMP_BY[id])}</span>`).join(''); } else tw = '<em>招募英靈後即可挑戰</em>'; } catch (e) {}
-  $('strip').innerHTML = `<button class="lo main" id="loC" style="--cc:${ch.color}"><span class="emb ${chK(ch)}">${chL(ch)}</span><div class="lt"><small>出戰英靈</small><b>${ch.name}${awkTag(ch.id)}<i>Lv${champLv(ch.id)}　${'★'.repeat(stv)}${'☆'.repeat(5 - stv)}</i></b><em>${ch.role}・大招「${ch.ult}」</em></div><span class="go">更換 ›</span></button>` +
+  const stripOpen = () => { try { return localStorage.getItem('cany.stripOpen') === '1'; } catch (e) { return false; } };
+  $('strip').innerHTML = `<button class="lomini" id="loMini"><span class="emb ${chK(ch)}" style="--cc:${ch.color}">${chL(ch)}</span><b>${ch.name}</b>` +
+    `<span class="lms">${lineup.slice(0, 3).map(id => { const h = HERO_BY[id]; return `<span class="emb sm ${chK(h)}" style="--cc:${h.color}">${chL(h)}</span>`; }).join('')}</span>` +
+    `<span class="lmf">${(() => { try { return Object.keys(FX_SLOTS).some(k => FX_BY[CM.eq[k]]) ? '✨' : ''; } catch (e) { return ''; } })()}</span>` +
+    `<span class="chev">出戰陣容 ${stripOpen() ? '▴' : '▾'}</span></button>` +
+    `<div class="lofull" id="loFull" ${stripOpen() ? '' : 'hidden'}>` +
+    `<button class="lo main" id="loC" style="--cc:${ch.color}"><span class="emb ${chK(ch)}">${chL(ch)}</span><div class="lt"><small>出戰英靈</small><b>${ch.name}${awkTag(ch.id)}<i>Lv${champLv(ch.id)}　${'★'.repeat(stv)}${'☆'.repeat(5 - stv)}</i></b><em>${ch.role}・大招「${ch.ult}」</em></div><span class="go">更換 ›</span></button>` +
     `<button class="lo" id="loH"><small>出戰神人（自動施放技能）</small><div class="lhs">${lineup.length ? lineup.map(id => { const h = HERO_BY[id]; return `<span class="lh" style="--rc:${RARC[h.rar]}"><span class="emb ${chK(h)}" style="--cc:${h.color}">${chL(h)}</span><b>${h.name}</b><i>Lv${plv(id)}</i></span>`; }).join('') : '<em class="muted">尚未派出神人，點此選擇</em>'}${assistIds().filter(Boolean).map(id => { const h = HERO_BY[id]; return `<span class="lh as" style="--rc:${RARC[h.rar]}"><span class="emb" style="--cc:${h.color}">助</span><b>${h.name}</b><i>Lv${plv(id)}</i></span>`; }).join('')}</div></button>` +
-    `<button class="lo" id="loF"><small>外觀特效（氣場・刀光・擊殺）</small><div class="lfx">${(() => { try { return Object.keys(FX_SLOTS).map(k => { const x = FX_BY[CM.eq[k]]; return `<span class="lfc ${x ? 'on' : ''}" style="--fc:${x ? x.c : '#667'}"><i></i><em>${FX_SLOTS[k]}</em><b>${x ? x.n : '未裝備'}</b></span>`; }).join(''); } catch (e) { return ''; } })()}</div></button>`;
+    `<button class="lo" id="loF"><small>外觀特效（氣場・刀光・擊殺）</small><div class="lfx">${(() => { try { return Object.keys(FX_SLOTS).map(k => { const x = FX_BY[CM.eq[k]]; return `<span class="lfc ${x ? 'on' : ''}" style="--fc:${x ? x.c : '#667'}"><i></i><em>${FX_SLOTS[k]}</em><b>${x ? x.n : '未裝備'}</b></span>`; }).join(''); } catch (e) { return ''; } })()}</div></button>` +
+    `</div>`;
   $('loF').onclick = () => { try { openLook(); } catch (e) {} }; $('loC').onclick = () => openPanel('ovChamps'); $('loH').onclick = () => openPanel('ovHeroes');
+  $('loMini').onclick = () => { const f = $('loFull'), open = f.hidden; f.hidden = !open; $('strip').classList.toggle('open', open); $('loMini').querySelector('.chev').textContent = '出戰陣容 ' + (open ? '▴' : '▾'); try { localStorage.setItem('cany.stripOpen', open ? '1' : '0'); } catch (e) {} };
+  $('strip').classList.toggle('open', stripOpen());
 }
 function renderHome() {
   renderAvatar(); refreshDots(true);
@@ -11152,11 +11161,11 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a61', d: '2026-12-18', tag: '調整', t: '主畫面背景更透', ls: ['主畫面的暗化濾鏡與面板透明度調降，讓關卡場景（山景、天色）更清楚露出，不同關卡風景差異更明顯。'] },
+  { id: 'a60', d: '2026-12-18', tag: '調整', t: '主畫面出戰陣容收合', ls: ['主畫面下方「出戰英靈／神人／外觀特效」改為收合的精簡列，預設收合，讓背景多露出一些。', '點擊可展開查看完整內容，狀態會記住。'] },
   { id: 'a59', d: '2026-12-18', tag: '修正', t: '裝備拾取欄可點選、軍師台詞標籤', ls: ['戰鬥畫面右上角的拾取裝備圖示現在可以點選查看內容。', '軍師說話時的標籤改為顯示軍師名稱，不再顯示技能名稱。'] },
   { id: 'a58', d: '2026-12-17', tag: '調整', t: '技能特效收斂', ls: ['技能與場地特效的亮度預設調降，更容易看清角色與敵人。', '戰鬥畫面的「特效」按鈕可切換 標準／收斂／極簡；傷害數字與掉落不受影響。'] },
   { id: 'a57', d: '2026-12-17', tag: '實驗', t: '剪影風格（測試中）', ls: ['戰鬥畫面右上角新增「剪影」按鈕：開啟後角色變成黑影加主題色輪廓光，地面壓暗成黑色地平。', '目前為樣品，歡迎回報觀感。'] },
-  { id: 'a56', d: '2026-12-17', tag: '更新', t: '快速通關掉落家園素材', ls: ['快速通關現在也有機會掉落家園強化素材，機率為實際戰鬥的 60%。'] },
-  { id: 'a55', d: '2026-12-17', tag: '更新', t: '神人頭像與口白', ls: ['36 位神人套用新頭像，神人詳情加入簡介與台詞。', '結算畫面的裝備圖示可點選查看內容。', '伴侶戰場口白大幅增加；軍師改為嚴師風格的嘴砲口白。'] },
 ];
 ANN.splice(5); // 公告最多只保留最新 5 則（新增公告放最前面）
 const annHtml = () => ANN.map(a => `<div class="ann-i"><div class="ah"><span class="at">${a.t}</span><span class="ag">${a.tag}</span><span class="ad">${a.d}</span></div><ul>${a.ls.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -11411,7 +11420,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v326', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v328', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
