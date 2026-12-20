@@ -210,6 +210,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .flock{opacity:.45!important;filter:grayscale(.9);position:relative}.flock::before{content:"🔒";position:absolute;right:6px;top:4px;font-size:12px;z-index:3;filter:none}.flock.rd::after,.flock.dot::after{display:none!important}
 .sgg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.sgc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:rgba(10,10,20,.55);text-align:center;font-size:12px;line-height:1.35}.sgc:last-child{grid-column:span 2}.sgc small{color:var(--muted)}.sgc b{color:var(--gold);font-weight:700}.sgc i{font-style:normal;color:#8fd8ff}.sgc.got{opacity:.5}.sgc.today{border-color:var(--gold);box-shadow:0 0 14px rgba(255,210,74,.45)}
 .sidebtn.dot::after{content:"";position:absolute;right:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#ff4a5e;box-shadow:0 0 6px #ff4a5e}
+.pill.dot::after{content:"";position:absolute;right:-2px;top:-2px;width:11px;height:11px;border-radius:50%;background:#ff4a5e;box-shadow:0 0 6px #ff4a5e}
 .raidcard.endl{border-color:#7a5ab0;background:linear-gradient(100deg,#1a1236,#2c1a5a 60%,#3a2470);box-shadow:0 0 22px -8px #a07aff,0 0 0 1px rgba(255,255,255,.05) inset}.raidcard.endl .rc-ico{filter:drop-shadow(0 0 8px #b890ff)}.raidcard:disabled{opacity:.5;cursor:not-allowed}.raidcard:disabled::after{display:none}
 .chest{position:relative;background:none;border:0;padding:0;width:min(62%,260px)}
 .chest svg,.chest img{display:block;width:100%;height:auto}
@@ -1160,6 +1161,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
       <div class="pill" title="體力"><svg class="ic bolt"><use href="#ic-bolt"/></svg><span id="enV">100</span><small id="enT"></small></div>
       <div class="pill" title="金幣"><svg class="ic"><use href="#ic-coin"/></svg><span id="goldV">0</span></div>
       <div class="pill" id="pillDia" title="鑽石（點擊開啟商店）" style="cursor:pointer">💎<span id="diaV">0</span></div>
+      <div class="pill" id="pillMail" title="信箱" style="cursor:pointer;position:relative">✉️<span id="mailV"></span></div>
       </div>
     </div>
     <div class="power"><small id="pwL">戰力</small><b id="powerV">0</b></div>
@@ -1651,6 +1653,12 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">任務與成就</h2><span class="muted" id="tkGold"></span></div>
     <div class="seg big" id="tkTabs"><button class="btn on" data-t="d">每日任務</button><button class="btn" data-t="a">成就</button></div>
     <div id="tkBody"></div>
+  </div>
+</div>
+<div class="overlay" id="ovMail" hidden>
+  <div class="sheet" style="max-width:560px">
+    <div class="panelhead"><button class="btn small js-close">← 返回</button><h2 class="grow">信箱</h2><span class="muted" id="mailGold"></span></div>
+    <div id="mailBody"></div>
   </div>
 </div>
 <div class="overlay" id="ovAwake" hidden>
@@ -11161,6 +11169,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a64', d: '2026-12-20', tag: '新增', t: '信箱系統', ls: ['新增「信箱」功能（主畫面頭像列右側 ✉️ 圖示），帳號登入後可查看並領取營運者發放的信件與獎勵。', '信箱需要登入帳號才能使用；遊客模式暫不提供。'] },
   { id: 'a63', d: '2026-12-19', tag: '更新', t: '部分英靈改名', ls: ['配合新的立繪頭像，10 位英靈更新了名稱（例如「乞丐大劍」改為「無名乞丐」），戰力與技能數值不受影響。'] },
   { id: 'a62', d: '2026-12-19', tag: '更新', t: '英靈大頭照更新', ls: ['22 位英靈全部換上新的原創立繪頭像，風格更統一。'] },
   { id: 'a61', d: '2026-12-18', tag: '調整', t: '主畫面背景更透', ls: ['主畫面的暗化濾鏡與面板透明度調降，讓關卡場景（山景、天色）更清楚露出，不同關卡風景差異更明顯。'] },
@@ -11421,7 +11430,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v330', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v334', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -11618,6 +11627,72 @@ async function auHash() {
 }
 auRender(); auHash();
 if (AU.s) { if (auGet('enter')) { auSet('enter', null); setTimeout(() => { try { if (!$('scr-login').hidden) $('btnLogin').click(); } catch (e) {} }, 500); } setTimeout(() => auCheck(true), 3000); }
+
+/* ===== 信箱（Supabase mail／mail_claims；營運者可直接在後台 mail 資料表新增一列來發放資源） ===== */
+const MA = { list: [], claims: {}, loading: false, err: '', loaded: false };
+function maExpired(m) { return m.expires_at && new Date(m.expires_at).getTime() < Date.now(); }
+function maUnclaimed() { return MA.list.filter(m => !MA.claims[m.id] && !maExpired(m)); }
+function maDot() { try { const n = AU.s ? maUnclaimed().length : 0; $('pillMail').classList.toggle('dot', n > 0); $('mailV').textContent = n > 0 ? n : ''; } catch (e) {} }
+async function maFetch() {
+  if (!AU.s) { MA.list = []; MA.claims = {}; MA.loaded = false; maDot(); return; }
+  if (MA.loading) return; MA.loading = true; MA.err = '';
+  try {
+    const uid = AU.s.uid;
+    const [list, cl] = await Promise.all([
+      sbFetch(`/rest/v1/mail?select=id,title,body,rewards,created_at,expires_at&or=(user_id.eq.${uid},user_id.is.null)&order=created_at.desc`, { auth: 1 }),
+      sbFetch(`/rest/v1/mail_claims?select=mail_id&user_id=eq.${uid}`, { auth: 1 })
+    ]);
+    MA.list = list || []; MA.claims = {}; (cl || []).forEach(c => { MA.claims[c.mail_id] = 1; }); MA.loaded = true;
+  } catch (e) { MA.err = e.message; } finally { MA.loading = false; maDot(); }
+}
+function maRewardTxt(r) {
+  r = r || {}; const p = [];
+  if (r.g) p.push(`金幣 ${(+r.g).toLocaleString()}`); if (r.d) p.push(`鑽石 ${(+r.d).toLocaleString()}`);
+  if (r.h) p.push(`神人券 ${r.h}`); if (r.c) p.push(`英靈券 ${r.c}`); if (r.s) p.push(`神技券 ${r.s}`); if (r.en) p.push(`體力 ${r.en}`);
+  return p.join('、');
+}
+function maApplyReward(r) {
+  r = r || {};
+  if (r.g) save.gold += (+r.g || 0); if (r.d) save.dia = (save.dia || 0) + (+r.d || 0);
+  if (r.h) save.tk.h += (+r.h || 0); if (r.c) save.tk.c += (+r.c || 0); if (r.s) save.tk.s += (+r.s || 0);
+  if (r.en) save.en.v = Math.min(EN_MAX * 2, save.en.v + (+r.en || 0));
+}
+async function maClaim(id, btn) {
+  if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = '領取中…'; }
+  try {
+    await sbFetch('/rest/v1/mail_claims', { method: 'POST', auth: 1, body: { user_id: AU.s.uid, mail_id: id }, headers: { Prefer: 'return=minimal' } });
+    MA.claims[id] = 1; const m = MA.list.find(x => x.id === id);
+    maApplyReward(m && m.rewards); persist(); try { window.cloudDirty(); } catch (e) {}
+    toast(`已領取${m ? '「' + m.title + '」' : ''}：${maRewardTxt(m && m.rewards) || '獎勵'}`);
+    try { renderHome(); } catch (e) {}
+  } catch (e) { if (e.status === 409) { MA.claims[id] = 1; toast('這封信已經領取過了'); } else { toast(e.message || '領取失敗，請稍後再試'); } }
+  maDot(); maRender();
+}
+function maRender() {
+  const el = $('mailBody'); if (!el) return;
+  if (!AU.s) { el.innerHTML = `<p class="muted">信箱需要登入帳號才能使用（才能確保資源正確發放到你的帳號）。</p><div class="row"><button class="btn primary" data-act="acc">前往登入／註冊</button></div>`; return; }
+  if (MA.loading && !MA.loaded) { el.innerHTML = `<p class="muted">讀取中…</p>`; return; }
+  if (MA.err && !MA.loaded) { el.innerHTML = `<p class="muted" style="color:#ff8a8a">讀取信箱失敗：${auEsc(MA.err)}</p><div class="row"><button class="btn small" data-act="retry">重試</button></div>`; return; }
+  const list = MA.list.filter(m => !maExpired(m));
+  if (!list.length) { el.innerHTML = `<p class="muted">目前沒有信件。</p>`; return; }
+  el.innerHTML = list.map(m => {
+    const got = MA.claims[m.id], rt = maRewardTxt(m.rewards);
+    return `<div class="accdev" style="align-items:flex-start;flex-direction:column;gap:6px">
+      <div style="display:flex;width:100%;justify-content:space-between;gap:8px"><b>${auEsc(m.title)}</b><small class="muted">${accT(m.created_at)}</small></div>
+      ${m.body ? `<p class="sub" style="margin:0">${auEsc(m.body)}</p>` : ''}
+      ${rt ? `<p class="sub" style="margin:0;color:var(--gold)">獎勵：${rt}</p>` : ''}
+      <button class="btn small ${got ? '' : 'primary'}" data-act="${got ? 'none' : 'claim'}" data-id="${m.id}" ${got ? 'disabled' : ''}>${got ? '已領取' : '領取'}</button>
+    </div>`;
+  }).join('');
+}
+function maOpen() { maRender(); $('ovMail').hidden = false; if (AU.s) maFetch().then(maRender); }
+try {
+  $('pillMail').onclick = maOpen;
+  $('mailBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'claim') maClaim(+b.dataset.id, b); else if (b.dataset.act === 'acc') { $('ovMail').hidden = true; auOpen(); } else if (b.dataset.act === 'retry') maFetch().then(maRender); });
+} catch (e) {}
+if (AU.s) maFetch();
+setInterval(() => { if (AU.s) maFetch(); }, 300000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AU.s) maFetch(); });
 
 /* ---------- 英靈戰鬥被動（機率觸發）＋ 奧義定格演出 v272 ---------- */
 function cpS() { return G.cp || (G.cp = { z: [], f: [] }); }
