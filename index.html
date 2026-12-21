@@ -11060,32 +11060,37 @@ DS.fast = DS.fast || {};
 const TT_R = [{ n: '銅', c: '#d99a62' }, { n: '銀', c: '#cfd6e4' }, { n: '金', c: '#ffd24a' }, { n: '傳說', c: '#ff6ad5' }];
 const TT = store.get('cany.title', null) || { own: {}, eq: '' }; TT.own = TT.own || {};
 const ttSave = () => store.set('cany.title', TT);
-const RIV_NAMES = ['影刃', '雪夜', 'Rin', 'Ghost_9', '小圓', '阿龍', 'Moonlit', '蒼穹', '白鴉', 'Kaito', '夜行者', '星落', '凜冬', 'Yuki', '烈風', '黑貓', 'Nova', '千里', 'Ash', '墨染', '孤狼', 'Mika', '疾雷', '無名', 'Zephyr', '青嵐', 'Lumi', '狂刃', '晨曦', 'Orion', '雲遊', '赤霄', 'Sora', '寒鴉', 'Vex', '紫電', '幻月', 'Leo', '鐵壁', '浮光'];
 function hallBoards() {
   const bs = [{ id: 'power', n: '全服戰力榜', ic: '⚔️', dir: 1, N: 100, val: () => power(), max: 500000, fmt: v => v.toLocaleString(), tag: '總戰力' }, { id: 'tower', n: '天梯之塔', ic: '🗼', unit: '層', dir: 1, val: () => +save.tower || 0, max: TW_MAX, fmt: v => `第 ${v} 層` }, { id: 'endl', n: '無盡模式', ic: '♾️', unit: '波', dir: 1, val: () => +save.endBest || 0, max: 180, fmt: v => `第 ${v} 波` }];
   RAIDS.forEach(r => bs.push({ id: 'raid_' + r.id, n: r.short, ic: r.glyph, dir: -1, val: () => (RS.best[r.id] > 0 ? Math.max(1, r.t - RS.best[r.id]) : 0), lo: r.t * .13, hi: r.t * .9, fmt: v => fmtMS(v), tag: '最快討伐' }));
   DUEL_TEAMS.forEach(t => bs.push({ id: 'duel_' + t.id, n: t.name, ic: t.glyph, dir: -1, val: () => +DS.fast[t.id] || 0, lo: DUEL_T * 3 * .16, hi: DUEL_T * 5 * .85, fmt: v => fmtMS(v), tag: '最快擊敗（總時間）' }));
   return bs;
 }
-const HALL_B = hallBoards(), RIV_CACHE = {};
-const RIV_T0 = Date.UTC(2026, 10, 1), rivDay = () => Math.floor((Date.now() - RIV_T0) / 864e5);
-function rivals(b) {
-  const dk = rivDay(), ck = b.id + ':' + dk;
-  if (RIV_CACHE[ck]) return RIV_CACHE[ck];
-  const r = cmRng('hall-' + b.id), N = b.N || 30, names = RIV_NAMES.slice().sort(() => r() - .5), out = [];
-  for (let i = 0; i < N; i++) {
-    const k = Math.pow(i / (N - 1), b.dir > 0 ? 1.15 : 1.3), j = 1 + (r() - .5) * .06;
-    let v = b.dir > 0 ? Math.round(Math.max(3, b.max * (.96 - .9 * k) * j)) : Math.round((b.lo + (b.hi - b.lo) * k) * j);
-    if (out.length) { const pv = out[out.length - 1].v; v = b.dir > 0 ? Math.min(v, pv) : Math.max(v, pv); }
-    out.push({ n: names[i % names.length] + (i >= names.length ? ' ' + (i * 7 % 90 + 10) : ''), v, rv: true });
-  }
-  // 虛擬神人依真實日期起伏：週期 4~13 天，幅度約 ±9%，名次會週期性超越或被超越
-  const rr = cmRng('drift-' + b.id);
-  out.forEach((x, i) => { const per = 4 + rr() * 9, ph = rr() * 6.283, amp = .05 + rr() * .045; const f = 1 + amp * Math.sin(dk / per * 6.283 + ph); let v = x.v * (b.dir > 0 ? f : 2 - f); v = b.dir > 0 ? Math.min(b.max, Math.max(3, Math.round(v))) : Math.max(b.lo * .9, Math.round(v)); x.v = v; });
-  out.sort((a, c) => b.dir > 0 ? c.v - a.v : a.v - c.v);
-  return (RIV_CACHE[ck] = out);
+const HALL_B = hallBoards();
+/* ---- 真實玩家排行榜（Supabase leaderboard 表；需登入帳號才會上傳／顯示） ---- */
+const LB = { rows: [], loaded: false, loading: false, err: '' };
+function lbSnapshot() { const o = {}; HALL_B.forEach(b => { try { o[b.id] = b.val() || 0; } catch (e) { o[b.id] = 0; } }); o._champ = save.champ || ''; return o; }
+async function lbPush() {
+  if (!AU.s) return;
+  try { await sbFetch('/rest/v1/leaderboard?on_conflict=user_id', { method: 'POST', auth: 1, body: { user_id: AU.s.uid, name: (pname || '冒險者').slice(0, 8), stats: lbSnapshot(), updated_at: new Date().toISOString() }, headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } }); } catch (e) {}
 }
-function hallRank(b) { const v = b.val(); if (!(v > 0)) return 0; return 1 + rivals(b).filter(x => b.dir > 0 ? x.v > v : x.v < v).length; }
+async function lbFetch() {
+  if (!AU.s) { LB.rows = []; LB.loaded = false; return; }
+  if (LB.loading) return; LB.loading = true; LB.err = '';
+  try { LB.rows = await sbFetch('/rest/v1/leaderboard?select=user_id,name,stats&limit=1000', { auth: 1 }) || []; LB.loaded = true; }
+  catch (e) { LB.err = e.message; } finally { LB.loading = false; }
+}
+function rivals(b) {
+  const out = [], myUid = AU.s && AU.s.uid;
+  (LB.rows || []).forEach(row => {
+    if (!row || row.user_id === myUid) return;
+    const v = (row.stats && +row.stats[b.id]) || 0; if (!(v > 0)) return;
+    out.push({ n: (row.name || '冒險者').slice(0, 8), v, rv: true, champ: row.stats && row.stats._champ });
+  });
+  out.sort((a, c) => b.dir > 0 ? c.v - a.v : a.v - c.v);
+  return out;
+}
+function hallRank(b) { if (!AU.s) return 0; const v = b.val(); if (!(v > 0)) return 0; return 1 + rivals(b).filter(x => b.dir > 0 ? x.v > v : x.v < v).length; }
 const TITLES = [
   { id: 't0', r: 0, n: '新手冒險者', d: '踏入裂隙的第一步', f: () => 1, goal: 1 },
   { id: 't1', r: 0, n: '初出茅廬', d: '通關主線 5 關', f: clearedN, goal: 5 },
@@ -11123,19 +11128,25 @@ function ttCheck(silent) {
   } catch (e) {}
 }
 let hlTab = 'rank', hlB = 'power';
-function openHall() { ttCheck(true); renderHall(); $('ovHall').hidden = false; }
+function openHall() {
+  ttCheck(true); renderHall(); $('ovHall').hidden = false;
+  if (AU.s) { lbPush(); lbFetch().then(() => { if (!$('ovHall').hidden) renderHall(); }); }
+}
 function renderHall() {
   $('hlTabs').innerHTML = [['rank', '排行榜'], ['title', '稱號 ' + Object.keys(TT.own).length + '/' + TITLES.length]].map(([k, n]) => `<button class="rdtab ${hlTab === k ? 'on' : ''}" data-k="${k}"><b>${n}</b></button>`).join('');
   if (hlTab === 'title') { $('hlBoards').innerHTML = ''; return renderTitles(); }
-  $('hlBoards').innerHTML = HALL_B.map(b => { const k = hallRank(b); return `<button class="hlchip ${b.id === hlB ? 'on' : ''}" data-b="${b.id}"><i>${b.ic}</i><b>${b.n}</b><small>${k ? '第 ' + k + ' 名' : '無紀錄'}</small></button>`; }).join('');
-  const b = HALL_B.find(x => x.id === hlB), v = b.val(), rk = hallRank(b), riv = rivals(b);
+  $('hlBoards').innerHTML = HALL_B.map(b => { const k = hallRank(b); return `<button class="hlchip ${b.id === hlB ? 'on' : ''}" data-b="${b.id}"><i>${b.ic}</i><b>${b.n}</b><small>${!AU.s ? '需登入' : (k ? '第 ' + k + ' 名' : '無紀錄')}</small></button>`; }).join('');
+  const b = HALL_B.find(x => x.id === hlB), v = b.val();
+  if (!AU.s) { $('hlBody').innerHTML = `<div class="hlhead"><b>${b.ic} ${b.n}</b><small>${b.tag || (b.dir > 0 ? '最高紀錄' : '')}</small><span class="grow"></span><small>你的紀錄 <b style="color:var(--gold)">${v ? b.fmt(v) : '—'}</b></small></div><p class="muted" style="margin-top:10px">排行榜會顯示所有「登入帳號」玩家的真實成績，需要先登入才能查看與上榜（遊客模式沒有固定身分，無法比對成績）。</p><div class="row"><button class="btn primary" data-a="acc">前往登入／註冊</button></div>`; return; }
+  const rk = hallRank(b), riv = rivals(b);
   const me = { n: (pname || '冒險者'), v, me: true }, list = riv.slice(0, 10).map((x, i) => ({ ...x, k: i + 1 }));
   let rows = list.slice(); if (rk && rk <= 10) rows.splice(rk - 1, 0, { ...me, k: rk }), rows = rows.slice(0, 10).map((x, i) => ({ ...x, k: i + 1 }));
   const rowH = x => `<div class="hlrow ${x.me ? 'me' : ''} ${x.k <= 3 ? 'top' + x.k : ''}"><span class="hk">${x.k <= 3 ? ['🥇', '🥈', '🥉'][x.k - 1] : x.k}</span><span class="hn">${x.me ? '👤 ' : ''}${x.n}${x.me && TT.eq ? ' ' + titleChip(TT.eq, 1) : x.rv ? ' ' + rivTitle(x.k, b) : ''}</span><b class="hv">${b.fmt(x.v)}</b></div>`;
   let html = b.id === 'power' ? podiumHTML(rows.slice(0, 3), b) + rows.slice(3).map(rowH).join('') : rows.map(rowH).join('');
-  if (rk > 10) html += `<div class="hldots">⋯</div>` + rowH({ ...me, k: rk }) + (rk <= 31 || b.N ? `<p class="muted hlnote">再超越 ${Math.min(rk - 1, rk - 10)} 位神人即可進入前 10 名</p>` : '');
+  if (rk > 10) html += `<div class="hldots">⋯</div>` + rowH({ ...me, k: rk }) + `<p class="muted hlnote">再超越 ${rk - 10} 人即可進入前 10 名</p>`;
   if (!rk) html += `<div class="hlrow me"><span class="hk">—</span><span class="hn">👤 ${me.n}</span><b class="hv">尚無紀錄</b></div><p class="muted hlnote">${b.id === 'tower' ? '挑戰天梯之塔' : b.id === 'endl' ? '遊玩無盡模式' : b.id.startsWith('duel') ? '擊敗該軍團（需正式對戰，略過不計時間）' : '討伐該 Boss（正式戰鬥，略過不計時間）'}後會出現在榜上。</p>`;
-  $('hlBody').innerHTML = `<div class="hlhead"><b>${b.ic} ${b.n}</b><small>${b.tag || (b.dir > 0 ? '最高紀錄' : '')}</small><span class="grow"></span><small>你的紀錄 <b style="color:var(--gold)">${v ? b.fmt(v) : '—'}</b></small></div>${html}<p class="muted hlnote">神人為遊戲內虛擬名單，用來衡量你的進度；成績儲存在本機。</p>`;
+  if (!riv.length && LB.loading && !LB.loaded) html += `<p class="muted hlnote">讀取其他玩家成績中…</p>`;
+  $('hlBody').innerHTML = `<div class="hlhead"><b>${b.ic} ${b.n}</b><small>${b.tag || (b.dir > 0 ? '最高紀錄' : '')}</small><span class="grow"></span><small>你的紀錄 <b style="color:var(--gold)">${v ? b.fmt(v) : '—'}</b></small></div>${html}<p class="muted hlnote">排行榜為所有登入玩家回報的真實成績，定期同步，可能略有延遲。</p>`;
 }
 
 /* ---- 全服戰力榜：前三名主視覺＋膜拜 ---- */
@@ -11143,7 +11154,7 @@ const wDay = () => raidDayKey();
 function wState() { if (!TT.wp || TT.wp.d !== wDay()) TT.wp = { d: wDay(), ids: {} }; TT.wc = TT.wc || {}; return TT; }
 function wBase(name, k) { const r = cmRng('wl-' + name); return Math.round((7200 - k * 1100) * (.75 + r() * .5)); }
 const wCount = (x) => wBase(x.n, x.k) + ((TT.wc || {})[x.n] || 0);
-function wChamp(x) { if (x.me) return CHAMP_BY[save.champ] || CHAMPS[0]; const r = cmRng('wc-' + x.n); return CHAMPS[Math.floor(r() * CHAMPS.length)]; }
+function wChamp(x) { if (x.me) return CHAMP_BY[save.champ] || CHAMPS[0]; if (x.champ && CHAMP_BY[x.champ]) return CHAMP_BY[x.champ]; const r = cmRng('wc-' + x.n); return CHAMPS[Math.floor(r() * CHAMPS.length)]; }
 function podiumHTML(top, b) {
   wState(); const medal = ['🥇', '🥈', '🥉'], ord = [1, 0, 2].filter(i => top[i]);
   return `<div class="hlpod">${ord.map(i => { const x = top[i], c = wChamp(x), done = !x.me && TT.wp.ids[x.n], ttl = x.me ? (TT.eq ? titleChip(TT.eq, 1) : '') : rivTitle(x.k, b);
@@ -11161,7 +11172,7 @@ $('hlBoards').addEventListener('click', e => { const b = e.target.closest('butto
 $('hlBody').addEventListener('click', e => {
   const w = e.target.closest('button[data-w]');
   if (w) { wState(); const n = w.dataset.w; if (TT.wp.ids[n]) { toast('今天已經膜拜過了，明天再來！'); return; } TT.wp.ids[n] = 1; TT.wc[n] = (TT.wc[n] || 0) + 1; ttSave(); try { SFX.win(); } catch (x) {} const card = w.closest('.pdc'); if (card) { const f = document.createElement('div'); f.className = 'wfly'; f.textContent = '🙏 +1'; card.appendChild(f); setTimeout(() => f.remove(), 1200); card.classList.add('wflash'); setTimeout(() => card.classList.remove('wflash'), 700); } toast(`🙏 你向「${n}」獻上敬意`); setTimeout(renderHall, 650); return; }
-  const b = e.target.closest('button[data-a]'); if (!b) return; if (b.dataset.a === 'off') TT.eq = ''; else if (b.dataset.id && TT.own[b.dataset.id]) TT.eq = b.dataset.id; SFX.click(); ttSave(); renderName(); renderHall(); });
+  const b = e.target.closest('button[data-a]'); if (!b) return; if (b.dataset.a === 'acc') { $('ovHall').hidden = true; auOpen(); return; } if (b.dataset.a === 'off') TT.eq = ''; else if (b.dataset.id && TT.own[b.dataset.id]) TT.eq = b.dataset.id; SFX.click(); ttSave(); renderName(); renderHall(); });
 $('btnHall').onclick = openHall;
 setInterval(() => { if (G == null) ttCheck(false); }, 3000); setTimeout(() => { ttCheck(true); renderName(); }, 800);
 
@@ -11169,6 +11180,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a65', d: '2026-12-21', tag: '更新', t: '名人堂排行榜改為真實玩家', ls: ['「名人堂・排行榜」全面改為顯示登入帳號玩家回報的真實成績，移除原本系統模擬的虛擬神人。', '需要登入帳號才能上榜與查看排行榜；遊客模式暫不提供。', '成績會定期自動同步，可能略有延遲。'] },
   { id: 'a64', d: '2026-12-20', tag: '新增', t: '信箱系統', ls: ['新增「信箱」功能（主畫面頭像列右側 ✉️ 圖示），帳號登入後可查看並領取營運者發放的信件與獎勵。', '信箱需要登入帳號才能使用；遊客模式暫不提供。'] },
   { id: 'a63', d: '2026-12-19', tag: '更新', t: '部分英靈改名', ls: ['配合新的立繪頭像，10 位英靈更新了名稱（例如「乞丐大劍」改為「無名乞丐」），戰力與技能數值不受影響。'] },
   { id: 'a62', d: '2026-12-19', tag: '更新', t: '英靈大頭照更新', ls: ['22 位英靈全部換上新的原創立繪頭像，風格更統一。'] },
@@ -11406,10 +11418,11 @@ $('ovCampPick').addEventListener('click', e => { if (e.target === $('ovCampPick'
 })();
 setTimeout(() => { try { const l = $('scr-login'); if (l && l.getBoundingClientRect().width > 0 && getComputedStyle(l).display !== 'none' && annSeen() !== ANN[0].id) annOpen(); } catch (e) {} }, 700);
 
+const AMBIENT_NAMES = ['影刃', '雪夜', 'Rin', 'Ghost_9', '小圓', '阿龍', 'Moonlit', '蒼穹', '白鴉', 'Kaito', '夜行者', '星落', '凜冬', 'Yuki', '烈風', '黑貓', 'Nova', '千里', 'Ash', '墨染', '孤狼', 'Mika', '疾雷', '無名', 'Zephyr', '青嵐', 'Lumi', '狂刃', '晨曦', 'Orion', '雲遊', '赤霄', 'Sora', '寒鴉', 'Vex', '紫電', '幻月', 'Leo', '鐵壁', '浮光'];
 const TK = { own: [], busy: false, timer: 0 };
 function tkOwn(msg) { TK.own.push(msg); if (!TK.busy) { clearTimeout(TK.timer); tkNext(); } }
 function tkAmbient() {
-  const nm = () => pick1(RIV_NAMES), r = Math.random();
+  const nm = () => pick1(AMBIENT_NAMES), r = Math.random();
   try {
     if (r < .34) { const b = pick1(HALL_B), rv = rivals(b), i = Math.floor(Math.random() * 3), x = rv[i]; if (x) return `🏆【${b.n}排行榜】${x.n} 以 ${b.fmt(x.v)} 位居第 ${i + 1} 名！`; }
     if (r < .62) { const pool = CHAMPS.filter(c => c.rar === 3).concat(HEROES.filter(h => h.rar === 3)); const c = pick1(pool); return `✨ ${nm()} 在招募中抽中神話「${c.name}」！`; }
@@ -11430,7 +11443,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v334', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v335', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -11458,7 +11471,7 @@ function lawTerms() {
   <h3>2. 虛擬物品</h3><p>遊戲內的金幣、招募券、角色、裝備等皆為遊戲內虛擬物品，僅供遊戲內使用，不可兌換現金，也不得轉讓或販售。</p>
   <h3>3. 玩家行為</h3><p>請勿使用外掛、修改程式或存檔、利用漏洞牟利，或干擾他人遊玩。違規者可能被重置進度或限制使用。</p>
   <h3>4. 帳號與資料保存</h3><p>遊客進度存於你的瀏覽器，清除網站資料、換裝置或更新版本都可能造成進度遺失，建議註冊帳號啟用雲端存檔，或定期備份「紀錄碼」。帳號請妥善保管密碼；每個帳號最多綁定 2 台裝置，我們可在發現違規或異常時限制帳號。</p>
-  <h3>5. 排行榜與動態</h3><p>遊戲中的排行榜與跑馬燈可能包含系統模擬的虛擬神人與事件，僅供遊戲氛圍與參考。</p>
+  <h3>5. 排行榜與動態</h3><p>名人堂排行榜顯示所有登入帳號玩家回報的真實成績（需登入才會上榜），同步可能略有延遲；主畫面跑馬燈另包含系統模擬的情境動態，僅供遊戲氛圍與參考。</p>
   <h3>6. 服務變更與中止</h3><p>我們可能調整、暫停或終止部分或全部服務，並盡量在公告中預先說明。</p>
   <h3>7. 免責與準據法</h3><p>本遊戲依現狀提供。因不可歸責於我們的事由造成的損失，在法律允許範圍內不負賠償責任。本條款以中華民國法律為準據法。最後更新：${LAW_DATE}。</p>`;
 }
@@ -11560,6 +11573,7 @@ async function auAfterLogin() {
   AU.busy = true; AU.err = '';
   try { const ok = await auDevRegister(); if (ok) await auFirstSync(); } finally { AU.busy = false; }
   auRender(); auAutoEnter();
+  try { maFetch(); lbPush(); lbFetch(); } catch (e) {}
 }
 function auAutoEnter() { if (AU.s && !AU.need && !AU.busy && !$('scr-login').hidden) { $('ovAcc').hidden = true; try { $('btnLogin').click(); } catch (e) {} } }
 const UN_DOM = 'rift-breakers.invalid';
@@ -11692,6 +11706,8 @@ try {
 } catch (e) {}
 if (AU.s) maFetch();
 setInterval(() => { if (AU.s) maFetch(); }, 300000);
+if (AU.s) lbFetch();
+setInterval(() => { if (AU.s) { lbPush(); lbFetch(); } }, 300000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && AU.s) maFetch(); });
 
 /* ---------- 英靈戰鬥被動（機率觸發）＋ 奧義定格演出 v272 ---------- */
