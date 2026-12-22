@@ -1680,6 +1680,13 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
     <p class="sub" id="tlRecT" style="font-size:12px;margin-top:6px"></p>
   </div>
 </div>
+<div class="overlay" id="ovEnh" hidden>
+  <div class="sheet" style="max-width:560px">
+    <div class="panelhead"><button class="btn small js-closeE">← 返回</button><h2 class="grow" id="enTitle">淬鍊</h2><span class="muted" id="enGold"></span></div>
+    <p class="sub" data-info id="enSub"></p>
+    <div id="enList"></div>
+  </div>
+</div>
 <div id="story" hidden><button class="st-skip" id="stSkip">跳過 ›</button><div class="st-in"><small id="stTag"></small><div id="stText"></div></div><div class="st-foot"><span class="st-dots" id="stDots"></span><em id="stHint">點擊繼續</em></div></div>
 <div id="tour" hidden><div class="hl" id="tourHl"></div><div class="card" id="tourCard"><b id="tourT"></b><p id="tourP"></p><div class="row"><span id="tourN"></span><button class="btn small" id="tourSkip">略過</button><button class="btn small primary" id="tourNext">下一步</button></div></div></div>
 <div id="tipbox" hidden></div>
@@ -2203,7 +2210,8 @@ const save = {
   own: store.get('cany.own', null),
   tal: store.get('cany.tal', {}) || {}, awk: store.get('cany.awk', {}) || {}, assist: store.get('cany.assist', []) || [], stat: store.get('cany.stat', {}) || {}, dq: store.get('cany.dq', {}) || {}, ach: store.get('cany.ach', {}) || {},
   cown: store.get('cany.cown', null), ccd: store.get('cany.ccd', {}) || {}, tower: +store.get('cany.tower', 0) || 0,
-  pc: store.get('cany.pc', {}) || {}, ps: store.get('cany.ps', {}) || {}, pity: store.get('cany.pity', {}) || {}, cp: store.get('cany.cp', null) || { own: {}, act: null }, evoN: store.get('cany.evoN', {}) || {}, co: store.get('cany.co', null) || { own: {}, act: null }, endBest: +store.get('cany.endBest', 0) || 0, endCk: store.get('cany.endCk', null) || null, runCk: store.get('cany.runCk', null) || null, dia: +store.get('cany.dia', 0) || 0, spdU: +store.get('cany.spdU', 0) || 0, spdP: !!store.get('cany.spdP', false)
+  pc: store.get('cany.pc', {}) || {}, ps: store.get('cany.ps', {}) || {}, pity: store.get('cany.pity', {}) || {}, cp: store.get('cany.cp', null) || { own: {}, act: null }, evoN: store.get('cany.evoN', {}) || {}, co: store.get('cany.co', null) || { own: {}, act: null }, endBest: +store.get('cany.endBest', 0) || 0, endCk: store.get('cany.endCk', null) || null, runCk: store.get('cany.runCk', null) || null, dia: +store.get('cany.dia', 0) || 0, spdU: +store.get('cany.spdU', 0) || 0, spdP: !!store.get('cany.spdP', false),
+  enh: store.get('cany.enh', {}) || {}
 };
 save.tk = store.get('cany.tk', null) || { h: 0, c: 0, s: 0 }; save.tk.s = +save.tk.s || 0;
 save.sk = store.get('cany.sk', null) || { adv: {}, sh: {}, pity: 0 }; if (!save.sk.adv) save.sk.adv = {}; if (!save.sk.sh) save.sk.sh = {}; save.sk.pity = +save.sk.pity || 0; save.ci = store.get('cany.ci', null) || { total: 0, last: '' };
@@ -2308,7 +2316,7 @@ function persist() {
   try { if (save.gearAx) store.set('cany.gearAx', save.gearAx); if (save.gearLk) store.set('cany.gearLk', save.gearLk); } catch (e) {}
   try { if (typeof refreshDots === 'function' && !$('scr-home').hidden) refreshDots(true); } catch (e) {}
   store.set('cany.gold', save.gold); store.set('cany.assist', save.assist); store.set('cany.idleT', save.idleT); store.set('cany.champ', save.champ);
-  store.set('cany.elite', save.elite); store.set('cany.cl', save.cl); store.set('cany.pl', save.pl); store.set('cany.en', save.en); store.set('cany.claimed', save.claimed); store.set('cany.sel', save.sel); store.set('cany.gear', save.gear); store.set('cany.gearEq', save.gearEq); store.set('cany.gearT', save.gearT); store.set('cany.gearSh', save.gearSh); store.set('cany.own', save.own); store.set('cany.pc', save.pc); store.set('cany.ps', save.ps); store.set('cany.pity', save.pity); store.set('cany.tal', save.tal); store.set('cany.awk', save.awk); store.set('cany.stat', save.stat); store.set('cany.dq', save.dq); store.set('cany.ach', save.ach); store.set('cany.cown', save.cown); store.set('cany.ccd', save.ccd); store.set('cany.tower', save.tower); store.set('cany.cp', save.cp); store.set('cany.evoN', save.evoN); store.set('cany.skMax', save.skMax); store.set('cany.rz', save.rz); store.set('cany.gearQ', save.gearQ); store.set('cany.gearQp', save.gearQp); store.set('cany.gEss', save.gEss); store.set('cany.co', save.co); store.set('cany.endBest', save.endBest); store.set('cany.endCk', save.endCk); store.set('cany.runCk', save.runCk); store.set('cany.dia', save.dia); store.set('cany.spdU', save.spdU); store.set('cany.spdP', save.spdP); store.set('cany.tk', save.tk); store.set('cany.ci', save.ci); store.set('cany.sk', save.sk);
+  store.set('cany.elite', save.elite); store.set('cany.cl', save.cl); store.set('cany.pl', save.pl); store.set('cany.en', save.en); store.set('cany.claimed', save.claimed); store.set('cany.sel', save.sel); store.set('cany.gear', save.gear); store.set('cany.gearEq', save.gearEq); store.set('cany.gearT', save.gearT); store.set('cany.gearSh', save.gearSh); store.set('cany.own', save.own); store.set('cany.pc', save.pc); store.set('cany.ps', save.ps); store.set('cany.pity', save.pity); store.set('cany.tal', save.tal); store.set('cany.awk', save.awk); store.set('cany.stat', save.stat); store.set('cany.dq', save.dq); store.set('cany.ach', save.ach); store.set('cany.cown', save.cown); store.set('cany.ccd', save.ccd); store.set('cany.tower', save.tower); store.set('cany.cp', save.cp); store.set('cany.evoN', save.evoN); store.set('cany.skMax', save.skMax); store.set('cany.rz', save.rz); store.set('cany.gearQ', save.gearQ); store.set('cany.gearQp', save.gearQp); store.set('cany.gEss', save.gEss); store.set('cany.co', save.co); store.set('cany.endBest', save.endBest); store.set('cany.endCk', save.endCk); store.set('cany.runCk', save.runCk); store.set('cany.dia', save.dia); store.set('cany.spdU', save.spdU); store.set('cany.spdP', save.spdP); store.set('cany.tk', save.tk); store.set('cany.ci', save.ci); store.set('cany.sk', save.sk); store.set('cany.enh', save.enh);
 }
 persist();
 const clearedN = () => STAGES.filter((_, i) => progress[i] && progress[i].cleared).length;
@@ -2369,7 +2377,7 @@ const BGM = (() => {
 /* ---------- SCREENS ---------- */
 let A = null;
 const SCREENS = ['login', 'home', 'battle', 'arena'];
-const OVERLAYS = ['ovEvt', 'ovTrial', 'ovDia', 'ovRedeem', 'ovShp', 'ovCoach', 'ovTwH', 'ovCmp', 'ovRescue', 'ovMap', 'ovTower', 'ovArena', 'ovAwake', 'rvO', 'ovTask', 'ovSign', 'ovPool', 'ovTalent', 'ovPick', 'ovPause', 'ovEnd', 'ovChamps', 'ovHeroes', 'ovCodex', 'ovHelp', 'ovSet', 'ovAvatar', 'ovGear', 'ovRecruit', 'ovGrow', 'ovRaid', 'ovRdPick', 'ovDuel'];
+const OVERLAYS = ['ovEvt', 'ovTrial', 'ovDia', 'ovRedeem', 'ovShp', 'ovCoach', 'ovTwH', 'ovCmp', 'ovRescue', 'ovMap', 'ovTower', 'ovArena', 'ovAwake', 'rvO', 'ovTask', 'ovSign', 'ovPool', 'ovTalent', 'ovEnh', 'ovPick', 'ovPause', 'ovEnd', 'ovChamps', 'ovHeroes', 'ovCodex', 'ovHelp', 'ovSet', 'ovAvatar', 'ovGear', 'ovRecruit', 'ovGrow', 'ovRaid', 'ovRdPick', 'ovDuel'];
 function show(n) {
   SCREENS.forEach(s => { $('scr-' + s).hidden = s !== n; });
   document.body.classList.toggle('inbattle', n === 'battle' || n === 'arena');
@@ -2794,6 +2802,7 @@ function revealPull(out) {
 const rdChampUp = id => { const l = champLv(id); return !!save.cown[id] && l < MAXCL && save.gold >= 400 * l; };
 const rdChampAwk = id => { if (!save.cown[id]) return false; const c = awkCan(id); return !!c && c.lvOk && c.stOk && c.gOk; };
 const rdChampTal = id => !!save.cown[id] && talPts(id) - talUsed(id) > 0;
+const rdChampEnh = id => !!save.cown[id] && enhUnlocked(id) && ENH_ATTRS.some(a => save.gold >= enhCost(id, a.k));
 const rdHeroUp = id => { const l = plv(id); return !!save.own[id] && l < maxPl(id) && save.gold >= 300 * l; };
 const rdHeroStar = id => { const st = hstar(id); return !!save.own[id] && st < 5 && (+save.pc[id] || 0) >= STAR_NEED[st]; };
 let rdGearKey = '', rdGearVal = false;
@@ -2985,6 +2994,8 @@ function growItems() {
     if (l < MAXCL) gold.push({ k: 'c', id: c.id, t: `${c.name} Lv${l} → ${l + 1}`, cost: 400 * l, w: eq ? 3 : 1, d: eq ? '出戰中英靈，每級直接增強戰力' : '未出戰，優先度較低', b: '升級', run: () => { save.gold -= 400 * l; save.cl[c.id] = l + 1; } });
     const ac = awkCan(c.id);
     if (ac) gold.push({ k: 'a', id: c.id, t: `${c.name} 覺醒 ${awkT(c.id) + 1}`, cost: ac.r.gold, w: eq ? 25 : 8, d: ac.lvOk && ac.stOk ? '條件已達成，只差金幣' : `需 Lv${ac.r.lv}・${ac.r.st}★` + (ac.lvOk ? '' : '（等級不足）') + (ac.stOk ? '' : '（星數不足）'), b: '覺醒', ok: ac.lvOk && ac.stOk, go: () => openAwake(c.id) });
+    if (enhUnlocked(c.id)) { const best = ENH_ATTRS.map(a => ({ a, cost: enhCost(c.id, a.k) })).sort((x, y) => x.cost - y.cost)[0];
+      if (best) gold.push({ k: 'e', id: c.id, t: `${c.name} 淬鍊・${best.a.n} +1 層`, cost: best.cost, w: eq ? 1.5 : .4, d: `滿級英靈的無限強化坑，每層 +${(best.a.per * 100).toFixed(1)}% ${best.a.n}`, b: '淬鍊', run: () => { enhBuy(c.id, best.a.k); } }); }
   });
   HEROES.filter(h => save.own[h.id]).forEach(h => {
     const st = hstar(h.id), need = STAR_NEED[st];
@@ -3844,6 +3855,27 @@ function awCine(id, tier) {
 }
 $('awCine').onclick = () => { $('awCine').hidden = true; clearTimeout(awcTm); };
 document.querySelectorAll('.js-closeA').forEach(b => b.addEventListener('click', () => { $('ovAwake').hidden = true; renderChamps(); }));
+let enId = 'garen';
+function openEnh(id) { enId = id; renderEnh(); $('ovEnh').hidden = false; }
+function renderEnh() {
+  const c = CHAMP_BY[enId];
+  $('enTitle').textContent = `${c.name}・淬鍊`; $('enGold').textContent = `金幣 ${save.gold.toLocaleString()}`;
+  $('enSub').innerHTML = `英靈滿級（Lv${MAXCL}）後開放，可無限疊加屬性層數，花費隨層數提升；效果永久生效，同時適用於關卡戰鬥、天梯之塔與一切對戰。`;
+  $('enList').innerHTML = ENH_ATTRS.map(a => {
+    const l = enhLv(enId, a.k), cost = enhCost(enId, a.k), afford = save.gold >= cost;
+    return `<div class="awc"><div class="awh"><b>${a.ic} ${a.n}　Lv${l}</b><i>+${(l * a.per * 100).toFixed(1)}%</i></div>
+      <small>下一層 +${(a.per * 100).toFixed(1)}%　費用 ${cost.toLocaleString()} 金幣</small>
+      <div class="btnrow" style="margin-top:6px"><button class="btn small ${afford ? 'primary' : ''}" data-ek="${a.k}" data-ea="1" ${afford ? '' : 'disabled'}>+1</button><button class="btn small" data-ek="${a.k}" data-ea="max" ${afford ? '' : 'disabled'}>買到買不起為止</button></div></div>`;
+  }).join('');
+}
+$('enList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ek]'); if (!b || b.disabled) return;
+  const k = b.dataset.ek;
+  if (b.dataset.ea === '1') { if (enhBuy(enId, k)) { persist(); SFX.drop(2); } }
+  else { const n = enhBuyMax(enId, k); if (n) { persist(); SFX.drop(2); } }
+  renderEnh();
+});
+document.querySelectorAll('.js-closeE').forEach(b => b.addEventListener('click', () => { $('ovEnh').hidden = true; renderChamps(); }));
 function talentB(id) {
   const b = { hp: 0, red: 0, spd: 0, crit: 0, cd: 0, rage: 0, dmg: 0, rng: 0, cm: 0, ult: 0 }, t = talOf(id);
   TALENTS.forEach(x => { const r = +t[x.id] || 0; if (r) x.f(b, r); });
@@ -3851,6 +3883,34 @@ function talentB(id) {
   { const st = champStars(id); b.dmg += .04 * st; b.hp += .05 * st; }
   awkApply(b, id);
   return b;
+}
+
+/* ---------- 英靈淬鍊：Lv60 滿級後開放，5 條屬性可無限疊加層數，費用按層數指數成長，後期金幣坑 ---------- */
+const ENH_ATTRS = [
+  { k: 'hp', n: '生命', ic: '❤️', per: .006, base: 500 },
+  { k: 'dmg', n: '攻擊', ic: '⚔️', per: .005, base: 600 },
+  { k: 'spd', n: '攻速', ic: '⚡', per: .004, base: 2000 },
+  { k: 'crit', n: '暴擊率', ic: '🎯', per: .003, base: 2500 },
+  { k: 'cm', n: '暴擊傷害', ic: '💥', per: .008, base: 1800 }
+];
+const ENH_GROW = 1.045;
+function enhOf(id) { save.enh = save.enh || {}; save.enh[id] = save.enh[id] || {}; return save.enh[id]; }
+const enhLv = (id, k) => +enhOf(id)[k] || 0;
+const enhCost = (id, k) => { const a = ENH_ATTRS.find(x => x.k === k); return Math.floor(a.base * Math.pow(ENH_GROW, enhLv(id, k))); };
+const enhUnlocked = id => champLv(id) >= MAXCL;
+function enhB(id) {
+  const b = { hp: 0, dmg: 0, spd: 0, crit: 0, cm: 0 }; if (!id) return b;
+  const e = enhOf(id); ENH_ATTRS.forEach(a => { const l = +e[a.k] || 0; if (l) b[a.k] += l * a.per; });
+  return b;
+}
+const enhTotal = id => ENH_ATTRS.reduce((a, x) => a + enhLv(id, x.k), 0);
+function enhBuy(id, k) {
+  if (!enhUnlocked(id)) return false; const c = enhCost(id, k); if (save.gold < c) return false;
+  save.gold -= c; const e = enhOf(id); e[k] = (e[k] || 0) + 1; return true;
+}
+function enhBuyMax(id, k) {
+  let n = 0; while (enhUnlocked(id) && save.gold >= enhCost(id, k)) { save.gold -= enhCost(id, k); const e = enhOf(id); e[k] = (e[k] || 0) + 1; n++; if (n > 5000) break; }
+  return n;
 }
 
 
@@ -3875,7 +3935,7 @@ function assistB() {
   assistIds().forEach(id => { if (!id) return; const h = HERO_BY[id], k = asScale(id) * (seen[h.role] ? .6 : 1); seen[h.role] = 1; const base = AS_BASE[h.role] || {}; Object.keys(base).forEach(f => { b[f] = (b[f] || 0) + base[f] * k; }); });
   return b;
 }
-function fullB(cid, rm) { const g = gearB(), t = talentB(cid || save.champ); Object.keys(t).forEach(k => { g[k] = (g[k] || 0) + t[k]; }); const a = assistB(), cb = colB(); Object.keys(a).forEach(k => { g[k] = (g[k] || 0) + a[k]; }); Object.keys(cb).forEach(k => { g[k] = (g[k] || 0) + cb[k]; }); const cpb = cmpB(); Object.keys(cpb).forEach(k => { g[k] = (g[k] || 0) + cpb[k]; }); const cob = coB(); Object.keys(cob).forEach(k => { g[k] = (g[k] || 0) + cob[k]; }); if (rm) { g.dmg = (g.dmg || 0) + RAID_B.dmg; g.hp = (g.hp || 0) + RAID_B.hp; g.spd = (g.spd || 0) + RAID_B.spd; g.red = (g.red || 0) + RAID_B.red; } else if (!raidLive()) { const rb = raidBuffOf(cid || save.champ); if (rb) Object.keys(rb.k).forEach(k => { g[k] = (g[k] || 0) + rb.k[k]; }); } return g; }
+function fullB(cid, rm) { const g = gearB(), t = talentB(cid || save.champ); Object.keys(t).forEach(k => { g[k] = (g[k] || 0) + t[k]; }); const eb = enhB(cid || save.champ); Object.keys(eb).forEach(k => { g[k] = (g[k] || 0) + eb[k]; }); const a = assistB(), cb = colB(); Object.keys(a).forEach(k => { g[k] = (g[k] || 0) + a[k]; }); Object.keys(cb).forEach(k => { g[k] = (g[k] || 0) + cb[k]; }); const cpb = cmpB(); Object.keys(cpb).forEach(k => { g[k] = (g[k] || 0) + cpb[k]; }); const cob = coB(); Object.keys(cob).forEach(k => { g[k] = (g[k] || 0) + cob[k]; }); if (rm) { g.dmg = (g.dmg || 0) + RAID_B.dmg; g.hp = (g.hp || 0) + RAID_B.hp; g.spd = (g.spd || 0) + RAID_B.spd; g.red = (g.red || 0) + RAID_B.red; } else if (!raidLive()) { const rb = raidBuffOf(cid || save.champ); if (rb) Object.keys(rb.k).forEach(k => { g[k] = (g[k] || 0) + rb.k[k]; }); } return g; }
 let tlId = 'garen';
 function openTalent(id) { tlId = id; renderTalent(); $('ovTalent').hidden = false; }
 function renderTalent() {
@@ -3908,7 +3968,7 @@ $('tlRedo').onclick = () => { const rc = tlRedoCost(tlId); if (!talUsed(tlId) ||
 $('tlReset').onclick = () => { const cost = 300 * Math.max(1, champLv(tlId) - 1); if (!talUsed(tlId) || save.gold < cost) return; save.gold -= cost; save.tal[tlId] = {}; persist(); SFX.click(); renderTalent(); };
 document.querySelectorAll('.js-closeT').forEach(b => b.addEventListener('click', () => { $('ovTalent').hidden = true; renderChamps(); }));
 document.querySelectorAll('.js-closeP').forEach(b => b.addEventListener('click', () => { $('ovPool').hidden = true; }));
-const champPow = id => champLv(id) * 300 + champStars(id) * 400 + awkT(id) * 900 + talSpent(id) * 60 + (talOf(id).key ? 300 : 0) + (CHAMP_BY[id].rar || 1) * 50;
+const champPow = id => champLv(id) * 300 + champStars(id) * 400 + awkT(id) * 900 + talSpent(id) * 60 + (talOf(id).key ? 300 : 0) + (CHAMP_BY[id].rar || 1) * 50 + enhTotal(id) * 8;
 const heroPow = id => (plv(id) - 1) * 10 + hstar(id) * 12 + (HERO_BY[id].rar || 1) * 6 + plv(id);
 /* ---- 英靈／神人 篩選與排序 ---- */
 const FDEF = { c: { q: '', role: '', ty: '', st: 'all', sort: 'pow', up: false }, h: { q: '', role: '', rar: '', star: '', st: 'all', sort: 'pow', up: false } };
@@ -3989,6 +4049,7 @@ function renderChamps() {
     const un = champUnlocked(c), l = champLv(c.id), on = save.champ === c.id, cost = 400 * l;
     const acts = !un ? `<button class="btn small primary" data-act="goRC" data-id="${c.id}">前往招募</button>` :
             `<button class="btn small ${on ? '' : 'primary'}" data-act="pick" data-id="${c.id}" ${on ? 'disabled' : ''}>${on ? '出戰中' : '出戰'}</button><button class="btn small ${rdChampAwk(c.id) ? 'rd' : ''}" data-act="awk" data-id="${c.id}">${awkT(c.id) >= AWK_MAX ? '覺醒 MAX' : '覺醒'}</button><button class="btn small ${rdChampTal(c.id) ? 'rd' : ''}" data-act="tal" data-id="${c.id}">天賦${talPts(c.id) - talUsed(c.id) > 0 ? ` <b style="color:var(--gold)">(${talPts(c.id) - talUsed(c.id)})</b>` : ''}</button>` +
+      (enhUnlocked(c.id) ? `<button class="btn small ${rdChampEnh(c.id) ? 'rd' : ''}" data-act="enh" data-id="${c.id}">淬鍊${enhTotal(c.id) ? ` <b style="color:var(--gold)">(${enhTotal(c.id)})</b>` : ''}</button>` : `<button class="btn small" data-act="enhlock" data-id="${c.id}" style="opacity:.6">淬鍊🔒Lv${MAXCL}</button>`) +
       (l < MAXCL ? `<button class="btn small ${rdChampUp(c.id) ? 'rd' : ''}" data-act="up" data-id="${c.id}" ${save.gold < cost ? 'disabled' : ''}>升級 ${cost.toLocaleString()} 金幣</button><button class="btn small" data-act="upmax" data-id="${c.id}" ${save.gold < cost ? 'disabled' : ''}>一鍵升級</button>` : '<span class="muted" style="font-size:13px;align-self:center">已滿級</span>');
     return `<div class="champ ${on ? 'on' : ''} ${un ? '' : 'locked'}" style="--cc:${c.color}">
       <div class="cm"><span class="emb ${chK(c)}">${chL(c)}</span><div class="grow"><h3>${c.name}${awkTag(c.id)}${campAway(c.id) ? '<em class="away">遠征中</em>' : ''}</h3><span class="role" style="font-size:12px;color:var(--sky)">${c.role}・${c.ref}</span></div><span class="clv">Lv${l}/${MAXCL}</span></div>
@@ -4015,6 +4076,8 @@ $('chGrid').addEventListener('click', e => {
   if (b.dataset.act === 'goRC') { $('ovChamps').hidden = true; rcMode = 'champ'; openPanel('ovRecruit'); return; }
   if (b.dataset.act === 'tal') { openTalent(id); return; }
   if (b.dataset.act === 'awk') { openAwake(id); return; }
+  if (b.dataset.act === 'enh') { openEnh(id); return; }
+  if (b.dataset.act === 'enhlock') { toast(`英靈升至 Lv${MAXCL} 滿級後開放淬鍊`); return; }
   if (b.dataset.act === 'upmax') { const l0 = champLv(id), n = champUpMax(id); if (n) { persist(); SFX.up(); bump('ups', n); const rc = b.getBoundingClientRect(); renderChamps(); flashCard($('chGrid'), id); growPop(rc, [`一鍵升級 Lv ${l0} → ${l0 + n}`, `共花費 ${champUpCost(l0, n).toLocaleString()} 金幣`, `天賦點 +${n}`]); } return; }
   if (b.dataset.act === 'pick') { if (campAway(id)) { toast('遠征中，先到家園營地召回'); return; } save.champ = id; persist(); }
   else { const l = champLv(id), cost = 400 * l; if (save.gold >= cost && l < MAXCL) { const rc = b.getBoundingClientRect(); save.gold -= cost; save.cl[id] = l + 1; persist(); SFX.drop(2); bump('ups', 1); renderChamps(); flashCard($('chGrid'), id); growPop(rc, [`Lv ${l} → ${l + 1}`, '大招威力 +8%', '戰力 +300', '天賦點 +1']); return; } }
@@ -7778,11 +7841,11 @@ $('setHome').onclick = () => show('home');
 $('setReset').onclick = () => {
   const b = $('setReset');
   if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = '確定清除？再按一次'; $('setResetNo').hidden = false; return; }
-  ['progress', 'lineup', 'gold', 'idleT', 'champ', 'cl', 'pl', 'en', 'claimed', 'sel', 'idle', 'avatar', 'gear', 'gearEq', 'gearT', 'gearSh', 'dstat', 'tpre', 'own', 'pc', 'ps', 'pity', 'tal', 'awk', 'assist', 'stat', 'dq', 'ach', 'cown', 'ccd', 'tower', 'cp', 'evoN', 'skMax', 'rz', 'gearQ', 'gearQp', 'gEss', 'mch', 'guide', 'co', 'endBest', 'endCk', 'runCk', 'dia', 'spdU', 'spdP', 'sk', 'spd2', 'speed', 'towerBk', 'intro', 'tour', 'tip', 'name', 'raid', 'duel', 'fd', 'fdr', 'fdd'].forEach(k => { try { localStorage.removeItem('cany.' + k); } catch (e) {} });
+  ['progress', 'lineup', 'gold', 'idleT', 'champ', 'cl', 'pl', 'en', 'claimed', 'sel', 'idle', 'avatar', 'gear', 'gearEq', 'gearT', 'gearSh', 'dstat', 'tpre', 'own', 'pc', 'ps', 'pity', 'tal', 'awk', 'assist', 'stat', 'dq', 'ach', 'cown', 'ccd', 'tower', 'cp', 'evoN', 'skMax', 'rz', 'gearQ', 'gearQp', 'gEss', 'mch', 'guide', 'co', 'endBest', 'endCk', 'runCk', 'dia', 'spdU', 'spdP', 'sk', 'spd2', 'speed', 'towerBk', 'intro', 'tour', 'tip', 'name', 'raid', 'duel', 'fd', 'fdr', 'fdd', 'enh'].forEach(k => { try { localStorage.removeItem('cany.' + k); } catch (e) {} });
   Object.keys(progress).forEach(k => delete progress[k]); Object.keys(DST).forEach(k => delete DST[k]);
   try { Object.keys(mchDone).forEach(k => delete mchDone[k]); } catch (e) {}
   lineup.length = 0; lineup.push('zeus');
-  Object.assign(save, { camp: campNorm(null), gold: 0, idleT: Date.now(), champ: 'garen', cl: {}, pl: {}, en: { v: EN_MAX, t: Date.now() }, claimed: {}, elite: {}, sel: 0, gear: {}, gearEq: {}, gearT: {}, gearSh: {}, own: { zeus: 1 }, pc: {}, ps: {}, pity: {}, tal: {}, awk: {}, assist: [], stat: {}, dq: {}, ach: {}, cown: { garen: 1 }, ccd: {}, tower: 0, cp: { own: {}, act: null }, evoN: {}, skMax: {}, rz: {}, gearQ: {}, gearQp: {}, gearAx: {}, gearLk: {}, gEss: 0, co: { own: {}, act: null }, endBest: 0, endCk: null, runCk: null, dia: 0, spdU: 0, spdP: false }); save.tk = { h: 0, c: 0, s: 0 }; save.sk = { adv: {}, sh: {}, pity: 0 }; spd2 = false; speed = 1; CMP_LOG.length = 0;
+  Object.assign(save, { camp: campNorm(null), gold: 0, idleT: Date.now(), champ: 'garen', cl: {}, pl: {}, en: { v: EN_MAX, t: Date.now() }, claimed: {}, elite: {}, sel: 0, gear: {}, gearEq: {}, gearT: {}, gearSh: {}, own: { zeus: 1 }, pc: {}, ps: {}, pity: {}, tal: {}, awk: {}, assist: [], stat: {}, dq: {}, ach: {}, cown: { garen: 1 }, ccd: {}, tower: 0, cp: { own: {}, act: null }, evoN: {}, skMax: {}, rz: {}, gearQ: {}, gearQp: {}, gearAx: {}, gearLk: {}, gEss: 0, co: { own: {}, act: null }, endBest: 0, endCk: null, runCk: null, dia: 0, spdU: 0, spdP: false, enh: {} }); save.tk = { h: 0, c: 0, s: 0 }; save.sk = { adv: {}, sh: {}, pity: 0 }; spd2 = false; speed = 1; CMP_LOG.length = 0;
   sel = 0; G = null; avatar = 'stick';
   Object.assign(DS, { setup: {}, clr: {}, best: {}, day: null }); pname = ''; Object.assign(RS, { best: {}, clr: {}, buff: {}, team: [], pair: {}, day: null }); renderName();
   store.set('cany.progress', progress); store.set('cany.lineup', lineup); persist();
@@ -11180,6 +11243,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a66', d: '2026-12-22', tag: '新增', t: '英靈淬鍊系統', ls: ['英靈升至滿級（Lv60）後，可在英靈卡片點擊「淬鍊」，用金幣無限疊加 5 條屬性（生命／攻擊／攻速／暴擊率／暴擊傷害）。', '每條屬性皆可持續升層，沒有上限，費用隨層數提升；效果永久生效，適用於所有戰鬥模式。', '「養成建議」也新增了淬鍊相關的花費建議。'] },
   { id: 'a65', d: '2026-12-21', tag: '更新', t: '名人堂排行榜改為真實玩家', ls: ['「名人堂・排行榜」全面改為顯示登入帳號玩家回報的真實成績，移除原本系統模擬的虛擬神人。', '需要登入帳號才能上榜與查看排行榜；遊客模式暫不提供。', '成績會定期自動同步，可能略有延遲。'] },
   { id: 'a64', d: '2026-12-20', tag: '新增', t: '信箱系統', ls: ['新增「信箱」功能（主畫面頭像列右側 ✉️ 圖示），帳號登入後可查看並領取營運者發放的信件與獎勵。', '信箱需要登入帳號才能使用；遊客模式暫不提供。'] },
   { id: 'a63', d: '2026-12-19', tag: '更新', t: '部分英靈改名', ls: ['配合新的立繪頭像，10 位英靈更新了名稱（例如「乞丐大劍」改為「無名乞丐」），戰力與技能數值不受影響。'] },
@@ -11443,7 +11507,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v335', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v336', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
