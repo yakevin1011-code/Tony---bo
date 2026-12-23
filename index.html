@@ -11243,6 +11243,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a67', d: '2026-12-23', tag: '新增', t: '信箱一鍵領取／刪除', ls: ['信箱新增「一鍵領取」按鈕，可一次領取所有未領取信件的獎勵。', '信箱新增「刪除已讀信件」按鈕，可一次清除所有已領取的信件；每封信也可單獨刪除。', '刪除後的信件不會再出現在信箱中，但不會影響已經領取的獎勵。'] },
   { id: 'a66', d: '2026-12-22', tag: '新增', t: '英靈淬鍊系統', ls: ['英靈升至滿級（Lv60）後，可在英靈卡片點擊「淬鍊」，用金幣無限疊加 5 條屬性（生命／攻擊／攻速／暴擊率／暴擊傷害）。', '每條屬性皆可持續升層，沒有上限，費用隨層數提升；效果永久生效，適用於所有戰鬥模式。', '「養成建議」也新增了淬鍊相關的花費建議。'] },
   { id: 'a65', d: '2026-12-21', tag: '更新', t: '名人堂排行榜改為真實玩家', ls: ['「名人堂・排行榜」全面改為顯示登入帳號玩家回報的真實成績，移除原本系統模擬的虛擬神人。', '需要登入帳號才能上榜與查看排行榜；遊客模式暫不提供。', '成績會定期自動同步，可能略有延遲。'] },
   { id: 'a64', d: '2026-12-20', tag: '新增', t: '信箱系統', ls: ['新增「信箱」功能（主畫面頭像列右側 ✉️ 圖示），帳號登入後可查看並領取營運者發放的信件與獎勵。', '信箱需要登入帳號才能使用；遊客模式暫不提供。'] },
@@ -11507,7 +11508,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v336', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v337', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -11707,20 +11708,22 @@ auRender(); auHash();
 if (AU.s) { if (auGet('enter')) { auSet('enter', null); setTimeout(() => { try { if (!$('scr-login').hidden) $('btnLogin').click(); } catch (e) {} }, 500); } setTimeout(() => auCheck(true), 3000); }
 
 /* ===== 信箱（Supabase mail／mail_claims；營運者可直接在後台 mail 資料表新增一列來發放資源） ===== */
-const MA = { list: [], claims: {}, loading: false, err: '', loaded: false };
+const MA = { list: [], claims: {}, dismiss: {}, loading: false, err: '', loaded: false };
 function maExpired(m) { return m.expires_at && new Date(m.expires_at).getTime() < Date.now(); }
-function maUnclaimed() { return MA.list.filter(m => !MA.claims[m.id] && !maExpired(m)); }
+function maVisible() { return MA.list.filter(m => !maExpired(m) && !MA.dismiss[m.id]); }
+function maUnclaimed() { return maVisible().filter(m => !MA.claims[m.id]); }
 function maDot() { try { const n = AU.s ? maUnclaimed().length : 0; $('pillMail').classList.toggle('dot', n > 0); $('mailV').textContent = n > 0 ? n : ''; } catch (e) {} }
 async function maFetch() {
   if (!AU.s) { MA.list = []; MA.claims = {}; MA.loaded = false; maDot(); return; }
   if (MA.loading) return; MA.loading = true; MA.err = '';
   try {
     const uid = AU.s.uid;
-    const [list, cl] = await Promise.all([
+    const [list, cl, ds] = await Promise.all([
       sbFetch(`/rest/v1/mail?select=id,title,body,rewards,created_at,expires_at&or=(user_id.eq.${uid},user_id.is.null)&order=created_at.desc`, { auth: 1 }),
-      sbFetch(`/rest/v1/mail_claims?select=mail_id&user_id=eq.${uid}`, { auth: 1 })
+      sbFetch(`/rest/v1/mail_claims?select=mail_id&user_id=eq.${uid}`, { auth: 1 }),
+      sbFetch(`/rest/v1/mail_dismiss?select=mail_id&user_id=eq.${uid}`, { auth: 1 })
     ]);
-    MA.list = list || []; MA.claims = {}; (cl || []).forEach(c => { MA.claims[c.mail_id] = 1; }); MA.loaded = true;
+    MA.list = list || []; MA.claims = {}; (cl || []).forEach(c => { MA.claims[c.mail_id] = 1; }); MA.dismiss = {}; (ds || []).forEach(d => { MA.dismiss[d.mail_id] = 1; }); MA.loaded = true;
   } catch (e) { MA.err = e.message; } finally { MA.loading = false; maDot(); }
 }
 function maRewardTxt(r) {
@@ -11746,27 +11749,63 @@ async function maClaim(id, btn) {
   } catch (e) { if (e.status === 409) { MA.claims[id] = 1; toast('這封信已經領取過了'); } else { toast(e.message || '領取失敗，請稍後再試'); } }
   maDot(); maRender();
 }
+async function maClaimAll(btn) {
+  const ids = maUnclaimed().map(m => m.id); if (!ids.length) { toast('沒有可領取的信件'); return; }
+  if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = '領取中…'; }
+  let n = 0; const gained = {};
+  try {
+    await sbFetch('/rest/v1/mail_claims', { method: 'POST', auth: 1, body: ids.map(id => ({ user_id: AU.s.uid, mail_id: id })), headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' } });
+  } catch (e) {}
+  ids.forEach(id => { if (MA.claims[id]) return; MA.claims[id] = 1; const m = MA.list.find(x => x.id === id); if (m) { maApplyReward(m.rewards); n++; const r = m.rewards || {}; Object.keys(r).forEach(k => { gained[k] = (gained[k] || 0) + (+r[k] || 0); }); } });
+  if (n) { persist(); try { window.cloudDirty(); } catch (e) {} toast(`一鍵領取 ${n} 封信件：${maRewardTxt(gained) || '獎勵'}`); try { renderHome(); } catch (e) {} }
+  maDot(); maRender();
+}
+async function maDismiss(id, btn) {
+  if (btn) { if (btn.disabled) return; btn.disabled = true; }
+  try {
+    await sbFetch('/rest/v1/mail_dismiss', { method: 'POST', auth: 1, body: { user_id: AU.s.uid, mail_id: id }, headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' } });
+  } catch (e) { if (!(e && e.status === 409)) { toast(e.message || '刪除失敗，請稍後再試'); maRender(); return; } }
+  MA.dismiss[id] = 1; maDot(); maRender();
+}
+async function maDismissRead(btn) {
+  const ids = maVisible().filter(m => MA.claims[m.id]).map(m => m.id); if (!ids.length) { toast('沒有已讀取的信件可刪除'); return; }
+  if (btn) { if (btn.disabled) return; btn.disabled = true; btn.textContent = '刪除中…'; }
+  try {
+    await sbFetch('/rest/v1/mail_dismiss', { method: 'POST', auth: 1, body: ids.map(id => ({ user_id: AU.s.uid, mail_id: id })), headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' } });
+  } catch (e) {}
+  ids.forEach(id => { MA.dismiss[id] = 1; });
+  toast(`已刪除 ${ids.length} 封已讀信件`);
+  maDot(); maRender();
+}
 function maRender() {
   const el = $('mailBody'); if (!el) return;
   if (!AU.s) { el.innerHTML = `<p class="muted">信箱需要登入帳號才能使用（才能確保資源正確發放到你的帳號）。</p><div class="row"><button class="btn primary" data-act="acc">前往登入／註冊</button></div>`; return; }
   if (MA.loading && !MA.loaded) { el.innerHTML = `<p class="muted">讀取中…</p>`; return; }
   if (MA.err && !MA.loaded) { el.innerHTML = `<p class="muted" style="color:#ff8a8a">讀取信箱失敗：${auEsc(MA.err)}</p><div class="row"><button class="btn small" data-act="retry">重試</button></div>`; return; }
-  const list = MA.list.filter(m => !maExpired(m));
+  const list = maVisible();
   if (!list.length) { el.innerHTML = `<p class="muted">目前沒有信件。</p>`; return; }
-  el.innerHTML = list.map(m => {
+  const nUn = list.filter(m => !MA.claims[m.id]).length, nRead = list.filter(m => MA.claims[m.id]).length;
+  const bulk = `<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <button class="btn small primary" data-act="claimAll" ${nUn ? '' : 'disabled'}>一鍵領取${nUn ? `（${nUn}）` : ''}</button>
+      <button class="btn small" data-act="delRead" ${nRead ? '' : 'disabled'}>刪除已讀信件${nRead ? `（${nRead}）` : ''}</button>
+    </div>`;
+  el.innerHTML = bulk + list.map(m => {
     const got = MA.claims[m.id], rt = maRewardTxt(m.rewards);
     return `<div class="accdev" style="align-items:flex-start;flex-direction:column;gap:6px">
       <div style="display:flex;width:100%;justify-content:space-between;gap:8px"><b>${auEsc(m.title)}</b><small class="muted">${accT(m.created_at)}</small></div>
       ${m.body ? `<p class="sub" style="margin:0">${auEsc(m.body)}</p>` : ''}
       ${rt ? `<p class="sub" style="margin:0;color:var(--gold)">獎勵：${rt}</p>` : ''}
-      <button class="btn small ${got ? '' : 'primary'}" data-act="${got ? 'none' : 'claim'}" data-id="${m.id}" ${got ? 'disabled' : ''}>${got ? '已領取' : '領取'}</button>
+      <div class="row" style="gap:8px">
+        <button class="btn small ${got ? '' : 'primary'}" data-act="${got ? 'none' : 'claim'}" data-id="${m.id}" ${got ? 'disabled' : ''}>${got ? '已領取' : '領取'}</button>
+        <button class="btn small" data-act="del" data-id="${m.id}">${got ? '刪除' : '刪除（未領取，將失去獎勵）'}</button>
+      </div>
     </div>`;
   }).join('');
 }
 function maOpen() { maRender(); $('ovMail').hidden = false; if (AU.s) maFetch().then(maRender); }
 try {
   $('pillMail').onclick = maOpen;
-  $('mailBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'claim') maClaim(+b.dataset.id, b); else if (b.dataset.act === 'acc') { $('ovMail').hidden = true; auOpen(); } else if (b.dataset.act === 'retry') maFetch().then(maRender); });
+  $('mailBody').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; if (b.dataset.act === 'claim') maClaim(+b.dataset.id, b); else if (b.dataset.act === 'claimAll') maClaimAll(b); else if (b.dataset.act === 'del') maDismiss(+b.dataset.id, b); else if (b.dataset.act === 'delRead') maDismissRead(b); else if (b.dataset.act === 'acc') { $('ovMail').hidden = true; auOpen(); } else if (b.dataset.act === 'retry') maFetch().then(maRender); });
 } catch (e) {}
 if (AU.s) maFetch();
 setInterval(() => { if (AU.s) maFetch(); }, 300000);
