@@ -65,7 +65,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 .wname{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 #pwName{font-family:var(--f-disp);font-size:clamp(20px,5.4vw,26px);font-weight:900;letter-spacing:.05em;color:#fff4d2;text-shadow:0 0 12px rgba(234,170,60,.75),0 2px 3px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .res .avatar{width:58px;height:58px;box-shadow:0 0 14px rgba(234,170,60,.5)}
-.power{align-self:flex-end;padding:4px 10px;border-radius:12px;background:rgba(10,10,20,.55);border:1px solid var(--gold-d,#a97a1f)}
+.power{align-self:flex-start;padding:4px 10px;border-radius:12px;background:rgba(10,10,20,.55);border:1px solid var(--gold-d,#a97a1f)}
 .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(10,10,20,.62);border:1px solid var(--line);border-radius:999px;padding:1px 12px 1px 8px;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
 .pill small{color:var(--mute);font-weight:400;font-size:12px}
 .power{margin-left:auto;text-align:right;line-height:1.1}
@@ -922,7 +922,7 @@ body #pgFight .sidebtn .si{font-size:30px;line-height:1.1}
 body #pgFight .todo{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px auto 0;padding:4px 12px 0}
 body #pgFight .todo::-webkit-scrollbar{display:none}
 body #pgFight .todo .tc{flex:none;white-space:nowrap;padding:4px 9px;font-size:12.5px}
-body #pgFight .todo .tt{display:none}
+body #pgFight .todo .tt{flex:none;white-space:nowrap}
 body #pgFight .rank{margin:6px 0 2px;font-size:13px}
 body #pgFight .loadout{padding-top:6px}
 
@@ -1161,7 +1161,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
       <div class="pill" title="體力"><svg class="ic bolt"><use href="#ic-bolt"/></svg><span id="enV">100</span><small id="enT"></small></div>
       <div class="pill" title="金幣"><svg class="ic"><use href="#ic-coin"/></svg><span id="goldV">0</span></div>
       <div class="pill" id="pillDia" title="鑽石（點擊開啟商店）" style="cursor:pointer">💎<span id="diaV">0</span></div>
-      <div class="pill" id="pillMail" title="信箱" style="cursor:pointer;position:relative">✉️<span id="mailV"></span></div>
+      <div class="pill" id="pillMail" title="信箱" style="cursor:pointer;position:relative">✉️ 信箱<span id="mailV"></span></div>
       </div>
     </div>
     <div class="power"><small id="pwL">戰力</small><b id="powerV">0</b></div>
@@ -1213,7 +1213,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="mile" id="mile"></div>
   <div class="best" id="bestTxt"></div>
 
-  <div class="walk" aria-hidden="true"><canvas id="hmWalk" width="520" height="120"></canvas><span class="walk-t">掛機中 · <b id="walkR">0</b> 金幣/分</span></div>
+  <div class="walk" aria-hidden="true"><canvas id="hmWalk" width="520" height="120"></canvas><span class="walk-t">掛機中<b id="walkR" hidden>0</b></span></div>
   <div class="idle">
     <div class="idlerow"><button class="sidebtn" id="btnSign" aria-label="每日簽到"><span class="si">📅</span>簽到</button><button class="sidebtn" id="btnTask" aria-label="任務"><span class="si">📜</span>任務</button><button class="chest" id="chest" aria-label="領取掛機收益">
       <span class="bubble" id="bubble">點擊領取</span>
@@ -2975,7 +2975,7 @@ function renderTodo() {
     const en = energy(); if (en >= EN_MAX) L.push(['⚡', '體力已滿', 'btnStart']); else if (en >= EL_COST && elN() < STAGES.length) { let nx = -1; for (let i = 0; i < STAGES.length; i++) if (elOpen(i) && !elDone(i)) { nx = i; break; } if (nx >= 0) L.push(['🔥', `精英第 ${nx + 1} 關可挑戰`, 'btnElite']); }
     const sig = L.map(x => x[1]).join('|'); if (sig === todoSig) return; todoSig = sig;
     el.hidden = false;
-    el.innerHTML = '<span class="tt">今日待辦</span>' + (L.length ? L.map(x => `<button class="tc" data-b="${x[2]}">${x[0]} ${x[1]}</button>`).join('') : '<span class="tc ok">✔ 今天都處理完了</span>');
+    el.innerHTML = '<span class="tt">提醒</span>' + (L.length ? L.map(x => `<button class="tc" data-b="${x[2]}">${x[0]} ${x[1]}</button>`).join('') : '<span class="tc ok">✔ 今天都處理完了</span>');
   } catch (e) {}
 }
 $('todo').addEventListener('click', e => { const b = e.target.closest('.tc[data-b]'); if (!b) return; const t = $(b.dataset.b); if (t) { try { SFX.click(); } catch (er) {} t.click(); } });
@@ -3252,7 +3252,7 @@ function renderHome() {
   $('stName').textContent = `${sel + 1}.${st.name}`;
   $('stPrev').disabled = sel <= 0; $('stNext').disabled = sel >= STAGES.length - 1;
   const done = doneWaves(sel);
-  $('bestTxt').textContent = unlocked ? `最高波數：${done}/${MAXW}　${st.sub}` : `通關「${STAGES[sel - 1].name}」後開啟`;
+  $('bestTxt').textContent = unlocked ? '' : `通關「${STAGES[sel - 1].name}」後開啟`;
   $('mile').innerHTML = MILES.map(m => {
     const key = sel + '-' + m, cl = save.claimed[key];
     const state = done >= m ? (cl ? 'claimed' : 'ready') : 'locked';
@@ -3272,7 +3272,7 @@ function renderHome() {
   try { $('dcSub').textContent = `今日剩 ${DUEL_TEAMS.reduce((a, t) => a + dlLeft(t.id), 0)} 次・已登頂 ${Object.keys(DS.clr).length}/5`; } catch (e) {}
   try { const ro = gateOpen('raid'), dOp = gateOpen('duel'); $('btnRaid2').classList.toggle('lock', !ro); $('btnDuel2').classList.toggle('lock', !dOp);
     if (!ro) $('rcSub').textContent = `通關主線 ${GATE.raid} 關後開放（目前 ${n}/${GATE.raid}）`; if (!dOp) $('dcSub').textContent = `通關主線 ${GATE.duel} 關後開放（目前 ${n}/${GATE.duel}）`; $('btnEnd').classList.toggle('lock', !gateOpen('endl')); } catch (e) {}
-  $('rankTxt').innerHTML = `段位 <b>${RANKS[Math.min(n, RANKS.length - 1)]}</b>（已通關 ${n}/${STAGES.length}）`;
+  $('rankTxt').innerHTML = `已通關 <b>${n}/${STAGES.length}</b> 關`;
   renderEndBtn(); renderCmpWin();
   try { featSync(); } catch (e) {}
   tickHome();
@@ -11243,6 +11243,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a68', d: '2026-12-23', tag: '優化', t: '首頁介面調整', ls: ['信箱按鈕加上文字標示，更清楚好找。', '戰力顯示位置上移，排版更整齊。', '移除較不直覺的「最高波數」提示文字與「段位」稱號，改為直接顯示已通關關卡數。', '「掛機中」動畫旁多餘的金幣數字已移除（掛機效率仍可在下方查看）。', '首頁待辦清單加上「提醒」標籤，更清楚這些是什麼資訊。', '跑馬燈的虛擬人物動態已移除，改為只顯示排行榜中真實玩家的成績。'] },
   { id: 'a67', d: '2026-12-23', tag: '新增', t: '信箱一鍵領取／刪除', ls: ['信箱新增「一鍵領取」按鈕，可一次領取所有未領取信件的獎勵。', '信箱新增「刪除已讀信件」按鈕，可一次清除所有已領取的信件；每封信也可單獨刪除。', '刪除後的信件不會再出現在信箱中，但不會影響已經領取的獎勵。'] },
   { id: 'a66', d: '2026-12-22', tag: '新增', t: '英靈淬鍊系統', ls: ['英靈升至滿級（Lv60）後，可在英靈卡片點擊「淬鍊」，用金幣無限疊加 5 條屬性（生命／攻擊／攻速／暴擊率／暴擊傷害）。', '每條屬性皆可持續升層，沒有上限，費用隨層數提升；效果永久生效，適用於所有戰鬥模式。', '「養成建議」也新增了淬鍊相關的花費建議。'] },
   { id: 'a65', d: '2026-12-21', tag: '更新', t: '名人堂排行榜改為真實玩家', ls: ['「名人堂・排行榜」全面改為顯示登入帳號玩家回報的真實成績，移除原本系統模擬的虛擬神人。', '需要登入帳號才能上榜與查看排行榜；遊客模式暫不提供。', '成績會定期自動同步，可能略有延遲。'] },
@@ -11483,16 +11484,14 @@ $('ovCampPick').addEventListener('click', e => { if (e.target === $('ovCampPick'
 })();
 setTimeout(() => { try { const l = $('scr-login'); if (l && l.getBoundingClientRect().width > 0 && getComputedStyle(l).display !== 'none' && annSeen() !== ANN[0].id) annOpen(); } catch (e) {} }, 700);
 
-const AMBIENT_NAMES = ['影刃', '雪夜', 'Rin', 'Ghost_9', '小圓', '阿龍', 'Moonlit', '蒼穹', '白鴉', 'Kaito', '夜行者', '星落', '凜冬', 'Yuki', '烈風', '黑貓', 'Nova', '千里', 'Ash', '墨染', '孤狼', 'Mika', '疾雷', '無名', 'Zephyr', '青嵐', 'Lumi', '狂刃', '晨曦', 'Orion', '雲遊', '赤霄', 'Sora', '寒鴉', 'Vex', '紫電', '幻月', 'Leo', '鐵壁', '浮光'];
 const TK = { own: [], busy: false, timer: 0 };
 function tkOwn(msg) { TK.own.push(msg); if (!TK.busy) { clearTimeout(TK.timer); tkNext(); } }
 function tkAmbient() {
-  const nm = () => pick1(AMBIENT_NAMES), r = Math.random();
   try {
-    if (r < .34) { const b = pick1(HALL_B), rv = rivals(b), i = Math.floor(Math.random() * 3), x = rv[i]; if (x) return `🏆【${b.n}排行榜】${x.n} 以 ${b.fmt(x.v)} 位居第 ${i + 1} 名！`; }
-    if (r < .62) { const pool = CHAMPS.filter(c => c.rar === 3).concat(HEROES.filter(h => h.rar === 3)); const c = pick1(pool); return `✨ ${nm()} 在招募中抽中神話「${c.name}」！`; }
-    if (r < .78) { const g = pick1(GEARS.filter(q => q.r >= 4)); if (g) return `🛡️ ${nm()} 獲得神話裝備「${g.name}」！`; }
-    if (r < .9) return `🗼 ${nm()} 通關天梯之塔第 ${60 + Math.floor(Math.random() * 140)} 層！`;
+    if (Math.random() < .5) {
+      const b = pick1(HALL_B), rv = rivals(b);
+      if (rv && rv.length) { const i = Math.floor(Math.random() * Math.min(3, rv.length)), x = rv[i]; if (x) return `🏆【${b.n}排行榜】${x.n} 以 ${b.fmt(x.v)} 位居第 ${i + 1} 名！`; }
+    }
   } catch (e) {}
   return pick1(['💡 擊敗首領有機會掉落裝備，頭盔、盔甲、護手、護符、武器、靴子共六個部位。', '💡 軍師團的被動加成，未出戰的軍師也有 30% 效果。', '💡 同品牌裝備湊 2／3／4 件可啟用套裝加成。', '💡 天梯之塔戰力遠高於關主時可以直接略過。', '💡 設定裡可以產生「紀錄碼」備份進度。', '💡 小心史萊姆，Q彈但不好打。']);
 }
@@ -11508,7 +11507,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v337', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v338', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
@@ -11536,7 +11535,7 @@ function lawTerms() {
   <h3>2. 虛擬物品</h3><p>遊戲內的金幣、招募券、角色、裝備等皆為遊戲內虛擬物品，僅供遊戲內使用，不可兌換現金，也不得轉讓或販售。</p>
   <h3>3. 玩家行為</h3><p>請勿使用外掛、修改程式或存檔、利用漏洞牟利，或干擾他人遊玩。違規者可能被重置進度或限制使用。</p>
   <h3>4. 帳號與資料保存</h3><p>遊客進度存於你的瀏覽器，清除網站資料、換裝置或更新版本都可能造成進度遺失，建議註冊帳號啟用雲端存檔，或定期備份「紀錄碼」。帳號請妥善保管密碼；每個帳號最多綁定 2 台裝置，我們可在發現違規或異常時限制帳號。</p>
-  <h3>5. 排行榜與動態</h3><p>名人堂排行榜顯示所有登入帳號玩家回報的真實成績（需登入才會上榜），同步可能略有延遲；主畫面跑馬燈另包含系統模擬的情境動態，僅供遊戲氛圍與參考。</p>
+  <h3>5. 排行榜與動態</h3><p>名人堂排行榜顯示所有登入帳號玩家回報的真實成績（需登入才會上榜），同步可能略有延遲；主畫面跑馬燈會隨機帶出排行榜中真實玩家的成績，其餘則是遊戲內小提示，僅供參考。</p>
   <h3>6. 服務變更與中止</h3><p>我們可能調整、暫停或終止部分或全部服務，並盡量在公告中預先說明。</p>
   <h3>7. 免責與準據法</h3><p>本遊戲依現狀提供。因不可歸責於我們的事由造成的損失，在法律允許範圍內不負賠償責任。本條款以中華民國法律為準據法。最後更新：${LAW_DATE}。</p>`;
 }
