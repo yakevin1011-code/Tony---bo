@@ -4049,7 +4049,7 @@ function renderChamps() {
     const un = champUnlocked(c), l = champLv(c.id), on = save.champ === c.id, cost = 400 * l;
     const acts = !un ? `<button class="btn small primary" data-act="goRC" data-id="${c.id}">前往招募</button>` :
             `<button class="btn small ${on ? '' : 'primary'}" data-act="pick" data-id="${c.id}" ${on ? 'disabled' : ''}>${on ? '出戰中' : '出戰'}</button><button class="btn small ${rdChampAwk(c.id) ? 'rd' : ''}" data-act="awk" data-id="${c.id}">${awkT(c.id) >= AWK_MAX ? '覺醒 MAX' : '覺醒'}</button><button class="btn small ${rdChampTal(c.id) ? 'rd' : ''}" data-act="tal" data-id="${c.id}">天賦${talPts(c.id) - talUsed(c.id) > 0 ? ` <b style="color:var(--gold)">(${talPts(c.id) - talUsed(c.id)})</b>` : ''}</button>` +
-      (enhUnlocked(c.id) ? `<button class="btn small ${rdChampEnh(c.id) ? 'rd' : ''}" data-act="enh" data-id="${c.id}">淬鍊${enhTotal(c.id) ? ` <b style="color:var(--gold)">(${enhTotal(c.id)})</b>` : ''}</button>` : `<button class="btn small" data-act="enhlock" data-id="${c.id}" style="opacity:.6">淬鍊🔒Lv${MAXCL}</button>`) +
+      (enhUnlocked(c.id) ? `<button class="btn small ${rdChampEnh(c.id) ? 'rd' : ''}" data-act="enh" data-id="${c.id}">淬鍊</button>` : `<button class="btn small" data-act="enhlock" data-id="${c.id}" style="opacity:.6">淬鍊🔒Lv${MAXCL}</button>`) +
       (l < MAXCL ? `<button class="btn small ${rdChampUp(c.id) ? 'rd' : ''}" data-act="up" data-id="${c.id}" ${save.gold < cost ? 'disabled' : ''}>升級 ${cost.toLocaleString()} 金幣</button><button class="btn small" data-act="upmax" data-id="${c.id}" ${save.gold < cost ? 'disabled' : ''}>一鍵升級</button>` : '<span class="muted" style="font-size:13px;align-self:center">已滿級</span>');
     return `<div class="champ ${on ? 'on' : ''} ${un ? '' : 'locked'}" style="--cc:${c.color}">
       <div class="cm"><span class="emb ${chK(c)}">${chL(c)}</span><div class="grow"><h3>${c.name}${awkTag(c.id)}${campAway(c.id) ? '<em class="away">遠征中</em>' : ''}</h3><span class="role" style="font-size:12px;color:var(--sky)">${c.role}・${c.ref}</span></div><span class="clv">Lv${l}/${MAXCL}</span></div>
@@ -11507,7 +11507,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v338', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v339', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
