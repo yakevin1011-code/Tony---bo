@@ -1689,7 +1689,8 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
 <div class="overlay" id="ovEnh" hidden>
   <div class="sheet" style="max-width:560px">
     <div class="panelhead"><button class="btn small js-closeE">← 返回</button><h2 class="grow" id="enTitle">淬鍊</h2><span class="muted" id="enGold"></span></div>
-    <p class="sub" data-info id="enSub"></p>
+    <p class="sub" data-info id="enhSub"></p>
+    <div id="enQuick" style="margin:0 0 10px"></div>
     <div id="enList"></div>
   </div>
 </div>
@@ -3003,7 +3004,7 @@ function growItems() {
     const ac = awkCan(c.id);
     if (ac) gold.push({ k: 'a', id: c.id, t: `${c.name} 覺醒 ${awkT(c.id) + 1}`, cost: ac.r.gold, w: eq ? 25 : 8, d: ac.lvOk && ac.stOk ? '條件已達成，只差金幣' : `需 Lv${ac.r.lv}・${ac.r.st}★` + (ac.lvOk ? '' : '（等級不足）') + (ac.stOk ? '' : '（星數不足）'), b: '覺醒', ok: ac.lvOk && ac.stOk, go: () => openAwake(c.id) });
     if (enhUnlocked(c.id)) { const best = ENH_ATTRS.map(a => ({ a, cost: enhCost(c.id, a.k) })).sort((x, y) => x.cost - y.cost)[0];
-      if (best) gold.push({ k: 'e', id: c.id, t: `${c.name} 淬鍊・${best.a.n} +1 層`, cost: best.cost, w: eq ? 1.5 : .4, d: `滿級英靈的無限強化坑，每層 +${(best.a.per * 100).toFixed(1)}% ${best.a.n}`, b: '淬鍊', run: () => { enhBuy(c.id, best.a.k); } }); }
+      if (best) gold.push({ k: 'e', id: c.id, t: `${c.name} 淬鍊・${best.a.n}`, cost: best.cost, w: eq ? 1.5 : .4, d: `滿級英靈的無限強化坑，每層 +${(best.a.per * 100).toFixed(1)}% ${best.a.n}・一鍵買到買不起為止`, b: '一鍵淬鍊', run: () => { enhBuyMax(c.id, best.a.k); } }); }
   });
   HEROES.filter(h => save.own[h.id]).forEach(h => {
     const st = hstar(h.id), need = STAR_NEED[st];
@@ -3868,7 +3869,8 @@ function openEnh(id) { enId = id; renderEnh(); $('ovEnh').hidden = false; }
 function renderEnh() {
   const c = CHAMP_BY[enId];
   $('enTitle').textContent = `${c.name}・淬鍊`; $('enGold').textContent = `金幣 ${save.gold.toLocaleString()}`;
-  $('enSub').innerHTML = `英靈滿級（Lv${MAXCL}）後開放，可無限疊加屬性層數，花費隨層數提升；效果永久生效，同時適用於關卡戰鬥、天梯之塔與一切對戰。`;
+  $('enhSub').innerHTML = `英靈滿級（Lv${MAXCL}）後開放，可無限疊加屬性層數，花費隨層數提升；效果永久生效，同時適用於關卡戰鬥、天梯之塔與一切對戰。`;
+  $('enQuick').innerHTML = `<button class="btn small primary" id="enAllMax">一鍵淬鍊到底（自動買最划算屬性，花到買不起為止）</button>`;
   $('enList').innerHTML = ENH_ATTRS.map(a => {
     const l = enhLv(enId, a.k), cost = enhCost(enId, a.k), afford = save.gold >= cost;
     return `<div class="awc"><div class="awh"><b>${a.ic} ${a.n}　Lv${l}</b><i>+${(l * a.per * 100).toFixed(1)}%</i></div>
@@ -3881,6 +3883,12 @@ $('enList').addEventListener('click', e => {
   const k = b.dataset.ek;
   if (b.dataset.ea === '1') { if (enhBuy(enId, k)) { persist(); SFX.drop(2); } }
   else { const n = enhBuyMax(enId, k); if (n) { persist(); SFX.drop(2); } }
+  renderEnh();
+});
+$('enQuick').addEventListener('click', e => {
+  const b = e.target.closest('#enAllMax'); if (!b) return;
+  const n = enhBuyAllMax(enId);
+  if (n) { persist(); SFX.drop(2); toast(`一鍵淬鍊 ×${n} 層`); } else toast('金幣不足，無法再淬鍊');
   renderEnh();
 });
 document.querySelectorAll('.js-closeE').forEach(b => b.addEventListener('click', () => { $('ovEnh').hidden = true; renderChamps(); }));
@@ -3918,6 +3926,16 @@ function enhBuy(id, k) {
 }
 function enhBuyMax(id, k) {
   let n = 0; while (enhUnlocked(id) && save.gold >= enhCost(id, k)) { save.gold -= enhCost(id, k); const e = enhOf(id); e[k] = (e[k] || 0) + 1; n++; if (n > 5000) break; }
+  return n;
+}
+function enhBuyAllMax(id) {
+  if (!enhUnlocked(id)) return 0;
+  let n = 0, guard = 0;
+  while (guard++ < 20000) {
+    const best = ENH_ATTRS.map(a => ({ a, cost: enhCost(id, a.k) })).sort((x, y) => x.cost - y.cost)[0];
+    if (!best || save.gold < best.cost) break;
+    save.gold -= best.cost; const e = enhOf(id); e[best.a.k] = (e[best.a.k] || 0) + 1; n++;
+  }
   return n;
 }
 
@@ -11262,6 +11280,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a71', d: '2026-12-24', tag: '優化', t: '淬鍊一鍵化', ls: ['英靈卡片「淬鍊」畫面新增「一鍵淬鍊到底」，自動依序買最划算的屬性，直到金幣花完為止，不用再一層一層點。', '「養成建議」裡的淬鍊建議也改成一鍵買到買不起為止，不用重複點同一個建議。'] },
   { id: 'a70', d: '2026-12-24', tag: '新增', t: '登入畫面角色', ls: ['登入畫面右下角新增去背角色，並加上呼吸般的微晃動畫，不遮擋遊戲名稱。'] },
   { id: 'a69', d: '2026-12-24', tag: '新增', t: '新怪物與波次調整', ls: ['新增兩種敵人：會替同伴擂鼓加速的「鼓手」、會拉開距離蓄力重擊的「狙擊兵」。', '敵人出場方式（天降／破土／傳送門）觸發機率提高，戰場更有變化。', '後期關卡與波次的敵人數量、強度小幅上調。', '適用於主線關卡、無盡模式、精英副本與委託任務。'] },
   { id: 'a68', d: '2026-12-23', tag: '優化', t: '首頁介面調整', ls: ['信箱按鈕加上文字標示，更清楚好找。', '戰力顯示位置上移，排版更整齊。', '移除較不直覺的「最高波數」提示文字與「段位」稱號，改為直接顯示已通關關卡數。', '「掛機中」動畫旁多餘的金幣數字已移除（掛機效率仍可在下方查看）。', '首頁待辦清單加上「提醒」標籤，更清楚這些是什麼資訊。', '跑馬燈的虛擬人物動態已移除，改為只顯示排行榜中真實玩家的成績。'] },
@@ -11528,7 +11547,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v341', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v342', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
