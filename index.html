@@ -9996,7 +9996,8 @@ const Walk = (() => {
     // target size so the sprite still reads with correct, undistorted proportions.
     const cw = cv.clientWidth || CW, ch = cv.clientHeight || CH;
     const sx = cw / CW, sy = ch / CH;
-    const screenH = (boss ? 96 : 74), screenW = screenH * (img.naturalWidth / img.naturalHeight);
+    const baseH = Math.max(18, Math.min(96, ch * .86));
+    const screenH = boss ? Math.min(ch * .98, baseH * 1.25) : baseH, screenW = screenH * (img.naturalWidth / img.naturalHeight);
     const dh = screenH / (sy || 1), dw = screenW / (sx || 1);
     const bob = fight ? 0 : Math.abs(Math.sin(t * 11)) * 2.4 / (sy || 1);
     let lunge = 0, sqx = 1, sqy = 1;
@@ -11568,7 +11569,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v344', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v345', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
