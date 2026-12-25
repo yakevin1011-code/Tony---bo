@@ -9991,11 +9991,18 @@ const Walk = (() => {
   }
   function manImg(img, x, y, t, fight, sw, flip, boss) {
     if (!img || !img.complete || !img.naturalWidth) return false;
-    const bob = fight ? 0 : Math.abs(Math.sin(t * 11)) * 2.4, dh = (boss ? 96 : 74), dw = dh * (img.naturalWidth / img.naturalHeight);
-    let lunge = 0, rot = 0, sqx = 1, sqy = 1;
-    if (fight) { const ph = Math.min(1, Math.max(0, sw)), s2 = Math.sin(ph * Math.PI); lunge = s2 * (boss ? 10 : 7); rot = s2 * .1; sqx = 1 - s2 * .05; sqy = 1 + s2 * .05; }
+    // The canvas's CSS box (width:100%;height:100%) rarely matches its CW:CH(520:120) buffer ratio,
+    // so the browser stretches x/y by different amounts. Solve backwards from a fixed on-screen
+    // target size so the sprite still reads with correct, undistorted proportions.
+    const cw = cv.clientWidth || CW, ch = cv.clientHeight || CH;
+    const sx = cw / CW, sy = ch / CH;
+    const screenH = (boss ? 96 : 74), screenW = screenH * (img.naturalWidth / img.naturalHeight);
+    const dh = screenH / (sy || 1), dw = screenW / (sx || 1);
+    const bob = fight ? 0 : Math.abs(Math.sin(t * 11)) * 2.4 / (sy || 1);
+    let lunge = 0, sqx = 1, sqy = 1;
+    if (fight) { const ph = Math.min(1, Math.max(0, sw)), s2 = Math.sin(ph * Math.PI); lunge = s2 * (boss ? 10 : 7) / (sx || 1); sqx = 1 - s2 * .05; sqy = 1 + s2 * .05; }
     const f = flip ? -1 : 1;
-    c.save(); c.translate(x, y - bob); c.scale(f, 1); c.translate(lunge, 0); c.rotate(rot); c.scale(sqx, sqy);
+    c.save(); c.translate(x, y - bob); c.scale(f, 1); c.translate(lunge, 0); c.scale(sqx, sqy);
     c.drawImage(img, -dw / 2, -dh, dw, dh);
     c.restore(); return true;
   }
@@ -11561,7 +11568,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v343', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v344', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
