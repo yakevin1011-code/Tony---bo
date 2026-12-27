@@ -7179,7 +7179,7 @@ function update(dt) {
   if (G.state === 'fight') {
     { const q1 = G.queue[0]; if (q1 && !q1.tw && (q1.boss || q1.elite || q1.brkOn) && q1.delay - G.spawnT < 1.2 && !REDUCE_FX) { q1.tw = 1; (G.edgeW = G.edgeW || []).push({ side: q1.side < 0 ? -1 : 1, t: 0, dur: 1.4, c: q1.boss ? '255,40,60' : '255,170,40' }); try { SFX.warn(); } catch (e) {} } }
     G.spawnT += dt * (G.enemies.some(b => b.boss && !b.dead && b.entT != null) ? .5 : 1);
-    while (G.queue.length && G.queue[0].delay <= G.spawnT) { const q0 = G.queue[0]; if (!q0.landed && introRoll(q0)) break; const q = G.queue.shift(); const ne = q.pre || (q.raid ? mkRaidBoss(q.raid, q.sub, q.side, q.i) : mkEnemy(q.type, q.side, q.el)); if (q.ik) introLand(ne, q); if (ne.boss && !q.pre && !G.cm) { ne.x = clamp(PX + ne.side * Math.min(330, visHalf() - 90), 80, W - 80); try { bossEnter(ne); } catch (er) {} } if (q.rush) { ne.hp *= .5; ne.maxHp *= .5; ne.rush = 1; } if (q.sw && !ne.boss && !ne.elite) { ne.hp *= .4; ne.maxHp *= .4; ne.dmg *= .75; ne.spd *= 1.08; ne.sw = 1; } if (q.bsz && !q.raid && !q.pre) ne.spd *= q.bi < 2 ? 1.14 : q.bi >= q.bsz - 2 ? .93 : 1; G.enemies.push(ne); onSpawn(ne); }
+    while (G.queue.length && G.queue[0].delay <= G.spawnT) { if (G.endless && G.queue[0].type !== 'boss' && G.enemies.length >= 50) break; /* 無盡模式同屏活怪數量上限：清怪跟不上出怪時先暫緩出場，避免越疊越多造成卡頓 */ const q0 = G.queue[0]; if (!q0.landed && introRoll(q0)) break; const q = G.queue.shift(); const ne = q.pre || (q.raid ? mkRaidBoss(q.raid, q.sub, q.side, q.i) : mkEnemy(q.type, q.side, q.el)); if (q.ik) introLand(ne, q); if (ne.boss && !q.pre && !G.cm) { ne.x = clamp(PX + ne.side * Math.min(330, visHalf() - 90), 80, W - 80); try { bossEnter(ne); } catch (er) {} } if (q.rush) { ne.hp *= .5; ne.maxHp *= .5; ne.rush = 1; } if (q.sw && !ne.boss && !ne.elite) { ne.hp *= .4; ne.maxHp *= .4; ne.dmg *= .75; ne.spd *= 1.08; ne.sw = 1; } if (q.bsz && !q.raid && !q.pre) ne.spd *= q.bi < 2 ? 1.14 : q.bi >= q.bsz - 2 ? .93 : 1; G.enemies.push(ne); onSpawn(ne); }
   }
   // walk toward the fight
   p.moving = false;
@@ -11343,6 +11343,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a74', d: '2026-12-28', tag: '優化', t: '無盡模式效能優化', ls: ['修正無盡模式中後期波次容易卡頓的問題：當同屏活怪數量已經很多、清怪速度跟不上時，系統會先暫緩出怪，等場上怪物數量降下來後才繼續，避免越疊越多、越打越頓。', '不影響總出怪量與分數／獎勵計算，只是把出場節奏調開。'] },
   { id: 'a73', d: '2026-12-26', tag: '新增', t: '戰前劇情對話', ls: ['點選主線關卡「開始」後，新增出戰英靈與該關首領的簡短對話（戰鬥前過場），增添代入感。', '每關首次通關前都會出現，通關後自動略過；過場畫面可點擊快進，也能按右上角「跳過」直接進入戰鬥。'] },
   { id: 'a72', d: '2026-12-25', tag: '優化', t: '掛機動畫換新角色', ls: ['首頁「掛機中」預覽動畫的主角與小怪，改成真實角色插畫（去背處理），取代原本的簡筆人形。'] },
   { id: 'a71', d: '2026-12-24', tag: '優化', t: '淬鍊一鍵化', ls: ['英靈卡片「淬鍊」畫面新增「一鍵淬鍊到底」，自動依序買最划算的屬性，直到金幣花完為止，不用再一層一層點。', '「養成建議」裡的淬鍊建議也改成一鍵買到買不起為止，不用重複點同一個建議。'] },
@@ -11612,7 +11613,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v346', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v347', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
