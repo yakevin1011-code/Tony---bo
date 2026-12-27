@@ -5156,6 +5156,7 @@ function drawDuelLabel(e) {
 
 function startBattle(si, endless, ck, raid, cm, elite) {
   try { if (chapterIntroGate(si, endless, ck, raid, cm, elite)) return; } catch (e) {}
+  try { if (stageBanterGate(si, endless, ck, raid, cm, elite)) return; } catch (e) {}
   CMLOAN = cm && cm.c.trial ? { hero: cm.c.hero, pl: cm.t.st * 3 + 1, st: cm.t.st } : null;
   if (endless) si = endTheme(1); else if (!raid && !cm && !elite && !isUnlocked(si)) return;
   if (!endless && !raid && !cm && !elite) curStage = si;
@@ -5342,6 +5343,47 @@ function chapterIntroGate(si, endless, ck, raid, cm, elite) {
   if (endless || raid || cm || elite || si % 5 !== 0 || !isUnlocked(si)) return false;
   const ch = si / 5, se = seGet(); if (se['c' + ch] || !STORY_EPI[ch]) return false; se['c' + ch] = 1; persist();
   const e = STORY_EPI[ch]; Story.play([{ t: e[0], l: [e[1], e[2]] }], () => startBattle(si, endless, ck, raid, cm, elite)); return true;
+}
+/* ---------- 戰前對話：英靈 ✕ 關卡首領（首次通關前每次顯示，可跳過；通關後自動略過） ---------- */
+const BANT_OPEN = [
+  s => `『${s}』……又一個妄想闖過去的人。`, s => `${s}　說的就是這裡。你確定要繼續？`,
+  s => `這裡──『${s}』。來者，報上名號。`, s => `${s}　你聞到那股氣味了嗎？那是絕望的味道。`,
+  s => `『${s}』，沒人活著說完這句話的下一句。`, s => `你踏進來的這一刻，${s}`,
+  s => `${s}　而你，不過是又一個不知死活的挑戰者。`, s => `『${s}』……這句話，我已經聽膩了。`
+];
+const BANT_WARN = [
+  '退回去還來得及，我數到三——算了，我從不數數。', '我會記住你的臉。只是你大概撐不過今天。',
+  '很好，至少你沒有腿軟。可惜，勇氣救不了你。', '你的鍵盤，很快就會替你敲出墓誌銘。',
+  '來吧。讓我看看，你是第幾個倒下的。', '這裡沒有僥倖，只有輸贏。', '我不介意再添一座墓碑。',
+  '你的隊友呢？喔，算了，反正也救不了你。'
+];
+const BANT_REPLY = {
+  '前鋒': ['我站這，你的話就得算話。', '少廢話，衝我來。', '我的盾，比你的嘴硬多了。', '誰先倒下，打完就知道。'],
+  '射手': ['站那麼遠說話，不怕我先一箭過去？', '留口氣，等會兒你會需要的。', '我瞄準的不是你的嘴，是你的心臟。', '話說完了？輪到我的箭說話了。'],
+  '術師': ['符文已經在轉了，你聽不見而已。', '你的狠話，抵不過我一個咒印。', '省省吧，咒語比你先一步落下。', '我會讓你明白，什麼叫真正的力量。'],
+  '護衛': ['我的任務就是讓你閉嘴。', '想過去，先過我這關。', '我的盾不只擋刀，也擋你的廢話。', '我會護住該護的，也會打倒該倒的。'],
+  '遊俠': ['你話太多，破綻也太多。', '我已經看到你第一個破綻了。', '等你說完，我早就繞到你背後了。', '慢慢說，反正你也沒機會說第二句。'],
+  '': ['我不聽恐嚇，只看結果。', '廢話收著，等下用行動回答。', '你的氣勢，等會兒我拿去當戰利品。', '我會讓這句話成為你最後的台詞。']
+};
+function stageBanter(si) {
+  const st = STAGES[si], boss = st && st.boss; if (!boss) return null;
+  const champ = CHAMP_BY[save.champ] || CHAMP_BY.garen;
+  const openF = BANT_OPEN[si % BANT_OPEN.length], warn = BANT_WARN[(si * 3 + 1) % BANT_WARN.length];
+  const pool = BANT_REPLY[champ.role] || BANT_REPLY[''], reply = pool[(si * 7 + 2) % pool.length];
+  return [
+    { t: boss.name, l: [openF(st.sub || st.name)] },
+    { t: champ.name, l: [reply] },
+    { t: boss.name, l: [warn] }
+  ];
+}
+let BANTER_PASS = false, BANTER_TEST_SKIP = false;
+function stageBanterGate(si, endless, ck, raid, cm, elite) {
+  if (BANTER_TEST_SKIP) return false;
+  if (BANTER_PASS) { BANTER_PASS = false; return false; }
+  if (endless || raid || cm || elite || ck || !isUnlocked(si)) return false;
+  if (progress[si] && progress[si].cleared) return false;
+  const b = stageBanter(si); if (!b) return false;
+  Story.play(b, () => { BANTER_PASS = true; startBattle(si, endless, ck, raid, cm, elite); }); return true;
 }
 /* ---------- 戰場環境事件：依關卡主題，定時出現預警圈，之後落下攻擊（同時波及敵人與英靈） ---------- */
 const HZ = {
@@ -11301,6 +11343,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a73', d: '2026-12-26', tag: '新增', t: '戰前劇情對話', ls: ['點選主線關卡「開始」後，新增出戰英靈與該關首領的簡短對話（戰鬥前過場），增添代入感。', '每關首次通關前都會出現，通關後自動略過；過場畫面可點擊快進，也能按右上角「跳過」直接進入戰鬥。'] },
   { id: 'a72', d: '2026-12-25', tag: '優化', t: '掛機動畫換新角色', ls: ['首頁「掛機中」預覽動畫的主角與小怪，改成真實角色插畫（去背處理），取代原本的簡筆人形。'] },
   { id: 'a71', d: '2026-12-24', tag: '優化', t: '淬鍊一鍵化', ls: ['英靈卡片「淬鍊」畫面新增「一鍵淬鍊到底」，自動依序買最划算的屬性，直到金幣花完為止，不用再一層一層點。', '「養成建議」裡的淬鍊建議也改成一鍵買到買不起為止，不用重複點同一個建議。'] },
   { id: 'a70', d: '2026-12-24', tag: '新增', t: '登入畫面角色', ls: ['登入畫面右下角新增去背角色，並加上呼吸般的微晃動畫，不遮擋遊戲名稱。'] },
@@ -11569,7 +11612,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v345', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v346', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
