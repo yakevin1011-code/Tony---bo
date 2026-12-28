@@ -6126,7 +6126,7 @@ function resolveSwing() {
   if (p.style === 5 || p.style === 3 || p.style === 12) targets.forEach(e => { if (!e.boss) e.kv += side * 160; });
   G.swings++; try { fxSlash(side, G.champ.ranged); } catch (e) {}
   G.conq = Math.min(evo('warlord') ? 8 : 6, G.conq + 1); G.conqT = 3;
-  addRage(1.6 * targets.length);
+  addRage(1.6 * Math.min(targets.length, 5)); /* 群攻命中數上限：避免同時打中一大群怪（尤其無盡模式後期）時單次集滿怒氣條 */
   G.pressN = (G.pressN || 0) + 1;
   const pr4 = lv('press') && G.pressN % (evo('warlord2') ? 2 : 3) === 0, pm4 = pr4 ? 1 + (.6 + .3 * lv('press')) : 1;
   if (pr4) { skCue('press', PX + side * 40, GY - 150); fxText(PX + side * 40, GY - 185, '×' + pm4.toFixed(1), '#ffb04a', 30); G.shake = Math.max(G.shake, .16); shockAt(PX + side * 80, GY + 2, 220, '#ff7a4a', .4); G.fx.push({ k: 'ring', x: PX + side * 80, y: GY - 10, r0: 10, r1: 130, t: 0, life: .3, c: '#ff9a5a' }); }
@@ -11352,6 +11352,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a76', d: '2026-12-28', tag: '調整', t: '怒氣集氣速度微調', ls: ['修正一般攻擊同時命中大量敵人時（尤其無盡模式後期怪物較多時）怒氣獲取過多的問題，單次攻擊的怒氣加成改為最多計算 5 名命中目標。', '一般情況下（命中 5 隻以內）的集氣速度完全不變。'] },
   { id: 'a75', d: '2026-12-28', tag: '優化', t: '序章世界觀加入插畫', ls: ['初次進遊戲的「世界觀序章」六段文字，新增對應情境插畫背景，淡入淡出切換，閱讀時更有畫面感。', '可至設定 →「新手教學／世界觀」→「序章」重看。'] },
   { id: 'a74', d: '2026-12-28', tag: '優化', t: '無盡模式效能優化', ls: ['修正無盡模式中後期波次容易卡頓的問題：當同屏活怪數量已經很多、清怪速度跟不上時，系統會先暫緩出怪，等場上怪物數量降下來後才繼續，避免越疊越多、越打越頓。', '不影響總出怪量與分數／獎勵計算，只是把出場節奏調開。'] },
   { id: 'a73', d: '2026-12-26', tag: '新增', t: '戰前劇情對話', ls: ['點選主線關卡「開始」後，新增出戰英靈與該關首領的簡短對話（戰鬥前過場），增添代入感。', '每關首次通關前都會出現，通關後自動略過；過場畫面可點擊快進，也能按右上角「跳過」直接進入戰鬥。'] },
@@ -11623,7 +11624,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v349', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v350', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
