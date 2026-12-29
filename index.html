@@ -2662,7 +2662,7 @@ function dropGear(e) {
   SFX.drop(g.r);
 }
 function gearChance(e) { return e.boss ? .08 : e.elite ? .01 : .0006 + .00003 * G.si; }
-const RAGE_K = .13; /* 怒氣累積整體倍率（下修） */
+const RAGE_K = .07; /* 怒氣累積整體倍率（再次大幅下修，避免大招過於頻繁） */
 function addRage(n) { const r0 = G.rage; G.rage = Math.min(100, G.rage + RAGE_K * n * (1 + (G.gb ? G.gb.rage : 0) + lv('clarity') * .1 + (evo('zen') ? .25 : 0))); if (r0 < 100 && G.rage >= 100) { SFX.rage(); setTimeout(() => guide('rage'), 500); } if (G.rage >= 100) tip('b3', '怒氣條滿了！英靈會自動施放大招，施放後怒氣歸零重新累積。'); }
 function renderGear() {
   const eq = save.gearEq || {};
@@ -5298,7 +5298,7 @@ function buildWave(si, w) {
   list.sort((a, b) => a.delay - b.delay);
   return list;
 }
-const DIFF_HP = .6, DIFF_DM = .3; /* 敵人血量 +60%、傷害 +30% */
+const DIFF_HP = .6, DIFF_DM = 1.1; /* 敵人血量 +60%、傷害 +110%（大幅上修，讓後期關卡恢復壓力與挑戰性） */
 function mkEnemy(type, side, el) {
   const t = ET[type], si = G.dsi != null ? G.dsi : G.si, w = G.endless && G.wave > 20 ? 20 + (G.wave - 20) * .35 : G.wave;
   const ramp = Math.min(1, (w + 1) / 10);
@@ -11385,6 +11385,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a78', d: '2026-12-29', tag: '調整', t: '敵人傷害大幅提升、怒氣累積大幅下修', ls: ['全面上修敵人傷害倍率，後期關卡與無盡模式的壓力明顯提高，減傷／格擋／回復類神技將更有發揮空間。', '怒氣累積速度再次大幅下修，大招施放頻率會明顯降低。'] },
   { id: 'a77', d: '2026-12-29', tag: '新增', t: '12 位英靈新被動＋3 項神技＋主線 71~80 關', ls: ['無名乞丐、追風劍客、武器少女、九尾妖狐、正義天使、孫悟空、巨斧之鬼、搜查女警、皇家之子、暗影之炎、太陽盾后、瘋狂醫生共 12 位英靈，新增專屬被動觸發效果（與原有被動並存，不取代）。', '符印、術式、神器三類神技各新增一種（裂空劍潮／靈息術／虛空漩渦），皆可參與同類共鳴，也都有對應的神技突破。', '主線新增第 71～80 關，持續挑戰傳說之後的故事。'] },
   { id: 'a76', d: '2026-12-28', tag: '調整', t: '怒氣集氣速度微調', ls: ['修正一般攻擊同時命中大量敵人時（尤其無盡模式後期怪物較多時）怒氣獲取過多的問題，單次攻擊的怒氣加成改為最多計算 5 名命中目標。', '一般情況下（命中 5 隻以內）的集氣速度完全不變。'] },
   { id: 'a75', d: '2026-12-28', tag: '優化', t: '序章世界觀加入插畫', ls: ['初次進遊戲的「世界觀序章」六段文字，新增對應情境插畫背景，淡入淡出切換，閱讀時更有畫面感。', '可至設定 →「新手教學／世界觀」→「序章」重看。'] },
@@ -11658,7 +11659,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v351', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v352', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
