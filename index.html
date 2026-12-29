@@ -1270,7 +1270,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
   <div class="hud2">
     <button class="rbtn" id="btnPause" aria-label="暫停">❚❚</button>
     <div class="plaque"><div class="nm"><span id="hudStage"></span></div><div class="wv" id="waveTxt"></div><small class="champ-t" id="hudChamp"></small></div>
-    <div class="hudr"><button class="rbtn" id="btnStat" aria-label="查看屬性">屬性</button><button class="rbtn" id="btnMus" aria-label="音樂開關">音樂</button><button class="rbtn" id="btnSfx" aria-label="音效開關">音效</button><button class="rbtn" id="btnFxl" aria-label="特效強度">特效</button><button class="rbtn" id="btnSil" aria-label="剪影風格（實驗）">剪影</button><button class="rbtn" id="btnEco" aria-label="省電模式">省電</button><button class="rbtn" id="btnFs" aria-label="全螢幕">全屏</button></div>
+    <div class="hudr"><button class="rbtn" id="btnStat" aria-label="查看屬性">屬性</button><button class="rbtn" id="btnMus" aria-label="音樂開關">音樂</button><button class="rbtn" id="btnSfx" aria-label="音效開關">音效</button><button class="rbtn" id="btnEco" aria-label="省電模式">省電</button><button class="rbtn" id="btnFs" aria-label="全螢幕">全屏</button></div>
   </div>
   <div class="pips" id="pips" aria-hidden="true"></div>
   <div class="sets" id="sets"></div>
@@ -2184,7 +2184,7 @@ scaleGlow(ctx, () => dpr);
 let LWM = 1;
 /* 特效強度：標準／收斂／極簡。特效繪製區段內的 globalAlpha 乘上 FXK，角色本體不受影響 */
 const FXLV = [1, .6, .36], FXN = ['標準', '收斂', '極簡'];
-let FXL = 1; try { const v = localStorage.getItem('cany.fxl'); if (v != null && FXLV[+v] != null) FXL = +v; } catch (e) {}
+let FXL = 0; /* 特效收斂／極簡選項已移除，固定使用標準強度 */
 let FXK = 1;
 (function () { const c0 = ctx, d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); if (!d || !d.set) return;
   Object.defineProperty(c0, 'globalAlpha', { configurable: true, get() { return d.get.call(c0); }, set(v) { d.set.call(c0, v * FXK); } }); })();
@@ -7849,13 +7849,11 @@ $('stTabs').addEventListener('click', e => { const b = e.target.closest('button[
 $('btnPause').onclick = () => setPause(true);
 /* 剪影風格（實驗）：場上角色壓成黑影＋主題色輪廓光，地面壓暗成黑色地平 */
 const fxlBtn = () => { const b = $('btnFxl'); if (b) { b.textContent = '特效' + FXN[FXL]; b.classList.toggle('on', FXL !== 1); } };
-$('btnFxl').onclick = () => { FXL = (FXL + 1) % 3; try { localStorage.setItem('cany.fxl', String(FXL)); } catch (e) {} fxlBtn(); toast('技能特效：' + FXN[FXL]); };
 fxlBtn();
-let SIL = false; try { SIL = localStorage.getItem('cany.sil') === '1'; } catch (e) {}
+let SIL = false; /* 剪影風格選項已移除 */
 let SILQ = null; const SILC = document.createElement('canvas'), SILX = SILC.getContext('2d');
 (function () { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'lineWidth'); if (!d || !d.set) return; Object.defineProperty(SILX, 'lineWidth', { configurable: true, get() { return d.get.call(SILX); }, set(v) { d.set.call(SILX, v * LWM * 1.15); } }); })();
 const silBtn = () => { const b = $('btnSil'); if (b) b.classList.toggle('on', SIL); };
-$('btnSil').onclick = () => { SIL = !SIL; try { localStorage.setItem('cany.sil', SIL ? '1' : '0'); } catch (e) {} silBtn(); toast(SIL ? '剪影風格：開' : '剪影風格：關'); };
 silBtn();
 function silBegin() {
   if (!SIL) return null; const real = ctx;
@@ -11385,6 +11383,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a79', d: '2026-12-29', tag: '調整', t: '移除戰鬥畫面「特效」與「剪影」選項', ls: ['戰鬥畫面右上角移除「特效（收斂／極簡）」與「剪影風格」兩個按鈕，固定使用標準特效強度與一般畫面風格。'] },
   { id: 'a78', d: '2026-12-29', tag: '調整', t: '敵人傷害大幅提升、怒氣累積大幅下修', ls: ['全面上修敵人傷害倍率，後期關卡與無盡模式的壓力明顯提高，減傷／格擋／回復類神技將更有發揮空間。', '怒氣累積速度再次大幅下修，大招施放頻率會明顯降低。'] },
   { id: 'a77', d: '2026-12-29', tag: '新增', t: '12 位英靈新被動＋3 項神技＋主線 71~80 關', ls: ['無名乞丐、追風劍客、武器少女、九尾妖狐、正義天使、孫悟空、巨斧之鬼、搜查女警、皇家之子、暗影之炎、太陽盾后、瘋狂醫生共 12 位英靈，新增專屬被動觸發效果（與原有被動並存，不取代）。', '符印、術式、神器三類神技各新增一種（裂空劍潮／靈息術／虛空漩渦），皆可參與同類共鳴，也都有對應的神技突破。', '主線新增第 71～80 關，持續挑戰傳說之後的故事。'] },
   { id: 'a76', d: '2026-12-28', tag: '調整', t: '怒氣集氣速度微調', ls: ['修正一般攻擊同時命中大量敵人時（尤其無盡模式後期怪物較多時）怒氣獲取過多的問題，單次攻擊的怒氣加成改為最多計算 5 名命中目標。', '一般情況下（命中 5 隻以內）的集氣速度完全不變。'] },
@@ -11659,7 +11658,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v352', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v353', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
