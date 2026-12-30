@@ -2609,7 +2609,7 @@ function lgNear(r, mul) { const a = G.p.atk * mul; G.enemies.forEach(e => { if (
 function lgWave() {
   if (!lgOk()) return; const p = G.p;
   if (lgEq('h3')) { p.shield = (p.shield || 0) + p.maxHp * .18; fxText(PX, GY - 190, '王者庇護', '#ffb03c', 20); }
-  if (lgEq('h5')) { G.rage = Math.min(100, G.rage + 25); fxText(PX, GY - 215, '龍威 怒氣+25', '#ff5a4a', 20); }
+  if (lgEq('h5')) { const r0 = G.rage; addRage(25); fxText(PX, GY - 215, `龍威 怒氣+${(G.rage - r0).toFixed(1)}`, '#ff5a4a', 20); }
   if (lgEq('c3')) G.heroCd = G.heroCd.map(c => c * .5);
   if (lgEq('f4')) G.buff.fast = Math.max(G.buff.fast || 0, 5);
 }
@@ -2617,7 +2617,7 @@ function lgKill(e) {
   if (!lgOk()) return; const p = G.p;
   if (lgEq('m3')) healHp(p.maxHp * .01);
   if (lgEq('c8')) addRage(4);
-  if (lgEq('m7') && (e.boss || e.elite)) { G.rage = Math.min(100, G.rage + 40); fxText(e.x, GY - 150, '弒神 怒氣+40', '#ff5a4a', 22); }
+  if (lgEq('m7') && (e.boss || e.elite)) { const r0 = G.rage; addRage(40); fxText(e.x, GY - 150, `弒神 怒氣+${(G.rage - r0).toFixed(1)}`, '#ff5a4a', 22); }
   if (lgEq('n3') && Math.random() < .12 && G.time > (G.lgN || 0)) { G.lgN = G.time + .5; lgNear(150, 1.5); fxText(e.x, GY - 170, '破陣', '#ffb03c', 20); }
   if (lgEq('n7')) { G.lgK = (G.lgK || 0) + 1; if (G.lgK % 10 === 0) { G.enemies.forEach(o => { if (!o.dead && o !== e && !o.dummy) dealDamage(o, p.atk * 3, { canCrit: true }); }); shockAt(PX, GY + 2, 260, '#ff3b3b', .5); fxText(PX, GY - 200, '滅世', '#ff3b3b', 26); } }
 }
@@ -2662,8 +2662,8 @@ function dropGear(e) {
   SFX.drop(g.r);
 }
 function gearChance(e) { return e.boss ? .08 : e.elite ? .01 : .0006 + .00003 * G.si; }
-const RAGE_K = .045; /* 怒氣累積整體倍率（第三次大幅下修） */
-function addRage(n) { const r0 = G.rage; G.rage = Math.min(100, G.rage + RAGE_K * n * (1 + (G.gb ? G.gb.rage : 0) + lv('clarity') * .1 + (evo('zen') ? .25 : 0))); if (r0 < 100 && G.rage >= 100) { SFX.rage(); setTimeout(() => guide('rage'), 500); } if (G.rage >= 100) tip('b3', '怒氣條滿了！英靈會自動施放大招，施放後怒氣歸零重新累積。'); }
+const RAGE_K = .025; /* 怒氣累積整體倍率（第四次大幅下修） */
+function addRage(n) { const r0 = G.rage; const rb = Math.min(.5, (G.gb ? G.gb.rage : 0) + lv('clarity') * .1 + (evo('zen') ? .25 : 0)); /* 怒氣加成堆疊上限 +50%，避免裝備/天賦/覺醒疊加後怒氣爆衝 */ G.rage = Math.min(100, G.rage + RAGE_K * n * (1 + rb)); if (r0 < 100 && G.rage >= 100) { SFX.rage(); setTimeout(() => guide('rage'), 500); } if (G.rage >= 100) tip('b3', '怒氣條滿了！英靈會自動施放大招，施放後怒氣歸零重新累積。'); }
 function renderGear() {
   const eq = save.gearEq || {};
   { const EQ = {}; Object.keys(GCAT).forEach(c => { const g = GEAR_BY[eq[c]]; EQ[c] = g && gearLv(g.id) ? g : null; });
@@ -5298,7 +5298,7 @@ function buildWave(si, w) {
   list.sort((a, b) => a.delay - b.delay);
   return list;
 }
-const DIFF_HP = .6, DIFF_DM = 2.0; /* 敵人血量 +60%、傷害 +200%（第二次大幅上修，大幅提高打擊痛感與壓力） */
+const DIFF_HP = .6, DIFF_DM = 3.5; /* 敵人血量 +60%、傷害 +350%（第三次大幅上修，要求「重到有感」的打擊強度） */
 function mkEnemy(type, side, el) {
   const t = ET[type], si = G.dsi != null ? G.dsi : G.si, w = G.endless && G.wave > 20 ? 20 + (G.wave - 20) * .35 : G.wave;
   const ramp = Math.min(1, (w + 1) / 10);
@@ -11383,6 +11383,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a81', d: '2026-12-30', tag: '調整', t: '傷害再度加重、怒氣系統全面下修', ls: ['敵人傷害倍率第三次大幅上修、怒氣累積倍率第四次大幅下修，打擊壓力更重、大招頻率更低。', '裝備（護符類）、天賦、覺醒、神人之鑰等「怒氣獲取加成」改為總和上限 +50%，避免多項加成疊加後怒氣仍然過快累積。', '傳說套裝「龍威」「弒神」的固定怒氣獲取效果，改為與其他怒氣來源一致，會隨怒氣累積倍率同步下修。'] },
   { id: 'a80', d: '2026-12-29', tag: '調整', t: '敵人傷害再加重、怒氣累積再下修', ls: ['敵人傷害倍率再次大幅上修，後期關卡與無盡模式的打擊痛感明顯更重。', '怒氣累積速度第三次大幅下修，大招頻率再降低。'] },
   { id: 'a79', d: '2026-12-29', tag: '調整', t: '移除戰鬥畫面「特效」與「剪影」選項', ls: ['戰鬥畫面右上角移除「特效（收斂／極簡）」與「剪影風格」兩個按鈕，固定使用標準特效強度與一般畫面風格。'] },
   { id: 'a78', d: '2026-12-29', tag: '調整', t: '敵人傷害大幅提升、怒氣累積大幅下修', ls: ['全面上修敵人傷害倍率，後期關卡與無盡模式的壓力明顯提高，減傷／格擋／回復類神技將更有發揮空間。', '怒氣累積速度再次大幅下修，大招施放頻率會明顯降低。'] },
@@ -11659,7 +11660,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v354', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v355', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
