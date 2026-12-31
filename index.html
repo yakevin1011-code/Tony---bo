@@ -5298,14 +5298,14 @@ function buildWave(si, w) {
   list.sort((a, b) => a.delay - b.delay);
   return list;
 }
-const DIFF_HP = .6, DIFF_DM = 3.5; /* 敵人血量 +60%、傷害 +350%（第三次大幅上修，要求「重到有感」的打擊強度） */
+const DIFF_HP = .6, DIFF_DM = 3.5, DIFF_DM_EARLY_CAP = 1.1; /* 敵人血量 +60%、傷害 +350%（第三次大幅上修，要求「重到有感」的打擊強度）。DIFF_DM_EARLY_CAP：新手保護，前 3 關的傷害加成鎖定在歷史 v352 的強度，不再隨 DIFF_DM 持續上修 */
 function mkEnemy(type, side, el) {
   const t = ET[type], si = G.dsi != null ? G.dsi : G.si, w = G.endless && G.wave > 20 ? 20 + (G.wave - 20) * .35 : G.wave;
   const ramp = Math.min(1, (w + 1) / 10);
   const sa = Math.min(si, 9), sb = Math.max(0, si - 9);
   let hpm = (1.3 + (sa * .44 + sb * .16) * ramp) * (1 + (w - 1) * .2) * 1.06, dm = (1.1 + (sa * .15 + sb * .045) * ramp + (w - 1) * .06) * 1.03 * 1.62; /* 敵人傷害 +62% */
   if (!G.endless && !G.cm && w <= 4) hpm *= .85; /* 前 4 波暖身 */
-  if (!G.cm) { /* 全域難度：敵人血量／傷害上調（前 3 關較溫和），調整數值改這裡 */ const eased = si < 3 ? .5 : 1; hpm *= 1 + DIFF_HP * eased; dm *= 1 + DIFF_DM * eased; }
+  if (!G.cm) { /* 全域難度：敵人血量／傷害上調（前 3 關較溫和，新手傷害加成另設上限避免被後續上修一起拖著漲），調整數值改這裡 */ const eased = si < 3 ? .5 : 1; hpm *= 1 + DIFF_HP * eased; dm *= 1 + (si < 3 ? Math.min(DIFF_DM, DIFF_DM_EARLY_CAP) : DIFF_DM) * eased; }
   if (si > 29) { const sc = si - 29, sx = Math.max(0, sc - 10); hpm *= 1 + Math.min(sc, 10) * .46 + sx * .3; dm *= 1 + Math.min(sc, 10) * .14 + sx * .09; }
   if (G.endless && G.wave > 20) { const x = Math.min(G.wave - 20, 80), x2 = Math.max(0, G.wave - 100); hpm *= Math.pow(1.075, x) * (1 + x * .03) * (1 + x2 * .12); dm *= Math.pow(1.08, x) * (1 + x * .035) * (1 + x2 * .08); } /* 第 100 波後由指數成長改為緩坡，避免後段卡死 */
   const e = {
@@ -7762,6 +7762,7 @@ function finish(win) {
   if (G.state === 'end') return;
   if (G.cm) { cmEnd(win); return; }
   G.state = 'end'; clearInput(); SFX.result(win);
+  if (G.bondN) { save.bondN = (save.bondN || 0) + G.bondN; persist(); } /* 羈絆連攜觸發次數：累計進存檔，供稱號／成就使用 */
   if (!G.endless && !G.raid && !G.cm && save.runCk) { save.runCk = null; persist(); }
   try { cmpBond(win); } catch (e) {}
   if (G.elite) { finishElite(win); return; }
@@ -11319,7 +11320,10 @@ const TITLES = [
   { id: 't21', r: 3, n: '絕境破局者', d: '通關「絕境」難度委託', f: () => CM.top ? 1 : 0, goal: 1 },
   { id: 't22', r: 1, n: '外觀收藏家', d: '擁有 8 款戰鬥特效', f: () => FX_ITEMS.filter(x => CM.own[x.id]).length, goal: 8 },
   { id: 't23', r: 2, n: '十大強者', d: '在任一排行榜進入前 10 名', f: () => HALL_B.filter(b => { const k = hallRank(b); return k > 0 && k <= 10; }).length, goal: 1 },
-  { id: 't24', r: 3, n: '榜首', d: '在任一排行榜登上第 1 名', f: () => HALL_B.filter(b => hallRank(b) === 1).length, goal: 1 }
+  { id: 't24', r: 3, n: '榜首', d: '在任一排行榜登上第 1 名', f: () => HALL_B.filter(b => hallRank(b) === 1).length, goal: 1 },
+  { id: 't25', r: 1, n: '並肩之力', d: '觸發專屬羈絆連攜 50 次', f: () => +save.bondN || 0, goal: 50 },
+  { id: 't26', r: 2, n: '形影不離', d: '觸發專屬羈絆連攜 300 次', f: () => +save.bondN || 0, goal: 300 },
+  { id: 't27', r: 3, n: '傳說搭檔', d: '集齊全部 22 組專屬羈絆（英靈與其羈絆神人皆已招募）', f: () => Object.keys(BOND_PAIRS).filter(cid => save.cown[cid] && BOND_PAIRS[cid].every(hid => save.own[hid])).length, goal: Object.keys(BOND_PAIRS).length }
 ];
 const TT_BY = {}; TITLES.forEach(t => { TT_BY[t.id] = t; });
 function titleChip(id, small) { const t = TT_BY[id]; if (!t) return ''; return `<span class="ttag r${t.r}" style="--tc:${TT_R[t.r].c}">${small ? '' : '《'}${t.n}${small ? '' : '》'}</span>`; }
@@ -11383,6 +11387,7 @@ renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderH
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a82', d: '2026-12-31', tag: '調整', t: '新手前期難度保護、羈絆系統新增稱號', ls: ['修正前 3 關傷害加成會跟著全域難度倍率一起持續上修的問題：前期關卡的傷害強度改為鎖定在較早期版本的溫和強度，避免新手一開局就被打得措手不及；後期關卡難度不受影響。', '新增 3 個與「羈絆連攜」相關的稱號：累計觸發專屬羈絆連攜 50 次／300 次，以及集齊全部 22 組專屬羈絆（英靈與其羈絆神人皆已招募）。'] },
   { id: 'a81', d: '2026-12-30', tag: '調整', t: '傷害再度加重、怒氣系統全面下修', ls: ['敵人傷害倍率第三次大幅上修、怒氣累積倍率第四次大幅下修，打擊壓力更重、大招頻率更低。', '裝備（護符類）、天賦、覺醒、神人之鑰等「怒氣獲取加成」改為總和上限 +50%，避免多項加成疊加後怒氣仍然過快累積。', '傳說套裝「龍威」「弒神」的固定怒氣獲取效果，改為與其他怒氣來源一致，會隨怒氣累積倍率同步下修。'] },
   { id: 'a80', d: '2026-12-29', tag: '調整', t: '敵人傷害再加重、怒氣累積再下修', ls: ['敵人傷害倍率再次大幅上修，後期關卡與無盡模式的打擊痛感明顯更重。', '怒氣累積速度第三次大幅下修，大招頻率再降低。'] },
   { id: 'a79', d: '2026-12-29', tag: '調整', t: '移除戰鬥畫面「特效」與「剪影」選項', ls: ['戰鬥畫面右上角移除「特效（收斂／極簡）」與「剪影風格」兩個按鈕，固定使用標準特效強度與一般畫面風格。'] },
@@ -11660,7 +11665,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v355', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v356', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
