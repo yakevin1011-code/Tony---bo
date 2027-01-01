@@ -1244,7 +1244,7 @@ body.picking #cv{filter:saturate(.3) brightness(.62)}
       <h3 class="pgh">商店</h3>
       <div class="shopbal"><span>🪙 金幣 <b id="shG">0</b></span><span>💎 鑽石 <b id="shS">0</b></span><span>💗 真心 <b id="shT">0</b></span><span>📘 前輩經驗 <b id="shR">0</b></span></div>
       <button class="raidcard" id="btnFx" style="border-color:#c9a0ff"><span class="rc-ico">✨</span><span class="rc-t"><b>特效商店</b><small id="shFxSub">氣場・刀光・擊殺特效</small></span><span class="rc-go">兌換 ›</span></button>
-      <button class="raidcard" id="btnSeason" style="border-color:#ffd24a"><span class="rc-ico">🏆</span><span class="rc-t"><b>賽季戰令・活動商店</b><small id="ssSub">戰令・週常・活動商店</small></span><span class="rc-go">前往 ›</span></button>
+      <button class="raidcard" id="btnSeason" style="border-color:#ffd24a"><span class="rc-ico">🏆</span><span class="rc-t"><b>賽季商店</b><small id="ssSub">戰令・週常・活動商店</small></span><span class="rc-go">前往 ›</span></button>
       <button class="raidcard" id="btnDia" style="border-color:#6ad8ff"><span class="rc-ico">💎</span><span class="rc-t"><b>鑽石商店</b><small id="diaSub">×2 加速・體力・抽獎券</small></span><span class="rc-go">購買 ›</span></button>
       <button class="raidcard" id="btnLook" style="border-color:#6ff0a8"><span class="rc-ico">👤</span><span class="rc-t"><b>我的外觀</b><small>查看並切換已裝備的特效</small></span><span class="rc-go">配置 ›</span></button>
       <button class="raidcard" id="btnShpCmp" style="border-color:#ff9ac0"><span class="rc-ico">💗</span><span class="rc-t"><b>伴侶商店</b><small>花束・甜點・寶石，使用「真心」購買</small></span><span class="rc-go">選購 ›</span></button>
@@ -1902,11 +1902,11 @@ const ET = {
 const CATN = { rune: '符印', summ: '術式', item: '神器' };
 const PASSIVES = [
   { id: 'shock',   cat: 'rune', ref: 'Chain Lightning',  name: '連環雷擊',         desc: l => `每第 3 次揮擊引發連鎖閃電，彈跳 ${l + 2} 名敵人，各受 ${Math.round((0.7 + 0.15 * l) * 100)}% 攻擊力傷害。` },
-  { id: 'tempo',   cat: 'rune', ref: 'Killing Tempo', name: '殺伐節奏',     desc: l => `擊殺後攻速提升 ${(2.4 * l).toFixed(1)}%，最多疊 5 層，3 秒內沒有再擊殺就會消退。` },
+  { id: 'tempo',   cat: 'rune', ref: 'Killing Tempo', name: '殺伐節奏',     desc: l => `擊殺後攻速提升 ${(2.8 * l).toFixed(1)}%，最多疊 6 層，4 秒內沒有再擊殺就會消退。` },
   { id: 'conq',    cat: 'rune', ref: 'Warbringer',    name: '征戰之印',       desc: l => `連續命中會疊層，每層傷害 +${(5 + 2.5 * l).toFixed(1)}%，最多 6 層，3 秒沒命中就消失。` },
   { id: 'press',   cat: 'rune', ref: 'Onslaught', name: '猛襲',     desc: l => `每第 3 次揮擊傷害 +${60 + 30 * l}%，並把目標擊得更遠。` },
   { id: 'harvest', cat: 'rune', ref: 'Night Harvest', name: '暗夜收割',     desc: l => `每擊殺 1 名敵人，本場傷害永久 +${(0.3 + 0.1 * l).toFixed(2)}%，最多 +${15 + 8 * l}%。` },
-  { id: 'predator',cat: 'rune', ref: 'Hunter',     name: '獵食者',       desc: l => `每波開始後的 14 秒內，攻速 +${50 + 25 * l}%。` },
+  { id: 'predator',cat: 'rune', ref: 'Hunter',     name: '獵食者',       desc: l => `每波開始後的 18 秒內，攻速 +${50 + 25 * l}%。` },
   { id: 'comet',   cat: 'rune', ref: 'Star Comet', name: '星隕奧術',       desc: l => `每 ${(7.5 - .7 * l).toFixed(1)} 秒，朝敵人最密集處召喚彗星，對 150 範圍造成 ${Math.round((1.4 + .5 * l) * 100)}% 攻擊力傷害。` },
   { id: 'glacial', cat: 'rune', ref: 'Frost Surge', name: '霜華增幅',  desc: l => `命中有 ${14 + 6 * l}% 機率凍結敵人 1.3 秒（首領 0.5 秒），凍結瞬間再造成 ${Math.round((0.5 + 0.3 * l) * 100)}% 攻擊力的冰爆傷害。` },
   { id: 'burn',    cat: 'summ', ref: 'Scorch',       name: '烈焰灼燒',         desc: l => `命中使敵人灼燒 3 秒，每秒受 ${Math.round((0.45 + 0.18 * l) * 100)}% 攻擊力傷害。` },
@@ -1944,7 +1944,7 @@ const PASSIVE_BY = Object.fromEntries(PASSIVES.map(p => [p.id, p]));
 try { new MutationObserver(() => document.body.classList.toggle('picking', !$('ovPick').hidden)).observe($('ovPick'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
 /* 神技品質：史詩 > 稀有 > 普通。品質越高，同樣的神技等級下效果與傷害越強（等效等級 +0／+1／+2） */
 const SQN = ['', '普通', '稀有', '史詩'], SQC = ['', '#a9b4c8', '#5ab4ff', '#c07aff'], SQB = [0, 0, 1, 2];
-const SQ_OF = { elec: 2, warmog: 2, ghost: 1, shock: 3, comet: 3, guardian: 3, sunfire: 3, whirl: 3, harvest: 3, conq: 2, press: 2, glacial: 2, ruin: 2, lifekill: 2, edge: 2, thorn: 2, wall: 2, tele: 2, burn: 2 };
+const SQ_OF = { elec: 2, warmog: 2, ghost: 1, shock: 3, comet: 3, guardian: 3, sunfire: 3, whirl: 3, harvest: 3, conq: 2, press: 2, glacial: 2, ruin: 2, lifekill: 2, edge: 2, thorn: 2, wall: 2, tele: 3, burn: 2, shield: 3 }; /* 術式(summ)類過去完全沒有史詩神技、遠弱於符印／神器，這裡把「空間躍遷」「護壁」拉到史詩品質，三大類各有史詩神技可選 */
 PASSIVES.forEach(p => { p.q = SQ_OF[p.id] || 1; });
 /* 進階強化（★0～5，用神技碎片升級）：★1～2 等效 +1，★3～4 等效 +1，★5 等效 +2 */
 const SK_AB = [0, 0, 1, 1, 2, 2], SK_STEP = [2, 3, 5, 8, 12], SK_MUL = [0, 1, 1.5, 2];
@@ -1953,7 +1953,7 @@ const SK_CAP = { guardian: 7, wall: 5, tele: 6, comet: 6, dodge: 6, purify: 6, s
 /* 神技突破（超神技）：單一神技升到 Lv5 後，三選一會出現金色突破卡（佔用一次選擇），突破後該神技獲得額外強化 */
 const EVOS = [
   { id: 'thunder', a: 'shock', name: '雷霆連鎖', desc: '連環雷擊改為每 2 次揮擊觸發，並多彈跳 2 名敵人。' },
-  { id: 'thunder2', a: 'tempo', name: '雷霆節拍', desc: '殺伐節奏最多疊 7 層。' },
+  { id: 'thunder2', a: 'tempo', name: '雷霆節拍', desc: '殺伐節奏最多疊 8 層。' },
   { id: 'warlord', a: 'conq', name: '戰神意志', desc: '征戰之印最多疊 8 層。' },
   { id: 'warlord2', a: 'press', name: '破陣猛襲', desc: '猛襲改為每 2 次揮擊觸發。' },
   { id: 'frost', a: 'glacial', name: '極寒領域', desc: '凍結機率 +12%；被凍結的敵人受到傷害 +35%。' },
@@ -1962,7 +1962,7 @@ const EVOS = [
   { id: 'deathless2', a: 'wall', name: '無垢面紗', desc: '幽靈面紗冷卻 -2 秒。' },
   { id: 'feast', a: 'harvest', name: '血色盛宴', desc: '暗夜收割傷害上限 +10%。' },
   { id: 'feast2', a: 'lifekill', name: '嗜血狂宴', desc: '擊殺額外回復 3 點生命。' },
-  { id: 'gale', a: 'predator', name: '疾風殺陣', desc: '獵食者的加速時間延長到 14 秒。' },
+  { id: 'gale', a: 'predator', name: '疾風殺陣', desc: '獵食者的加速時間延長到 24 秒。' },
   { id: 'gale2', a: 'dodge', name: '幻影步', desc: '閃避率 +8%。' },
   { id: 'bulwark', a: 'thorn', name: '荊棘聖域', desc: '荊棘反彈傷害 ×2。' },
   { id: 'bulwark2', a: 'purify', name: '淨世之光', desc: '受到的傷害再減少 5%。' },
@@ -5451,7 +5451,7 @@ function startWave() {
   { const sh = (lv('shield') ? 20 + 12 * lv('shield') + Math.round(G.p.maxHp * (.03 + .01 * lv('shield'))) + (evo('sanctum2') ? 30 : 0) : 0) + Math.round(G.gb.sh || 0) + (G.champ.id === 'nunu' ? 25 : G.champ.id === 'leona' ? 20 : G.champ.id === 'shen' ? 15 : 0);
     addSh(sh); if (sh > 0) fxText(PX + 40, GY - 165, '+' + sh, '#6fb8ff', 28, { sub: '護盾' }); }
   if (tier('summ') >= 3) { const hh = G.p.maxHp * .15; healHp(hh); addSh(30); fxText(PX + 40, GY - 190, '+30', '#6fb8ff', 26, { sub: '術式共鳴' }); }
-  if (lv('predator')) G.buff.pred = 1.8 + (evo('gale') ? 18 : 14);
+  if (lv('predator')) G.buff.pred = 1.8 + (evo('gale') ? 24 : 18); /* 普通神技「獵食者」在長戰鬥後期容易提早失效，持續時間上修 */
   if (evo('zen')) { G.rage = Math.min(100, G.rage + 10); fxText(PX - 40, GY - 190, '+10', '#9fe0ff', 24, { sub: '澄心' }); }
   if (G.champ.id === 'orianna') { G.rage = Math.min(100, G.rage + 15); fxText(PX - 40, GY - 190, '+15', '#e8c060', 24, { sub: '怒氣' }); }
   G.evt = null;
@@ -5467,7 +5467,7 @@ function startWave() {
 
 /* ---------- COMBAT ---------- */
 const interval = () => {
-  let f = (1 + G.tempo * .024 * lv('tempo')) * (tier('rune') >= 2 ? 1.1 : 1);
+  let f = (1 + G.tempo * .028 * lv('tempo')) * (tier('rune') >= 2 ? 1.1 : 1);
   if (G.buff.pred > 0) f *= 1.5 + .25 * lv('predator');
   if (G.buff.ghost > 0) f *= 1.3 + .08 * lv('ghost') + (evo('ghost2') ? .2 : 0);
   if (G.buff.fast > 0) f *= 2;
@@ -5480,7 +5480,7 @@ const interval = () => {
 };
 function dmgMult(e) {
   let m = (1 + G.conq * (.05 + .025 * lv('conq'))) * (1 + (G.harv || 0)) * (tier('rune') >= 1 ? 1.08 : 1) * (tier('item') >= 3 ? 1.18 : 1) * (G.cheerT > 0 ? G.cheerM : 1) * (G.coT > 0 ? G.coM : 1) * (G.supM || 1) * (1 + G.gb.dmg) * (lv('warmog') && G.p.hp > G.p.maxHp * .7 ? 1 + (.03 + .02 * lv('warmog')) * (evo('warmog2') ? 2 : 1) : 1) * (G.buff.ali > 0 ? 1.4 : 1);
-  if (e && e.elite && lv('smite')) m *= 1 + .3 + .2 * lv('smite');
+  if (e && (e.elite || e.boss) && lv('smite')) m *= 1 + .3 + .2 * lv('smite'); /* 修正：原本漏掉首領(boss)判斷，說明與特效都有承諾對首領加成，但實際傷害沒算到 */
   if (e && e.elite && evo('slayer')) m *= 1.2;
   if (e && e.stun > 0 && evo('frost')) m *= 1.35;
   return m;
@@ -5943,7 +5943,7 @@ function killEnemy(e) {
     if (e.elite) { G.shake = Math.max(G.shake, .25); G.hitstop = Math.max(G.hitstop, .07); } }
   const p = G.p;
   if (lv('lifekill')) { vfx('soul', { x: e.x, y: GY - (e.r || 18), x1: e.x, y1: GY - (e.r || 18), x2: PX, y2: GY - 60, life: .55, c: '#ff5a7a' }); skCue('lifekill', PX + 30, GY - 175); } if (lv('lifekill')) healHp(1.5 + 1 * lv('lifekill') + (evo('feast2') ? 3 : 0));
-  if (lv('tempo')) { G.tempo = Math.min(evo('thunder2') ? 7 : 5, G.tempo + 1); G.tempoT = 3; }
+  if (lv('tempo')) { G.tempo = Math.min(evo('thunder2') ? 8 : 6, G.tempo + 1); G.tempoT = 4; } /* 普通神技「殺伐節奏」上限層數與消退時間上修，讓它更耐用 */
   addRage(2);
   if (G.champ.id === 'jinx') G.buff.jinx = 3;
   if (G.champ.id === 'ahri') healHp(3); if (G.champ.id === 'darius') healHp(4);
@@ -7085,9 +7085,9 @@ function renderWho() {
 }
 
 /* ---- 英靈 × 神人 羈絆（標籤連攜） ---- */
-const BOND_PAIRS = { alistar: ['impact', 'corejj'], gruk: ['impact', 'lilballz'], renekton: ['marin', 'theshy'], garen: ['zeus', 'impact'], darius: ['impact', 'marin'], yasuo: ['faker', 'chovy'], zed: ['faker', 'shad0w'], ahri: ['chovy', 'caps'], orianna: ['caps', 'bjergsen'], teemo: ['theshy', 'jankos'], talon: ['shad0w', 'oner'], jinx: ['uzi', 'jackeylove'], caitlyn: ['deft', 'doublelift'], ezreal: ['uzi', 'rekkles'], kayle: ['perkz', 'doinb'], wukong: ['oner', 'canyon'], jarvan: ['canyon', 'ning'], nunu: ['meteos', 'jankos'], leona: ['meiko', 'corejj'], shen: ['corejj', 'zeus'], soraka: ['keria', 'taki'], thresh: ['keria', 'mikyx'] };
-function bondOf(cid, hid) { const ch = CHAMP_BY[cid], h = HEROES.find(x => x.id === hid); if (!ch || !h) return 0; if ((BOND_PAIRS[cid] || []).includes(hid)) return 2; return ch.role === h.role ? 1 : 0; }
-function bondTxt(cid, hid) { const t = bondOf(cid, hid), ch = CHAMP_BY[cid], h = HEROES.find(x => x.id === hid); if (!t) return ''; return t === 2 ? `<p style="color:#ffd36a">★ 專屬羈絆「${ch.name} × ${h.name}」：神人冷卻 -10%、出戰攻擊 +6%，施放神技時觸發強力標籤連攜</p>` : `<p style="color:#9fe8ff">羈絆（同為${ch.role}）：施放神技時觸發標籤連攜</p>`; }
+const BOND_PAIRS = { alistar: ['impact', 'corejj'], gruk: ['impact', 'lilballz'], renekton: ['marin', 'theshy'], garen: ['zeus', 'impact'], darius: ['impact', 'marin'], yasuo: ['chovy'], zed: ['faker', 'shad0w'], ahri: ['chovy', 'caps'], orianna: ['caps', 'bjergsen'], teemo: ['theshy', 'jankos'], talon: ['shad0w', 'oner'], jinx: ['uzi', 'jackeylove'], caitlyn: ['deft', 'doublelift'], ezreal: ['uzi', 'rekkles'], kayle: ['perkz', 'doinb'], wukong: ['oner', 'canyon'], jarvan: ['canyon', 'ning'], nunu: ['meteos', 'jankos'], leona: ['meiko', 'corejj'], shen: ['corejj', 'zeus'], soraka: ['keria', 'taki'], thresh: ['keria', 'mikyx'] };
+function bondOf(cid, hid) { const ch = CHAMP_BY[cid], h = HEROES.find(x => x.id === hid); if (!ch || !h) return 0; return ch.role === h.role ? 1 : 0; } /* 專屬羈絆（神人冷卻-10%／出戰攻擊+6%／強化連攜）已全數取消，所有配對統一回歸「同路」標籤連攜，不再有特定神人組合享有額外加成 */
+function bondTxt(cid, hid) { const t = bondOf(cid, hid), ch = CHAMP_BY[cid], h = HEROES.find(x => x.id === hid); if (!t) return ''; const named = (BOND_PAIRS[cid] || []).includes(hid); return named ? `<p style="color:#9fe8ff">羈絆「${ch.name} × ${h.name}」：施放神技時觸發標籤連攜</p>` : `<p style="color:#9fe8ff">羈絆（同為${ch.role}）：施放神技時觸發標籤連攜</p>`; }
 function tagStrike(h) {
   const cid = G.champ.id, t = bondOf(cid, h.id); if (!t || G.state !== 'fight') return;
   const p = G.p, pw = t === 2 ? 3.2 : 1.4;
@@ -10770,7 +10770,7 @@ function firstRun2() {
 /* ---------- 角色名稱 / 紀錄碼 ---------- */
 let pname = String(store.get('cany.name', '') || '').slice(0, 8);
 const NAME_POOL = ['裂隙新星', '無名劍客', '鍵盤俠', '晨曦勇者', '夜行者', '流星刃', '小小英雄', '暴風旅人', '破曉', '月下客', '赤焰', '蒼穹'];
-function renderName() { try { $('pwName').textContent = pname || '冒險者'; $('btnAvatar').title = pname || '更換頭像'; $('pwT').innerHTML = (typeof TT !== 'undefined' && TT.eq) ? titleChip(TT.eq) : ''; } catch (e) {} }
+function renderName() { try { $('pwName').textContent = pname || '冒險者'; $('btnAvatar').title = pname || '更換頭像'; $('pwT').innerHTML = (typeof TT !== 'undefined' && TT.eq) ? titleChip(TT.eq) : '<span class="ttag r0" style="opacity:.55">+稱號</span>'; } catch (e) {} }
 function askName(cb) {
   const el = $('ovName'), inp = $('nameIn'); inp.value = pname || ''; $('nameMsg').textContent = ''; el.hidden = false; setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
   const ok = () => {
@@ -11381,12 +11381,16 @@ $('hlBody').addEventListener('click', e => {
   if (w) { wState(); const n = w.dataset.w; if (TT.wp.ids[n]) { toast('今天已經膜拜過了，明天再來！'); return; } TT.wp.ids[n] = 1; TT.wc[n] = (TT.wc[n] || 0) + 1; ttSave(); try { SFX.win(); } catch (x) {} const card = w.closest('.pdc'); if (card) { const f = document.createElement('div'); f.className = 'wfly'; f.textContent = '🙏 +1'; card.appendChild(f); setTimeout(() => f.remove(), 1200); card.classList.add('wflash'); setTimeout(() => card.classList.remove('wflash'), 700); } toast(`🙏 你向「${n}」獻上敬意`); setTimeout(renderHall, 650); return; }
   const b = e.target.closest('button[data-a]'); if (!b) return; if (b.dataset.a === 'acc') { $('ovHall').hidden = true; auOpen(); return; } if (b.dataset.a === 'off') TT.eq = ''; else if (b.dataset.id && TT.own[b.dataset.id]) TT.eq = b.dataset.id; SFX.click(); ttSave(); renderName(); renderHall(); });
 $('btnHall').onclick = openHall;
+$('pwT').style.cursor = 'pointer'; $('pwT').title = '點擊更換稱號';
+$('pwT').onclick = () => { hlTab = 'title'; openHall(); };
 setInterval(() => { if (G == null) ttCheck(false); }, 3000); setTimeout(() => { ttCheck(true); renderName(); }, 800);
 
 renderChamps = railWrap(renderChamps, 'chGrid'); renderHeroes = railWrap(renderHeroes, 'heroGrid');
 
 /* ================= 遊戲公告（登入畫面／設定）＋主畫面跑馬燈 ================= */
 const ANN = [
+  { id: 'a84', d: '2027-01-01', tag: '調整', t: '專屬羈絆效果全數取消、神技平衡調整', ls: ['所有「專屬羈絆」的戰鬥加成（神人冷卻 -10%、出戰攻擊 +6%、強化連攜）全數取消，不再有特定英靈／神人組合享有額外加成；標籤連攜特效仍會觸發，但效果統一。', '修正神技「制裁」原本只對菁英生效、沒有算到首領的錯誤——說明與特效都承諾對首領加成，但實際傷害漏掉了，這次一併修正。', '術式（summ）類神技過去完全沒有史詩品質、明顯弱於符印與神器，這次把「空間躍遷」「護壁」提升為史詩品質，三大類都有史詩神技可選。', '「殺伐節奏」疊層上限與消退時間上修（5→6 層、3→4 秒），「獵食者」加速時間延長（14→18 秒），避免這兩個神技因為太容易斷層/過期而沒人選。'] },
+  { id: 'a83', d: '2027-01-01', tag: '調整', t: '營地上限提升、稱號快速切換、羈絆調整', ls: ['家園營地四棟建築上限由 Lv10 提升至 Lv20，新增 2 個外型進化階段（共 6 階）。', '主畫面玩家名稱旁的稱號，點擊即可直接開啟稱號切換，不必再繞去名人堂。', '首頁「賽季戰令・活動商店」入口簡化為「賽季商店」。', '取消「追風劍客 × 墨淵」的專屬羈絆（追風劍客與墨淵的配對效果移除，與玄弈的羈絆不受影響）。'] },
   { id: 'a82', d: '2026-12-31', tag: '調整', t: '新手前期難度保護、羈絆系統新增稱號', ls: ['修正前 3 關傷害加成會跟著全域難度倍率一起持續上修的問題：前期關卡的傷害強度改為鎖定在較早期版本的溫和強度，避免新手一開局就被打得措手不及；後期關卡難度不受影響。', '新增 3 個與「羈絆連攜」相關的稱號：累計觸發專屬羈絆連攜 50 次／300 次，以及集齊全部 22 組專屬羈絆（英靈與其羈絆神人皆已招募）。'] },
   { id: 'a81', d: '2026-12-30', tag: '調整', t: '傷害再度加重、怒氣系統全面下修', ls: ['敵人傷害倍率第三次大幅上修、怒氣累積倍率第四次大幅下修，打擊壓力更重、大招頻率更低。', '裝備（護符類）、天賦、覺醒、神人之鑰等「怒氣獲取加成」改為總和上限 +50%，避免多項加成疊加後怒氣仍然過快累積。', '傳說套裝「龍威」「弒神」的固定怒氣獲取效果，改為與其他怒氣來源一致，會隨怒氣累積倍率同步下修。'] },
   { id: 'a80', d: '2026-12-29', tag: '調整', t: '敵人傷害再加重、怒氣累積再下修', ls: ['敵人傷害倍率再次大幅上修，後期關卡與無盡模式的打擊痛感明顯更重。', '怒氣累積速度第三次大幅下修，大招頻率再降低。'] },
@@ -11425,12 +11429,12 @@ annRefresh();
 
 
 /* ================= 家園營地：鍛造爐／英靈祭壇／煉金藥水台／遠征派遣所 ================= */
-const CAMP_MAX = 10;
+const CAMP_MAX = 20; /* 上限由 10 提升至 20，並新增 2 個外型進化階段 */
 const CAMP_B = {
-  forge: { n: '鍛造爐', ic: '🔥', mat: 'ore', c: '#ff7a3a', t: ['冷灶', '石砌爐', '鐵匠鋪', '黑鐵熔爐'], d: '熔鑄金幣的火焰。提高掛機金幣收益。' },
-  altar: { n: '英靈祭壇', ic: '🔮', mat: 'soul', c: '#a58bff', t: ['石台', '魂晶祭壇', '雙柱祭壇', '星環聖壇'], d: '英靈的安息之地。擴大掛機寶箱的容量。' },
-  alch: { n: '煉金藥水台', ic: '⚗️', mat: 'herb', c: '#4be0a0', t: ['藥桌', '藥釜', '藥劑坊', '蒸餾工坊'], d: '調製藥劑。領取掛機收益時回復體力，並提高寶箱掉招募券的機率。' },
-  exp: { n: '遠征派遣所', ic: '🚩', mat: 'flag', c: '#f0b440', t: ['營帳', '營地', '瞭望塔', '遠征要塞'], d: '把沒上場的英靈與神人派去遠征，帶回稀有材料。' }
+  forge: { n: '鍛造爐', ic: '🔥', mat: 'ore', c: '#ff7a3a', t: ['冷灶', '石砌爐', '鐵匠鋪', '黑鐵熔爐', '鎏金熔爐', '天工神爐'], d: '熔鑄金幣的火焰。提高掛機金幣收益。' },
+  altar: { n: '英靈祭壇', ic: '🔮', mat: 'soul', c: '#a58bff', t: ['石台', '魂晶祭壇', '雙柱祭壇', '星環聖壇', '虛空聖壇', '永恆聖殿'], d: '英靈的安息之地。擴大掛機寶箱的容量。' },
+  alch: { n: '煉金藥水台', ic: '⚗️', mat: 'herb', c: '#4be0a0', t: ['藥桌', '藥釜', '藥劑坊', '蒸餾工坊', '秘法工坊', '仙藥聖殿'], d: '調製藥劑。領取掛機收益時回復體力，並提高寶箱掉招募券的機率。' },
+  exp: { n: '遠征派遣所', ic: '🚩', mat: 'flag', c: '#f0b440', t: ['營帳', '營地', '瞭望塔', '遠征要塞', '精銳大本營', '不朽要塞'], d: '把沒上場的英靈與神人派去遠征，帶回稀有材料。' }
 };
 const CAMP_ORDER = ['forge', 'altar', 'alch', 'exp'];
 const CAMP_M = { ore: { n: '熔鐵', ic: '⛏️' }, soul: { n: '魂晶', ic: '🔮' }, herb: { n: '靈草', ic: '🌿' }, flag: { n: '軍令', ic: '🚩' }, star: { n: '星輝結晶', ic: '✦' } };
@@ -11448,8 +11452,8 @@ function campNorm(v) {
   return o;
 }
 const campLv = id => (save.camp && save.camp.b[id]) || 0;
-const campTier = lv => lv >= 10 ? 3 : lv >= 6 ? 2 : lv >= 3 ? 1 : 0;
-const campSlots = lv => lv >= 9 ? 4 : lv >= 6 ? 3 : lv >= 3 ? 2 : lv >= 1 ? 1 : 0;
+const campTier = lv => lv >= 20 ? 5 : lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 6 ? 2 : lv >= 3 ? 1 : 0;
+const campSlots = lv => lv >= 15 ? 5 : lv >= 9 ? 4 : lv >= 6 ? 3 : lv >= 3 ? 2 : lv >= 1 ? 1 : 0;
 function campFx() {
   if (!save || !save.camp) return { gold: 0, cap: 0, sta: 0, tk: 0, ex: 0 };
   const f = campLv('forge'), a = campLv('altar'), c = campLv('alch'), e = campLv('exp');
@@ -11600,7 +11604,7 @@ function campRender() {
   $('cpGrid').innerHTML = CAMP_ORDER.map(id => {
     const B = CAMP_B[id], lv = campLv(id), t = lv ? campTier(lv) : -1, o = campCan(id), mk = B.mat;
     const cost = o ? `<span class="cc ${save.gold >= o.c.gold ? '' : 'no'}">💰 ${o.c.gold.toLocaleString()}</span><span class="cc ${save.camp.m[mk] >= o.c.m ? '' : 'no'}">${CAMP_M[mk].ic} ${CAMP_M[mk].n} ${save.camp.m[mk]}/${o.c.m}</span>${o.c.star ? `<span class="cc ${save.camp.m.star >= o.c.star ? '' : 'no'}">✦ ${save.camp.m.star}/${o.c.star}</span>` : ''}` : '';
-    const nextT = lv && lv < CAMP_MAX ? [3, 6, 10].find(x => x > lv) : 0;
+    const nextT = lv && lv < CAMP_MAX ? [3, 6, 10, 15, 20].find(x => x > lv) : 0;
     return `<div class="cpb ${lv ? '' : 'ruin'}" style="--cc:${B.c}"><div class="cpart">${campArt(id, lv)}<span class="cptag">${lv ? B.t[t] : '廢墟'}</span></div>
       <div class="cph"><b>${B.ic} ${B.n}</b><span class="cplv">${lv ? 'Lv' + lv + ' / ' + CAMP_MAX : '未建造'}</span></div>
       <div class="cpe">${lv ? campFxTxt[id](lv) : B.d}${lv && lv < CAMP_MAX ? `<small>→ Lv${lv + 1}：${campFxTxt[id](lv + 1)}</small>` : ''}${nextT ? `<small class="ev">Lv${nextT} 外觀進化</small>` : ''}</div>
@@ -11665,7 +11669,7 @@ function tkNext() {
 TK.timer = setTimeout(tkNext, 2500);
 
 /* ===== 機率公告／隱私權政策／服務條款／回報 ===== */
-const GAME_VER = 'v356', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
+const GAME_VER = 'v358', OPERATOR = '【營運者名稱】', CONTACT = '', LAW_DATE = '2026-12-10';
 function lawRates() {
   const w0 = gearW(0, false), w9 = gearW(9, false), wb = gearW(0, true), f = (w, i) => (w[i] / w.reduce((a, b) => a + b, 0) * 100).toFixed(1) + '%';
   const row = (n, w, i) => `<td>${f(w, i)}</td>`; const GN = GRAR.map(x => x.n);
